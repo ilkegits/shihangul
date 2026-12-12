@@ -148,6 +148,9 @@ LocalNotifications.addListener('localNotificationActionPerformed', e => {
 const Widget = ANDROID ? registerPlugin('Widget') : null;
 let wShown = null, wCount = 0, wTapped = false, wOpen = null;
 const wPics = new Map();   // word: its picture, so a new day ahead draws only its own
+/* the reading under the word (2026-12-12, ilkem: "a transliteration for the korean"): the app's own romanize() (index.html),
+   the Revised Romanization as the word is said, so 친구 shows chingu and 같이 gachi */
+const wReading = d => typeof romanize === 'function' && /[\uAC00-\uD7A3]/.test(d.h || '') ? romanize(d.h, d.p, typeof isVerbish === 'function' && isVerbish(d.h)) : d.py || '';
 async function widget(days) {   // days: [{ day, rev, h, p, e, lv, py, en: [meanings] }], today first; none when there is no word
   days = (Array.isArray(days) ? days : [days]).filter(d => d?.h && d.day);
   const key = JSON.stringify(days.map(d => [d.day, d.rev ? 1 : 0, d.h, d.en?.[0]]));
@@ -155,7 +158,8 @@ async function widget(days) {   // days: [{ day, rev, h, p, e, lv, py, en: [mean
   wShown = key;
   try {
     const out = [];
-    for (const d of days) {
+    for (const day of days) {
+      const d = { ...day, py: wReading(day) };
       const pk = d.h + '|' + d.py + '|' + (d.en || []).join(';');
       if (!wPics.has(pk)) wPics.set(pk, (await widgetAfter(d)).toDataURL('image/png').split(',')[1]);
       out.push({ day: d.day, h: d.h, p: d.p || '', e: d.e || '', lv: d.lv || 0, rev: !!d.rev, png: wPics.get(pk) });
