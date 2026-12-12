@@ -30,7 +30,7 @@
   /* ShiHangul: violet (보라) running into pink on lilac-white paper; the pink (--sun) is kept for the few things that should glow */
   --paper:#F8F5FC; --paper-deep:#ECE5F6; --card:#FFFFFF; --card-2:#F9F6FD;
   --ink:#1C1530; --ink-2:#4A4160; --muted:#8E86A3; --line:#E6DFF1; --line-2:#D2C8E4;
-  --seal:#7A3FE0; --seal-btn:#7436DC; --seal-btn-top:#9A63F2; --seal-pink:#E255A8; --hg-c:#7A3FE0; --hg-v:#E0559B; --hg-j:#4B24A8; --seal-grad:linear-gradient(100deg,#8548EC 0%,#A44BE0 48%,#E255A8 100%); --seal-ink:#FCF9FF; --seal-soft:rgba(122,63,224,.09);
+  --seal:#7A3FE0; --seal-btn:#7436DC; --seal-btn-top:#7436DC; --seal-pink:#E255A8; --hg-c:#7A3FE0; --hg-v:#E0559B; --hg-j:#4B24A8; --seal-grad:#7436DC;   /* 0.1.2 (ilkem: "no more gradient buttons!"): flat purple; was a violet-to-pink gradient, and --seal-btn-top a lighter top */ --seal-ink:#FCF9FF; --seal-soft:rgba(122,63,224,.09);
   --sun:#E8559B; --sun-soft:rgba(232,85,155,.1); --bad:#CF3A30; --bad-soft:rgba(207,58,48,.1);
   --jade:#12A672; --jade-soft:rgba(18,166,114,.12);   /* 3.45.291 (ilkem): the bright jade of Test everywhere; was #3F7A5F */
   --grid:rgba(120,92,172,.5);
@@ -2293,7 +2293,7 @@ div#sAcct{cursor:default}div#sAcct:active{background:none}   /* 3.45.248: signed
 .tab-pill{position:absolute;top:5px;left:calc((var(--tabw) - 46px) / 2 + 9px);width:46px;height:28px;
   transition:transform .46s cubic-bezier(.3,1.22,.42,1)}
 .tab-pill::before{content:"";position:absolute;inset:0;border-radius:999px;
-  background:linear-gradient(rgba(255,255,255,.26),rgba(255,255,255,0) 58%),var(--seal);
+  background:var(--seal);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(0,0,0,.14),0 4px 10px -5px rgba(122,63,224,.7)}
 .tab-pill.go::before{animation:tabBead .46s cubic-bezier(.3,0,.3,1)}
 @keyframes tabBead{32%{transform:scale(1.16,.84)}}
@@ -5266,6 +5266,9 @@ const isVerbish = hz => /다$/.test(hz || '') && [...hz].length > 1;
    until they switch it off (the Practise sheet and the menu have the switch), off for everyone else. */
 const PY = (hz, p) => p && p !== hz ? `[${p}]` : '';
 const PYN = () => 'Said as';
+/* 0.1.2 (ilkem: "the said as should turn into a latinized transliteration, like romaji"): wherever the app offers "Said as"
+   (the switch on a story, the recall card, the hint in Type) it shows the word in Latin letters (hakgyo), not in Hangul */
+const SAID = (hz, p) => HANGUL.test(hz || '') ? romanize(hz, p, isVerbish(hz)) : '';
 const romaOn = () => db.prefs.romaji ?? ((S.ob ? obLv() : db.prefs.ob?.level || db.prefs.level || 1) === 1);
 const romaOf = (hz, p) => romaOn() && HANGUL.test(hz || '') ? romanize(hz, p, isVerbish(hz)) : '';
 const PYR = (hz, p) => { const k = PY(hz, p), r = romaOf(hz, p); return !r ? k : !k ? r : `${r} · ${k}`; };
@@ -10799,7 +10802,7 @@ function StoryBar(act) {
 function StoryCard(s, foot) {
   const on = !!db.prefs.readPy, fresh = new Set(storyNewWords(s).map(w => w.h));   // matched by t.k: the dictionary form   // new for you: the words the end of the story asks and offers for your word bank
   const word = (t, li, wi) => READ_PUNCT.test(t.h) ? `<span class="rp">${esc(t.h)}</span>`
-    : `<button class="rw${fresh.has(t.k) && !t.part ? ' new' : ''}${t.part ? ' rpart' : ''}" data-act="rw" data-k="${li}.${wi}"><span class="rh">${esc(t.h)}</span><span class="ry">${HAN.test(t.h) ? esc(PY(t.h, t.p)) : "&nbsp;"}</span></button>`;
+    : `<button class="rw${fresh.has(t.k) && !t.part ? ' new' : ''}${t.part ? ' rpart' : ''}" data-act="rw" data-k="${li}.${wi}"><span class="rh">${esc(t.h)}</span><span class="ry">${HAN.test(t.h) ? esc(SAID(t.h, t.p)) : "&nbsp;"}</span></button>`;
   const sz = READ_SIZES[db.prefs.readSize ?? 1] ?? 28;
   let pi = -1;   // 3.45.129: each paragraph starts with its Listen button
   const say = () => `<button class="rd-say${++pi === RD.par ? ' on' : ''}" data-act="read-say" data-i="${pi}" aria-pressed="${pi === RD.par}">${I.sound}<b></b><span>${pi === RD.par ? 'Stop' : 'Listen'}</span></button>`;
@@ -11085,7 +11088,7 @@ function finishSheet() {
     const ask = () => {
       const Q = Qs[i];
       openSheet(`<h3>${Q.again ? 'Once more' : 'Quick check'}${Qs.length > 1 ? `<span class="rc-n">${i + 1} of ${Qs.length}</span>` : ''}</h3>
-        <div class="rc-card rc-in"><span class="rc-hz">${esc(Q.h)}</span><span class="rc-py" id="rcPy">${db.prefs.readPy ? esc(PY(Q.h, Q.p)) : ''}</span></div>
+        <div class="rc-card rc-in"><span class="rc-hz">${esc(Q.h)}</span><span class="rc-py" id="rcPy">${db.prefs.readPy ? esc(SAID(Q.h, Q.p)) : ''}</span></div>
         <p class="rc-ask">What does it mean in this story?</p>
         <div class="les-opts list rc-in" id="rcOpts">${Q.opts.map((m, k) => `<button class="les-opt" data-k="${k}"><span class="lo-en">${esc(m)}</span></button>`).join('')}</div>
         <p class="rc-fb" id="rcFb" aria-live="polite"></p>
@@ -11471,7 +11474,7 @@ function Home() {
   return `<div class="screen fade-in has-fab">
     <div class="section-head cal-head pg-head"><h2 class="pg-logo"><span class="pg-mark"><b>Shi</b>Hangul</span><span class="pg-word">Decks</span></h2>
       <span class="pg-tr">${SysBtn(!isNewbie())}${XpBtn()}${StreakBtn()}</span></div>
-    ${WrBanner()}${hgcFirst() ? HangulCard() : ''}${hgcFirst() && hgcN() < 3 ? '' : (isNewbie() && FirstStart()) || HotdStack()}
+    ${WrBanner()}${hgcFirst() ? HangulCard() : isNewbie() ? FirstStart() : ''}${HotdStack()}
     ${BankPile()}
     <div class="section-head"><h2>Your decks</h2></div>
     ${groups.length || loose.length ? `<div class="decks">${groups.map(GroupTile).join('')}${loose.map(DeckTile).join('')}</div>` : '<p class="dk-none">Tap + to make your first deck.</p>'}
@@ -14873,7 +14876,7 @@ function promptHtml(c) {
   return `${W.i >= W.main ? `<div class="eyebrow">Once more · ${left === 1 ? 'last one' : left + ' left'}</div>` : ''}
       <div class="prompt-en" style="font-size:${Math.min(28, Math.round(enSize(ask.en) * .72))}px">${esc(ask.en)}</div>
       ${clue ? `<div class="w-clue" id="wclue">as in <span class="hz">${clueHz}</span>${W.pyShown || open ? `<span class="py">${esc(PY(clue.hz, clue.py))}</span>` : ''}<span>· ${esc(clue.en)}</span></div>` : ''}
-      <div class="reveal-line" id="rline">${open ? revealLine(c) : `<button class="link" data-act="py-hint">${W.pyShown ? esc(PY(c.hanzi, ask.py)) : 'Show ' + PYN().toLowerCase()}</button>`}</div>`;
+      <div class="reveal-line" id="rline">${open ? revealLine(c) : `<button class="link" data-act="py-hint">${W.pyShown ? esc(SAID(c.hanzi, ask.py)) : 'Show ' + PYN().toLowerCase()}</button>`}</div>`;
 }
 function WriteViewOld(d) {
   const W = S.write, n = W.order.length;
@@ -16634,11 +16637,12 @@ function hkbMount(el, o) {
   const up = () => { kb.querySelectorAll('.dn').forEach(b => b.classList.remove('dn')); clearTimeout(rep); };
   kb.addEventListener('pointerdown', e => {
     const b = e.target.closest('.hk-k'); if (!b || b.disabled) return; e.preventDefault(); up();
+    if (b.dataset.k === 'abc') { haptic(4); return; }   // ABC acts on click below: phones open their keyboard only for a focus inside a tap's click
     haptic(4); b.classList.add('dn'); press(b.dataset.k);
     if (b.dataset.k === 'del') rep = setTimeout(function again() { if (!b.classList.contains('dn')) return; press('del'); rep = setTimeout(again, 70); }, 420);   // held: keeps deleting
   });
   kb.addEventListener('pointerup', up); kb.addEventListener('pointercancel', up); kb.addEventListener('pointerleave', up);
-  kb.addEventListener('click', e => e.preventDefault());
+  kb.addEventListener('click', e => { e.preventDefault(); const b = e.target.closest('.hk-k'); if (b?.dataset.k === 'abc' && !b.disabled) press('abc'); });
 }
 
 /* ---------- verb and adjective forms (ShiHangul) ----------
@@ -16787,6 +16791,7 @@ function mountDict() {
   const setText = (x, typed) => { st.text = x; if (!typed && inp.value !== x) inp.value = x; inp.classList.toggle('hz', HANGUL.test(x)); cancelAnimationFrame(t); t = requestAnimationFrame(paintList); };
   const setKb = on => {
     st.kb = on; kbEl.hidden = !on; kbOn.hidden = on; inp.setAttribute('inputmode', on ? 'none' : 'search');
+    inp.lang = on ? 'ko' : 'en-US';   // 0.1.2: ABC opens the phone's own keyboard, asked for in US English (lang is the hint phones read)
     list.classList.toggle('kb', on);
   };
   hkbMount(kbEl, { get: () => st.text, set: x => setText(x), go: () => { const r = lrows[0]; if (r) dictEntry(r); },
@@ -17877,7 +17882,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.1';
+const APP_VERSION = '0.1.2';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
