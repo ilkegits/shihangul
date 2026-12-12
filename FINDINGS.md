@@ -4,6 +4,7 @@ Things seen while working that were out of scope, or left for later. Newest firs
 
 | Date | Where | Severity | What | Suggested fix | Status |
 |---|---|---|---|---|---|
+| 2026-12-12 | index.html (asks for `dict/audio-words.txt`) | low | The app asks for `dict/audio-words.txt` on start and gets a 404 (also on the live site): the file is not in the repo, so the console shows an error and whatever list it holds is empty. | Add the file (ShiHanzi/ShiKanji have one for their words) or stop asking for it. | open |
 | 2026-12-12 | Listen, word sounds | medium | Every sound in the app (Hangul course, Word of the day, stories, cards) uses the phone's Korean voice, else Google's. The test browser has neither, so no sound was heard in testing. | Try the Hangul course and one story on a real phone. | open |
 | 2026-12-12 | `index.html` sign-in pages (`OB_STORY`, `obStory`) | low | The animated story on the sign-in page is still ShiKanji's Japanese. It never shows while `ACCOUNTS = false`. | Rewrite it in Korean before accounts are turned on. | open |
 | 2026-12-12 | `privacy.html`, `support.html` | low | They forward to the shared pages (shihanzi.vercel.app, `?app=hangul`), which talk about accounts; ShiHangul has none yet. | Fine once accounts are on; otherwise add a line for apps without accounts. | open |
