@@ -53,7 +53,14 @@
     await shot('6-reminder', async () => { closeSheet(); await wait(1200); remindSheet(); });
     await shot('8-notification-question', () => { remindSet(true, 19); });   // the phone's own question comes up
     console.log('ADB back'); await wait(2500); closeSheet(); await wait(700);   // "don't allow" by Back
-    await check('backButton', async () => { nav('#/read'); await wait(1200); console.log('ADB back'); await wait(3000); return must(location.hash === '#/', 'still on ' + location.hash); });
+    // a real tap first, as a person always makes before going anywhere: the phone's browser lets Back skip steps that a page
+    // added before anyone touched it (ShiKanji's and ShiHanzi's checks type into the sign-in, ShiHangul has none). The tap
+    // lands on a see-through cover, so nothing in the app is pressed
+    const veil = Object.assign(document.createElement('div'), { style: 'position:fixed;inset:0;z-index:99999;background:transparent' });
+    let tapped = false; veil.addEventListener('pointerup', () => { tapped = true; }); document.body.append(veil);
+    console.log(`ADB tap ${Math.round(innerWidth / 2)} ${Math.round(innerHeight / 2)} ${devicePixelRatio}`);
+    for (let i = 0; i < 40 && !tapped; i++) await wait(250); veil.remove();
+    await check('backButton', async () => { must(tapped, 'the tap did not reach the page'); nav('#/read'); await wait(1200); console.log('ADB back'); await wait(3000); return must(location.hash === '#/', 'still on ' + location.hash); });
     // the home-screen widget: gold foil with a shine while today's word is under it (the app hands over today's and the
     // days ahead); a tap on the gold opens the scratch card right over the widget, and rubbing it uncovers the word,
     // which the app then has uncovered too; a tap on the word opens it in the app
