@@ -1,1 +1,1 @@
-{"version": "0.1.2", "notes": "Said as now shows the word in Latin letters (hakgyo). Buttons are flat purple, no gradients. The Word of the day card is always on Decks, also while you learn Hangul and on your first day. ABC in the Dictionary opens your phone's own keyboard, in US English."}
+{"version": "0.1.3", "notes": "The first page's tile writes 한 in Nanum Myeongjo, letter by letter (ㅎ, ㅏ, ㄴ), in place of the hand-drawn lines."}
