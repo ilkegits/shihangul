@@ -9,7 +9,7 @@ ShiHangul is ilkem's third app: ShiHanzi for Korean. It started on 2026-12-12 as
 |---|---|---|---|
 | ShiHanzi (Chinese) | `C:\Users\ilkem\moka2` | `ilkegits/moka2` | https://ilkegits.github.io/moka2/ |
 | ShiKanji (Japanese) | `C:\Users\ilkem\shikanji` | `ilkegits/shikanji` | https://ilkegits.github.io/shikanji/ |
-| **ShiHangul (Korean)** | `C:\Users\ilkem\shihangul` (this one) | none yet | not published yet |
+| **ShiHangul (Korean)** | `C:\Users\ilkem\shihangul` (this one) | `ilkegits/shihangul` | https://ilkegits.github.io/shihangul/ |
 
 Change this folder only when ilkem says ShiHangul, Hangul or the Korean app. ilkem dictates, so "she hangul",
 "shi hangeul" and "the Korean one" all mean this app.
@@ -58,6 +58,9 @@ ShiHanzi apply. No handwriting anywhere: Korean is typed.
 
 ## Ship
 
-Not published yet. Publishing (a new GitHub repo and Pages site) needs ilkem's yes first. After that, ship the
-ShiHanzi way: bump `APP_VERSION` in `index.html`, `version.json` and `CACHE` in `sw.js` together, commit with
-explicit paths (`v0.N.N: what changed`), push, and confirm the live `version.json`.
+Published on 2026-12-12 with ilkem's yes: GitHub Pages from `main` (repo root). To release a change: bump
+`APP_VERSION` in `index.html`, `version.json` and `CACHE` in `sw.js` together, commit with explicit paths
+(`v0.N.N: what changed`), push through
+`git -c credential.helper= -c credential.helper='!gh auth git-credential' push origin main`, wait until
+`gh api repos/ilkegits/shihangul/pages/builds/latest` reports `built` for that commit, and confirm the live
+`version.json`.
