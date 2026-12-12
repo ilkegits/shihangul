@@ -56,9 +56,12 @@ icon is Shi Shi peeking up on light pink (#FFDDEA), redrawn by `tools/icons/make
 letters in Satoshi. Titles in English only. Calm and grown-up, XP only, no badges. ilkem's design rules from
 ShiHanzi apply. No handwriting anywhere: Korean is typed.
 
-## Ship
+## Ship without asking
 
-Published on 2026-12-12 with ilkem's yes: GitHub Pages from `main` (repo root). To release a change: bump
+Published on 2026-12-12 with ilkem's yes: GitHub Pages from `main` (repo root). ilkem's standing rule (said
+2026-12-12, "Yes, ship freely"): when a change is finished and verified, commit it and push it live. Do not ask
+first, and never offer "commit?" or "push?". Still ask before force-pushes, rewriting history, Supabase changes, or
+publishing anywhere other than this repo. To release a change: bump
 `APP_VERSION` in `index.html`, `version.json` and `CACHE` in `sw.js` together, commit with explicit paths
 (`v0.N.N: what changed`), push through
 `git -c credential.helper= -c credential.helper='!gh auth git-credential' push origin main`, wait until
