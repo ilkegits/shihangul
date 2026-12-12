@@ -1,0 +1,25 @@
+{
+  "appId": "com.shihangul.app",
+  "appName": "ShiHangul",
+  "webDir": "www",
+  "backgroundColor": "#FFE7F2",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": true
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "presentationOptions": [
+        "banner",
+        "list",
+        "sound"
+      ],
+      "smallIcon": "ic_stat_seal",
+      "iconColor": "#7A3FE0"
+    },
+    "SystemBars": {
+      "style": "LIGHT",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}
