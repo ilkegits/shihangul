@@ -1,0 +1,63 @@
+# ShiHangul: rules for agents
+
+ShiHangul is ilkem's third app: ShiHanzi for Korean. It started on 2026-12-12 as a copy of ShiKanji 0.3.5
+(`C:\Users\ilkem\shikanji`), which itself came from ShiHanzi (`C:\Users\ilkem\moka2`), and now lives on its own.
+
+## Which app ilkem means
+
+| App | Folder | Repo | Live at |
+|---|---|---|---|
+| ShiHanzi (Chinese) | `C:\Users\ilkem\moka2` | `ilkegits/moka2` | https://ilkegits.github.io/moka2/ |
+| ShiKanji (Japanese) | `C:\Users\ilkem\shikanji` | `ilkegits/shikanji` | https://ilkegits.github.io/shikanji/ |
+| **ShiHangul (Korean)** | `C:\Users\ilkem\shihangul` (this one) | none yet | not published yet |
+
+Change this folder only when ilkem says ShiHangul, Hangul or the Korean app. ilkem dictates, so "she hangul",
+"shi hangeul" and "the Korean one" all mean this app.
+
+## Keep the apps apart
+
+- ShiHangul saves under its own names (`shihangul.v1`, `shihangul.log`, `shihangul.sync`, `shihangul.cloud`, cache
+  `shihangul-vN`). Never read or write ShiHanzi's or ShiKanji's: all the apps can sit on the same website address, so
+  they share the browser's storage.
+- Accounts are off (`const ACCOUNTS = false`). Turning them on needs the table in `tools/cloud/schema-shihangul.sql`
+  (prepared, not run) in the shared Supabase project. **Ask ilkem before any Supabase change.** Never test with
+  ilkem's own Google login.
+
+## How the code is laid out
+
+One page: `index.html` (styles, then the app). Names from ShiHanzi are kept so the code stays comparable:
+
+| In the code | In ShiHangul it holds |
+|---|---|
+| card `hanzi` | the Korean word (학교) |
+| card `pinyin` | how it is said, in Hangul, only when that differs from the spelling ([학꾜]) |
+| `HAN`, `hanChars` | Hangul syllable blocks |
+| levels 1 to 6 (`HSK_NAME`) | TOPIK 1 to 6 |
+| `S.H` | the TOPIK word lists (`dict/topik.tsv`) |
+| `DCV.D` | the dictionary (`dict/ko-en.tsv`, senses in `dict/more/`) |
+| `RL` | the Read tab's story frames (source: `tools/stories/rl_ko.js`) |
+| `TOPICS` | the topic decks (source: `tools/topics/topics_ko.py`) |
+| `S.write`, route `#/deck/<id>/write`, free allowance `write` | the Type mode (see the English, type the Korean) |
+| `HGC`, `#/hangul` | the Hangul course: 9 lessons and the chart |
+
+Korean pieces: `romanize()` / `soundOf()` (Revised Romanization and sound changes), `hkbHtml()` / `hkbMount()` (the
+on-screen 두벌식 keyboard), `conjBases()` / `conjTable()` (verb forms), `deinflect()` / `departicle()` (a typed form
+back to its dictionary word), `koToks()` (story particles take their 은/는 shape from the word before).
+
+The file still holds ShiHanzi code that ShiHangul never shows (lessons, map, comics, tones). Leave it unless asked;
+see `FINDINGS.md`. Data is built by `tools/build_data.py` (see `tools/README-data.md`).
+
+## Design
+
+Purple to pink: `--seal` #7A3FE0, `--seal-pink` #E255A8, the big buttons in `--seal-grad`, on lilac-white paper
+(#F8F5FC). The signature is the three letter colours of a Hangul block: first consonant `--hg-c` (purple), vowel
+`--hg-v` (pink), bottom consonant `--hg-j` (deep purple). Shi Shi's mane is purple (#B592FF, line #5E35C2); the app
+icon is Shi Shi peeking up on light pink (#FFDDEA), redrawn by `tools/icons/make_icons.py`. Korean in Noto Sans KR,
+letters in Satoshi. Titles in English only. Calm and grown-up, XP only, no badges. ilkem's design rules from
+ShiHanzi apply. No handwriting anywhere: Korean is typed.
+
+## Ship
+
+Not published yet. Publishing (a new GitHub repo and Pages site) needs ilkem's yes first. After that, ship the
+ShiHanzi way: bump `APP_VERSION` in `index.html`, `version.json` and `CACHE` in `sw.js` together, commit with
+explicit paths (`v0.N.N: what changed`), push, and confirm the live `version.json`.
