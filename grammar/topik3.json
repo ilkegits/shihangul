@@ -1,0 +1,4487 @@
+{
+ "level": 3,
+ "name": "Passing it on",
+ "sample": "내일 온다고 했어요",
+ "notes": [
+  {
+   "id": "t3-banmal",
+   "title": "반말: dropping 요 with friends",
+   "tag": "Casual speech",
+   "rule": "<b>반말</b> is casual speech for close friends, younger people and children. Mostly it is the 해요 form without <b>요</b>: 먹어요 becomes 먹어. But \"is\" becomes <b>이야/야</b>, 저 becomes <b>나</b>, and 네/아니요 become <b>응/아니</b>.",
+   "pattern": [
+    [
+     "w",
+     "Friend",
+     "name + 아/야"
+    ],
+    [
+     "v",
+     "Verb stem",
+     "먹, 갔, 할 거"
+    ],
+    [
+     "o",
+     "Noun",
+     "친구, 학생"
+    ],
+    [
+     "x",
+     "Casual ending",
+     "",
+     "아 / 어 / (이)야"
+    ]
+   ],
+   "table": {
+    "title": "How it changes",
+    "cols": [
+     "",
+     "Polite",
+     "Casual"
+    ],
+    "rows": [
+     [
+      "Verb",
+      "먹어요",
+      "먹<b>어</b>"
+     ],
+     [
+      "Past",
+      "갔어요",
+      "갔<b>어</b>"
+     ],
+     [
+      "Future",
+      "갈 거예요",
+      "갈 거<b>야</b>"
+     ],
+     [
+      "Noun, vowel",
+      "친구예요",
+      "친구<b>야</b>"
+     ],
+     [
+      "Noun, consonant",
+      "학생이에요",
+      "학생<b>이야</b>"
+     ],
+     [
+      "I, my",
+      "저, 제",
+      "<b>나, 내</b>"
+     ],
+     [
+      "Yes, no",
+      "네, 아니요",
+      "<b>응, 아니</b>"
+     ]
+    ],
+    "note": "Calling someone by name: 지민<b>아</b> after a consonant, 민수<b>야</b> after a vowel."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "민수",
+       "w"
+      ],
+      [
+       "야",
+       "x"
+      ],
+      [
+       ", 지금 뭐 ",
+       ""
+      ],
+      [
+       "해",
+       "v"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{w:Minsu}, what {v:are you doing} now?"
+    },
+    {
+     "p": [
+      [
+       "나는",
+       "w"
+      ],
+      [
+       " 어제 영화를 ",
+       ""
+      ],
+      [
+       "봤",
+       "v"
+      ],
+      [
+       "어",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {v:watched} a film yesterday."
+    },
+    {
+     "p": [
+      [
+       "이거",
+       "w"
+      ],
+      [
+       " 내 ",
+       ""
+      ],
+      [
+       "가방",
+       "o"
+      ],
+      [
+       "이야",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:This} {x:is} my {o:bag}."
+    },
+    {
+     "p": [
+      [
+       "응",
+       "x"
+      ],
+      [
+       ", 나도 ",
+       ""
+      ],
+      [
+       "배고파",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Yeah}, I {v:am hungry} too."
+    },
+    {
+     "p": [
+      [
+       "너",
+       "w"
+      ],
+      [
+       " 내일 학교 ",
+       ""
+      ],
+      [
+       "갈",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "거야",
+       "x"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "Are {w:you} {v:going} to school tomorrow?"
+    }
+   ],
+   "extra": {
+    "title": "Asking to switch",
+    "text": "Friends often agree out loud: 우리 말 놓을까요? (shall we drop the polite speech?). Until someone says it, stay with 요."
+   },
+   "watch": {
+    "no": [
+     "선생님, 뭐 해?"
+    ],
+    "yes": [
+     "선생님, 뭐 하세요?"
+    ],
+    "why": "반말 to a teacher, a boss or a stranger is rude. Use it only with someone close and the same age or younger, or after they tell you 말 놓으세요."
+   },
+   "find": "(^|\\s)(나는|내가|나도|너는|너도|너|응),?\\s"
+  },
+  {
+   "id": "t3-banmal-ja-ni-ara",
+   "title": "자, 니, 아라, 구나: casual-only endings",
+   "tag": "Casual speech",
+   "rule": "Some endings live only in casual speech. <b>자</b> means \"let's\", <b>니?</b> or the rougher <b>냐?</b> asks a question, <b>아라/어라</b> gives an order (older to younger), and <b>구나</b> says \"oh, I see!\". Friends mostly just use 아/어 for all of these.",
+   "pattern": [
+    [
+     "t",
+     "When, where",
+     "일찍, 여기서"
+    ],
+    [
+     "v",
+     "Verb stem",
+     "가, 먹, 하"
+    ],
+    [
+     "x",
+     "Casual ending",
+     "",
+     "자 / 니 / 아라"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "",
+     "가다",
+     "먹다"
+    ],
+    "rows": [
+     [
+      "Let's",
+      "가<b>자</b>",
+      "먹<b>자</b>"
+     ],
+     [
+      "Question",
+      "가<b>니</b>?",
+      "먹<b>니</b>?"
+     ],
+     [
+      "Order",
+      "가<b>라</b>",
+      "먹<b>어라</b>"
+     ],
+     [
+      "Don't",
+      "가<b>지 마</b>",
+      "먹<b>지 마</b>"
+     ],
+     [
+      "Oh, I see",
+      "가<b>는구나</b>",
+      "먹<b>는구나</b>"
+     ]
+    ],
+    "note": "With describing words 구나 goes straight on the stem: 춥<b>구나</b>, 예쁘<b>구나</b>."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "우리 같이 ",
+       ""
+      ],
+      [
+       "가",
+       "v"
+      ],
+      [
+       "자",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Let us} {v:go} together."
+    },
+    {
+     "p": [
+      [
+       "너 밥 ",
+       ""
+      ],
+      [
+       "먹",
+       "v"
+      ],
+      [
+       "었니",
+       "x"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{x:Did} you {v:eat}?"
+    },
+    {
+     "p": [
+      [
+       "일찍",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "일어나",
+       "v"
+      ],
+      [
+       "라",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{v:Get up} {t:early}."
+    },
+    {
+     "p": [
+      [
+       "여기서",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "기다리",
+       "v"
+      ],
+      [
+       "지 마",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Do not} {v:wait} {t:here}."
+    },
+    {
+     "p": [
+      [
+       "아, 오늘 ",
+       ""
+      ],
+      [
+       "춥",
+       "v"
+      ],
+      [
+       "구나",
+       "x"
+      ],
+      [
+       "!",
+       ""
+      ]
+     ],
+     "en": "{x:Oh}, it {v:is cold} today!"
+    }
+   ],
+   "watch": {
+    "no": [
+     "선생님, 같이 가자."
+    ],
+    "yes": [
+     "선생님, 같이 가요."
+    ],
+    "why": "자, 니 and 아라 are casual. To anyone older or senior use 요 forms: 가요, 가세요, 갈까요?"
+   },
+   "find": "[었았했]니\\?|[가-힣]냐\\?|구나[.!]|(같이|우리) [가-힣]+자[.!]"
+  },
+  {
+   "id": "t3-plain-form",
+   "title": "ㄴ다/는다: the plain form for diaries and books",
+   "tag": "Casual speech",
+   "rule": "The <b>plain form</b> (한다체) speaks to no one in particular, so it is used in diaries, essays, news, books and TOPIK writing answers. Verbs add <b>ㄴ다</b> after a vowel and <b>는다</b> after a consonant. Describing words, the past and the future simply end in <b>다</b>.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "who or what"
+    ],
+    [
+     "v",
+     "Stem",
+     "가, 먹, 좋"
+    ],
+    [
+     "x",
+     "Plain ending",
+     "",
+     "ㄴ다 / 는다 / 다",
+     "nda / neunda / da"
+    ]
+   ],
+   "table": {
+    "title": "How it changes",
+    "cols": [
+     "",
+     "Word",
+     "Plain form"
+    ],
+    "rows": [
+     [
+      "Verb, vowel",
+      "가다",
+      "<b>간다</b>"
+     ],
+     [
+      "Verb, consonant",
+      "먹다",
+      "먹<b>는다</b>"
+     ],
+     [
+      "Verb, ㄹ",
+      "살다",
+      "<b>산다</b>"
+     ],
+     [
+      "Describing",
+      "좋다",
+      "좋<b>다</b>"
+     ],
+     [
+      "Noun",
+      "학생",
+      "학생<b>이다</b>"
+     ],
+     [
+      "Past",
+      "갔어요",
+      "갔<b>다</b>"
+     ],
+     [
+      "Future",
+      "갈 거예요",
+      "갈 <b>것이다</b>"
+     ],
+     [
+      "Not",
+      "안 가요",
+      "가<b>지 않는다</b>"
+     ]
+    ],
+    "note": "ㄹ drops before ㄴ: 살다 gives 산다, 만들다 gives 만든다."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "나는",
+       "w"
+      ],
+      [
+       " 매일 아침 ",
+       ""
+      ],
+      [
+       "운동",
+       "v"
+      ],
+      [
+       "한다",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {v:exercise} every morning."
+    },
+    {
+     "p": [
+      [
+       "오늘은",
+       "w"
+      ],
+      [
+       " 날씨가 ",
+       ""
+      ],
+      [
+       "좋",
+       "v"
+      ],
+      [
+       "다",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:Today} the weather {v:is good}."
+    },
+    {
+     "p": [
+      [
+       "우리는",
+       "w"
+      ],
+      [
+       " 어제 바다에 ",
+       ""
+      ],
+      [
+       "갔",
+       "v"
+      ],
+      [
+       "다",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:We} {v:went} to the sea yesterday."
+    },
+    {
+     "p": [
+      [
+       "한국 사람들은",
+       "w"
+      ],
+      [
+       " 김치를 많이 ",
+       ""
+      ],
+      [
+       "먹",
+       "v"
+      ],
+      [
+       "는다",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:Koreans} {v:eat} a lot of kimchi."
+    }
+   ],
+   "extra": {
+    "title": "Not for talking",
+    "text": "Said to someone's face, the plain form sounds like reading aloud or thinking aloud. To people, use 해요 or 반말."
+   },
+   "watch": {
+    "no": [
+     "나는 학교에 가다."
+    ],
+    "yes": [
+     "나는 학교에 간다."
+    ],
+    "why": "가다 is only the dictionary form. In a sentence verbs need ㄴ다 or 는다: 간다, 먹는다. Only describing words stay as they are: 좋다."
+   },
+   "find": "(는다|한다|간다|온다|았다|었다|였다|했다)\\."
+  },
+  {
+   "id": "t3-quote-dago",
+   "title": "다고 하다: someone said that…",
+   "tag": "Reporting speech",
+   "rule": "To pass on what someone said, take the plain form and add <b>고 하다</b>: 바쁘다 + 고 해요 = 바쁘다고 해요. Nouns take <b>(이)라고</b>. For someone's exact words, put them in quotes and add <b>라고</b>.",
+   "pattern": [
+    [
+     "w",
+     "Speaker",
+     "who said it"
+    ],
+    [
+     "o",
+     "What was said",
+     "plain form"
+    ],
+    [
+     "x",
+     "Quote",
+     "",
+     "다고 하다"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "",
+     "Word",
+     "Reported"
+    ],
+    "rows": [
+     [
+      "Verb, vowel",
+      "가다",
+      "<b>간다고</b>"
+     ],
+     [
+      "Verb, consonant",
+      "먹다",
+      "먹<b>는다고</b>"
+     ],
+     [
+      "Describing",
+      "바쁘다",
+      "바쁘<b>다고</b>"
+     ],
+     [
+      "Noun, vowel",
+      "친구",
+      "친구<b>라고</b>"
+     ],
+     [
+      "Noun, consonant",
+      "학생",
+      "학생<b>이라고</b>"
+     ],
+     [
+      "Past",
+      "갔다",
+      "갔<b>다고</b>"
+     ],
+     [
+      "Future",
+      "갈 것이다",
+      "갈 <b>거라고</b>"
+     ]
+    ],
+    "note": "Then add 해요, 했어요 or another saying verb: 말하다, 듣다."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "민수 씨가",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "오늘 바쁘",
+       "o"
+      ],
+      [
+       "다고",
+       "x"
+      ],
+      [
+       " 했어요.",
+       ""
+      ]
+     ],
+     "en": "{w:Minsu} said {o:he is busy today}."
+    },
+    {
+     "p": [
+      [
+       "뉴스에서",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "내일 비가 온",
+       "o"
+      ],
+      [
+       "다고",
+       "x"
+      ],
+      [
+       " 했어요.",
+       ""
+      ]
+     ],
+     "en": "{w:The news} said {o:it will rain tomorrow}."
+    },
+    {
+     "p": [
+      [
+       "친구가",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "이 식당이 맛있",
+       "o"
+      ],
+      [
+       "다고",
+       "x"
+      ],
+      [
+       " 해요.",
+       ""
+      ]
+     ],
+     "en": "{w:My friend} says {o:this restaurant is good}."
+    },
+    {
+     "p": [
+      [
+       "선생님이",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "내일 시험",
+       "o"
+      ],
+      [
+       "이라고",
+       "x"
+      ],
+      [
+       " 하셨어요.",
+       ""
+      ]
+     ],
+     "en": "{w:The teacher} said {o:the exam is tomorrow}."
+    },
+    {
+     "p": [
+      [
+       "아이가",
+       "w"
+      ],
+      [
+       " \"",
+       ""
+      ],
+      [
+       "엄마",
+       "o"
+      ],
+      [
+       "\"",
+       ""
+      ],
+      [
+       "라고",
+       "x"
+      ],
+      [
+       " 불렀어요.",
+       ""
+      ]
+     ],
+     "en": "{w:The child} called out \"{o:Mum}\"."
+    }
+   ],
+   "extra": {
+    "title": "(이)라고 하다: is called",
+    "text": "The same pattern names things: 이건 한국어로 뭐라고 해요? (what is this called in Korean?) 저는 사라라고 합니다 (I am called Sara)."
+   },
+   "watch": {
+    "no": [
+     "친구가 바빠요고 했어요."
+    ],
+    "yes": [
+     "친구가 바쁘다고 했어요."
+    ],
+    "why": "다고 goes on the plain form, never on 요. Turn the sentence into the plain form first (바쁘다, 간다, 학생이다), then add 고."
+   },
+   "find": "[다라]고 (해|했|하|말|들)"
+  },
+  {
+   "id": "t3-quote-nyago-rago-jago",
+   "title": "냐고, (으)라고, 자고: asked, told, suggested",
+   "tag": "Reporting speech",
+   "rule": "Questions, orders and suggestions are passed on with their own endings. A question takes <b>냐고</b>, an order <b>(으)라고</b>, a \"let's\" <b>자고</b>, and a \"please give me\" <b>달라고</b>.",
+   "pattern": [
+    [
+     "w",
+     "Speaker",
+     "who said it"
+    ],
+    [
+     "o",
+     "What was said",
+     "verb stem"
+    ],
+    [
+     "x",
+     "Quote ending",
+     "",
+     "냐고 / 라고 / 자고"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "They said",
+     "Example",
+     "Reported"
+    ],
+    "rows": [
+     [
+      "Statement",
+      "가요",
+      "<b>간다고</b>"
+     ],
+     [
+      "Question",
+      "가요?",
+      "가<b>냐고</b>"
+     ],
+     [
+      "Order",
+      "가세요",
+      "가<b>라고</b>"
+     ],
+     [
+      "Don't",
+      "가지 마세요",
+      "가지 <b>말라고</b>"
+     ],
+     [
+      "Let's",
+      "같이 가요",
+      "가<b>자고</b>"
+     ],
+     [
+      "Give me",
+      "주세요",
+      "<b>달라고</b>"
+     ]
+    ],
+    "note": "After a consonant: 먹<b>냐고</b> (also 먹느냐고), 읽<b>으라고</b>."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "친구가",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "어디 가",
+       "o"
+      ],
+      [
+       "냐고",
+       "x"
+      ],
+      [
+       " 물었어요.",
+       ""
+      ]
+     ],
+     "en": "{w:My friend} asked {o:where I was going}."
+    },
+    {
+     "p": [
+      [
+       "의사 선생님이",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "물을 많이 마시",
+       "o"
+      ],
+      [
+       "라고",
+       "x"
+      ],
+      [
+       " 했어요.",
+       ""
+      ]
+     ],
+     "en": "{w:The doctor} told me {o:to drink lots of water}."
+    },
+    {
+     "p": [
+      [
+       "민수 씨가",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "주말에 같이 영화 보",
+       "o"
+      ],
+      [
+       "자고",
+       "x"
+      ],
+      [
+       " 했어요.",
+       ""
+      ]
+     ],
+     "en": "{w:Minsu} suggested {o:seeing a film together at the weekend}."
+    },
+    {
+     "p": [
+      [
+       "엄마가",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "늦",
+       "o"
+      ],
+      [
+       "지 말라고",
+       "x"
+      ],
+      [
+       " 하셨어요.",
+       ""
+      ]
+     ],
+     "en": "{w:Mum} told me {x:not} {o:to be late}."
+    }
+   ],
+   "extra": {
+    "title": "달라고 or 주라고",
+    "text": "If the favour is for the person asking, use 달라고: 도와 달라고 했어요 (they asked me to help them). If it is for someone else, use 주라고: 동생을 도와주라고 했어요."
+   },
+   "watch": {
+    "no": [
+     "가세요라고 했어요."
+    ],
+    "yes": [
+     "가라고 했어요."
+    ],
+    "why": "A reported order drops the polite ending: take the stem and add (으)라고. 앉으세요 becomes 앉으라고, 하세요 becomes 하라고."
+   },
+   "find": "(냐고|자고|달라고|말라고|으라고|시라고) "
+  },
+  {
+   "id": "t3-quote-short",
+   "title": "대요, 래요, 냬요, 재요: short quotes",
+   "tag": "Reporting speech",
+   "rule": "In speech the reporting endings shrink: 다고 해요 becomes <b>대요</b>, (이)라고 해요 becomes <b>(이)래요</b>, 냐고 해요 becomes <b>냬요</b> and 자고 해요 becomes <b>재요</b>. Use them to pass on news and things you heard.",
+   "pattern": [
+    [
+     "w",
+     "Source",
+     "who said it"
+    ],
+    [
+     "o",
+     "The news",
+     "plain form"
+    ],
+    [
+     "x",
+     "Short quote",
+     "",
+     "대요 / 래요"
+    ]
+   ],
+   "table": {
+    "title": "How it shrinks",
+    "cols": [
+     "",
+     "Long",
+     "Short"
+    ],
+    "rows": [
+     [
+      "Statement",
+      "간다고 해요",
+      "<b>간대요</b>"
+     ],
+     [
+      "Describing",
+      "좋다고 해요",
+      "<b>좋대요</b>"
+     ],
+     [
+      "Noun",
+      "의사라고 해요",
+      "<b>의사래요</b>"
+     ],
+     [
+      "Question",
+      "가냐고 해요",
+      "<b>가냬요</b>"
+     ],
+     [
+      "Order",
+      "가라고 해요",
+      "<b>가래요</b>"
+     ],
+     [
+      "Let's",
+      "가자고 해요",
+      "<b>가재요</b>"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "민수 씨가",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "오늘 못 온",
+       "o"
+      ],
+      [
+       "대요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:Minsu} says {o:he cannot come today}."
+    },
+    {
+     "p": [
+      [
+       "뉴스에서",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "내일 아주 춥",
+       "o"
+      ],
+      [
+       "대요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:The news} says {o:it will be very cold tomorrow}."
+    },
+    {
+     "p": [
+      [
+       "그 사람",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "의사",
+       "o"
+      ],
+      [
+       "래요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "Apparently {w:that person} {o:is a doctor}."
+    },
+    {
+     "p": [
+      [
+       "선생님이",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "내일 일찍 오",
+       "o"
+      ],
+      [
+       "래요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:The teacher} says {o:to come early tomorrow}."
+    },
+    {
+     "p": [
+      [
+       "친구가",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "같이 점심 먹",
+       "o"
+      ],
+      [
+       "재요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:My friend} suggests {o:having lunch together}."
+    }
+   ],
+   "extra": {
+    "title": "대요 or 데요",
+    "text": "대요 (from 다고 해요) passes on what someone else said. 데요 is a different ending: 좋은데요 (it is nice, though). They sound the same, so watch the spelling."
+   },
+   "watch": {
+    "no": [
+     "내일 비가 와대요."
+    ],
+    "yes": [
+     "내일 비가 온대요."
+    ],
+    "why": "대요 comes from 다고 해요, so it sits on the plain form: 온대요, 먹는대요. Only describing words and the past add it straight to the stem: 춥대요, 왔대요."
+   },
+   "find": "(대요|냬요|재요|이래요)"
+  },
+  {
+   "id": "t3-passive-suffix",
+   "title": "이/히/리/기: it gets done",
+   "tag": "Passive and change",
+   "rule": "Many verbs turn passive with a small extra syllable: <b>이, 히, 리</b> or <b>기</b>. 보다 (see) becomes 보이다 (be seen), 듣다 becomes 들리다 (be heard). Which one a verb takes is not a rule, so learn them as words. 하다 verbs use <b>되다</b>: 사용되다.",
+   "pattern": [
+    [
+     "w",
+     "Thing",
+     "what it happens to"
+    ],
+    [
+     "v",
+     "Verb stem",
+     "보, 잡, 열"
+    ],
+    [
+     "x",
+     "Passive",
+     "",
+     "이/히/리/기"
+    ]
+   ],
+   "table": {
+    "title": "How it changes",
+    "cols": [
+     "Active",
+     "Passive",
+     "Means"
+    ],
+    "rows": [
+     [
+      "보다",
+      "보<b>이</b>다",
+      "be seen"
+     ],
+     [
+      "쓰다",
+      "쓰<b>이</b>다",
+      "be written"
+     ],
+     [
+      "잡다",
+      "잡<b>히</b>다",
+      "be caught"
+     ],
+     [
+      "닫다",
+      "닫<b>히</b>다",
+      "be closed"
+     ],
+     [
+      "듣다",
+      "들<b>리</b>다",
+      "be heard"
+     ],
+     [
+      "열다",
+      "열<b>리</b>다",
+      "be opened"
+     ],
+     [
+      "팔다",
+      "팔<b>리</b>다",
+      "be sold"
+     ],
+     [
+      "안다",
+      "안<b>기</b>다",
+      "be hugged"
+     ],
+     [
+      "끊다",
+      "끊<b>기</b>다",
+      "be cut off"
+     ],
+     [
+      "사용하다",
+      "사용<b>되</b>다",
+      "be used"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "여기에서 ",
+       ""
+      ],
+      [
+       "바다가",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "보",
+       "v"
+      ],
+      [
+       "여요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "From here {w:the sea} {v:is visible}."
+    },
+    {
+     "p": [
+      [
+       "문이",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "닫",
+       "v"
+      ],
+      [
+       "혀",
+       "x"
+      ],
+      [
+       " 있어요.",
+       ""
+      ]
+     ],
+     "en": "{w:The door} {v:is closed}."
+    },
+    {
+     "p": [
+      [
+       "밖에서 ",
+       ""
+      ],
+      [
+       "이상한 소리가",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "들",
+       "v"
+      ],
+      [
+       "려요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {v:can hear} {w:a strange noise} outside."
+    },
+    {
+     "p": [
+      [
+       "도둑이",
+       "w"
+      ],
+      [
+       " 경찰에게 ",
+       ""
+      ],
+      [
+       "잡",
+       "v"
+      ],
+      [
+       "혔어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:The thief} {v:was caught} by the police."
+    },
+    {
+     "p": [
+      [
+       "이 책은",
+       "w"
+      ],
+      [
+       " 많이 ",
+       ""
+      ],
+      [
+       "팔",
+       "v"
+      ],
+      [
+       "렸어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:This book} {v:sold} a lot of copies."
+    }
+   ],
+   "extra": {
+    "title": "Done to someone: 받다, 당하다",
+    "text": "Some 하다 verbs make the passive with 받다 (good or neutral: 사랑받다, 초대받다) or 당하다 (something bad: 사기당하다, be cheated)."
+   },
+   "watch": {
+    "no": [
+     "문이 닫았어요."
+    ],
+    "yes": [
+     "문이 닫혔어요."
+    ],
+    "why": "When the door is the subject, nobody in the sentence does the closing, so the verb must be passive: 닫혔어요. With a person, 문을 닫았어요 is right."
+   },
+   "find": "(보여|보이|들려|들리|열려|열리|닫혀|닫히|잡혀|잡히|팔려|팔리|안겨|끊겨|쓰여)"
+  },
+  {
+   "id": "t3-ajida",
+   "title": "아/어지다: become, get done",
+   "tag": "Passive and change",
+   "rule": "<b>아/어지다</b> after a describing word means \"become\": 추워지다 (get cold), 좋아지다 (get better). After a verb it means the thing gets done or happens by itself: 만들어지다 (be made). It describes a change, so it often comes with the past or 고 있다.",
+   "pattern": [
+    [
+     "w",
+     "Thing",
+     "what changes"
+    ],
+    [
+     "v",
+     "Stem",
+     "춥, 좋, 만들"
+    ],
+    [
+     "x",
+     "Become",
+     "",
+     "아지다 / 어지다"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "날씨가",
+       "w"
+      ],
+      [
+       " 많이 ",
+       ""
+      ],
+      [
+       "추워",
+       "v"
+      ],
+      [
+       "졌어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:The weather} {x:has got} much {v:colder}."
+    },
+    {
+     "p": [
+      [
+       "한국어 실력이",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "좋아",
+       "v"
+      ],
+      [
+       "졌어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:My Korean} {x:has got} {v:better}."
+    },
+    {
+     "p": [
+      [
+       "요즘 ",
+       ""
+      ],
+      [
+       "물가가",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "비싸",
+       "v"
+      ],
+      [
+       "지고 있어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:Prices} {x:are getting} {v:higher} these days."
+    },
+    {
+     "p": [
+      [
+       "이 다리는",
+       "w"
+      ],
+      [
+       " 백 년 전에 ",
+       ""
+      ],
+      [
+       "만들어",
+       "v"
+      ],
+      [
+       "졌어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:This bridge} {x:was} {v:built} a hundred years ago."
+    }
+   ],
+   "extra": {
+    "title": "Feelings: 아/어하다 or 아/어지다",
+    "text": "슬퍼하다 is showing sadness; 슬퍼지다 is becoming sad: 그 노래를 들으면 슬퍼져요 (that song makes me sad)."
+   },
+   "watch": {
+    "no": [
+     "날씨가 춥게 됐어요."
+    ],
+    "yes": [
+     "날씨가 추워졌어요."
+    ],
+    "why": "For a change in how something is, put 아/어지다 on the describing word. 게 되다 is for how things turned out for a person: 한국에 가게 됐어요."
+   },
+   "find": "(?<![가갖])(졌어요|졌습니다|졌다|져요|져서|지고 있어요)"
+  },
+  {
+   "id": "t3-ge-hada",
+   "title": "게 하다: make or let someone do",
+   "tag": "Passive and change",
+   "rule": "Put <b>게 하다</b> after a verb to make or let someone do it: 아이를 자게 했어요 (made or let the child sleep). <b>게 만들다</b> is stronger: \"made it happen\". <b>도록 하세요</b> is a polite way to tell someone what to do.",
+   "pattern": [
+    [
+     "w",
+     "Causer",
+     "who makes it happen"
+    ],
+    [
+     "o",
+     "Doer",
+     "을/를 or 에게"
+    ],
+    [
+     "v",
+     "Action",
+     "verb stem"
+    ],
+    [
+     "x",
+     "Make, let",
+     "",
+     "게 하다"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "엄마가",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "아이에게",
+       "o"
+      ],
+      [
+       " 채소를 ",
+       ""
+      ],
+      [
+       "먹",
+       "v"
+      ],
+      [
+       "게 했어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:Mum} {x:made} {o:the child} {v:eat} vegetables."
+    },
+    {
+     "p": [
+      [
+       "선생님이",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "학생들을",
+       "o"
+      ],
+      [
+       " 일찍 ",
+       ""
+      ],
+      [
+       "집에 가",
+       "v"
+      ],
+      [
+       "게 하셨어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:The teacher} {x:let} {o:the students} {v:go home} early."
+    },
+    {
+     "p": [
+      [
+       "그 영화가",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "저를",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "울",
+       "v"
+      ],
+      [
+       "게 만들었어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:That film} {x:made} {o:me} {v:cry}."
+    },
+    {
+     "p": [
+      [
+       "부모님이",
+       "w"
+      ],
+      [
+       " 밤에 ",
+       ""
+      ],
+      [
+       "나가",
+       "v"
+      ],
+      [
+       "지 못하게 하세요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:My parents} {x:do not let} me {v:go out} at night."
+    },
+    {
+     "p": [
+      [
+       "내일은 아홉 시까지 ",
+       ""
+      ],
+      [
+       "오",
+       "v"
+      ],
+      [
+       "도록 하세요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Please} {v:come} by nine tomorrow."
+    }
+   ],
+   "watch": {
+    "no": [
+     "엄마가 저를 청소하게 됐어요."
+    ],
+    "yes": [
+     "엄마가 저를 청소하게 했어요."
+    ],
+    "why": "게 하다 means someone makes it happen. 게 되다 means it just turned out that way, with nobody pushing: 청소하게 됐어요 (I ended up cleaning)."
+   },
+   "find": "게 (했|하|하셨|만들|만드)|도록 하"
+  },
+  {
+   "id": "t3-geodeunyo-janayo",
+   "title": "거든요, 잖아요: you see…, you know…",
+   "tag": "Talking naturally",
+   "rule": "<b>거든요</b> gives a reason the listener does not know yet, \"you see\", or opens a story. <b>잖아요</b> reminds them of something they already know, \"you know\". Both are very common in speech, but can sound pushy to someone senior.",
+   "pattern": [
+    [
+     "t",
+     "What happened",
+     "the first sentence"
+    ],
+    [
+     "o",
+     "Reason",
+     "stem: 있, 오, 봤"
+    ],
+    [
+     "x",
+     "Ending",
+     "",
+     "거든요 / 잖아요"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "오늘은 못 가요",
+       "t"
+      ],
+      [
+       ". ",
+       ""
+      ],
+      [
+       "내일 시험이 있",
+       "o"
+      ],
+      [
+       "거든요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:I cannot go today}. {o:I have an exam tomorrow}, {x:you see}."
+    },
+    {
+     "p": [
+      [
+       "어제 정말 놀랐어요",
+       "t"
+      ],
+      [
+       ". ",
+       ""
+      ],
+      [
+       "길에서 배우를 봤",
+       "o"
+      ],
+      [
+       "거든요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:I got such a surprise yesterday}. {o:I saw an actor in the street}, {x:you see}."
+    },
+    {
+     "p": [
+      [
+       "우산 가져가세요",
+       "t"
+      ],
+      [
+       ". ",
+       ""
+      ],
+      [
+       "밖에 비가 오",
+       "o"
+      ],
+      [
+       "잖아요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:Take an umbrella}. {o:It is raining outside}, {x:you know}."
+    },
+    {
+     "p": [
+      [
+       "제가 말했",
+       "o"
+      ],
+      [
+       "잖아요",
+       "x"
+      ],
+      [
+       ". ",
+       ""
+      ],
+      [
+       "그 식당은 월요일에 쉬어요",
+       "t"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:I told you}, {x:remember}? {t:That restaurant is closed on Mondays}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "선생님, 제가 말했잖아요."
+    ],
+    "yes": [
+     "선생님, 제가 말씀드렸는데요."
+    ],
+    "why": "잖아요 can sound like \"I told you so\". To a teacher or boss, soften it with 는데요, or give the reason with 아서/어서."
+   },
+   "find": "(거든요|잖아요|거든|잖아)"
+  },
+  {
+   "id": "t3-deon",
+   "title": "던, 았/었던: the one I used to…",
+   "tag": "Talking naturally",
+   "rule": "<b>던</b> describes a noun by looking back: something that used to happen, or was going on and stopped: 먹던 빵 (the bread I was eating). <b>았/었던</b> is something done back then and over: 갔던 곳 (a place I went to). Both carry a feeling of memory.",
+   "pattern": [
+    [
+     "v",
+     "Verb stem",
+     "먹, 살, 갔"
+    ],
+    [
+     "x",
+     "Looking back",
+     "",
+     "던 / 았던 / 었던"
+    ],
+    [
+     "o",
+     "Noun",
+     "the thing remembered"
+    ]
+   ],
+   "table": {
+    "title": "Three ways to look back",
+    "cols": [
+     "",
+     "Example",
+     "Means"
+    ],
+    "rows": [
+     [
+      "(으)ㄴ",
+      "먹은 빵",
+      "ate it, done"
+     ],
+     [
+      "던",
+      "먹<b>던</b> 빵",
+      "was eating"
+     ],
+     [
+      "았/었던",
+      "먹<b>었던</b> 빵",
+      "ate back then"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "이건 제가 어릴 때 ",
+       ""
+      ],
+      [
+       "살",
+       "v"
+      ],
+      [
+       "던",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "집",
+       "o"
+      ],
+      [
+       "이에요.",
+       ""
+      ]
+     ],
+     "en": "This is {o:the house} I {x:used to} {v:live} in as a child."
+    },
+    {
+     "p": [
+      [
+       "먹",
+       "v"
+      ],
+      [
+       "던",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "빵",
+       "o"
+      ],
+      [
+       "을 책상에 두었어요.",
+       ""
+      ]
+     ],
+     "en": "I left {o:the bread} I {x:was} {v:eating} on the desk."
+    },
+    {
+     "p": [
+      [
+       "지난여름에 ",
+       ""
+      ],
+      [
+       "갔",
+       "v"
+      ],
+      [
+       "던",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "바다",
+       "o"
+      ],
+      [
+       "가 생각나요.",
+       ""
+      ]
+     ],
+     "en": "I keep thinking of {o:the beach} we {v:went} to last summer."
+    },
+    {
+     "p": [
+      [
+       "예전에 자주 ",
+       ""
+      ],
+      [
+       "듣",
+       "v"
+      ],
+      [
+       "던",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "노래",
+       "o"
+      ],
+      [
+       "가 나와요.",
+       ""
+      ]
+     ],
+     "en": "{o:A song} I {x:used to} {v:listen} to a lot is playing."
+    }
+   ],
+   "watch": {
+    "no": [
+     "제가 졸업하던 학교예요."
+    ],
+    "yes": [
+     "제가 졸업한 학교예요."
+    ],
+    "why": "던 means the action went on for a while or was cut off. A one-time finished event like graduating takes (으)ㄴ: 졸업한 학교. 다니던 학교 (the school I went to) is fine."
+   },
+   "find": "[가-힣]던 [가-힣]"
+  },
+  {
+   "id": "t3-boida-na-boda",
+   "title": "아/어 보이다, 나 보다: looks, seems",
+   "tag": "Guessing",
+   "rule": "<b>아/어 보이다</b> after a describing word says how something looks: 맛있어 보여요 (it looks tasty). <b>나 보다</b> after a verb, or <b>(으)ㄴ가 보다</b> after a describing word, means \"I gather\": a guess from a sign you noticed.",
+   "pattern": [
+    [
+     "w",
+     "Thing",
+     "what you notice"
+    ],
+    [
+     "v",
+     "Stem",
+     "맛있, 바쁘, 오"
+    ],
+    [
+     "x",
+     "Looks, seems",
+     "",
+     "보이다 / 나 보다"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "",
+     "Looks",
+     "Seems (a sign)"
+    ],
+    "rows": [
+     [
+      "Describing",
+      "바<b>빠 보여요</b>",
+      "바<b>쁜가 봐요</b>"
+     ],
+     [
+      "Verb",
+      "-",
+      "비가 오<b>나 봐요</b>"
+     ],
+     [
+      "Past",
+      "피곤해 <b>보였어요</b>",
+      "갔<b>나 봐요</b>"
+     ]
+    ],
+    "note": "아/어 보이다 goes with describing words: 좋아 보여요, 피곤해 보여요."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "이 케이크",
+       "w"
+      ],
+      [
+       " 정말 ",
+       ""
+      ],
+      [
+       "맛있어",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "보여요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:This cake} {x:looks} really {v:tasty}."
+    },
+    {
+     "p": [
+      [
+       "민수 씨가",
+       "w"
+      ],
+      [
+       " 오늘 ",
+       ""
+      ],
+      [
+       "피곤해",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "보여요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:Minsu} {x:looks} {v:tired} today."
+    },
+    {
+     "p": [
+      [
+       "밖에 ",
+       ""
+      ],
+      [
+       "비가",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "오",
+       "v"
+      ],
+      [
+       "나 봐요",
+       "x"
+      ],
+      [
+       ". 사람들이 우산을 써요.",
+       ""
+      ]
+     ],
+     "en": "{x:It must be} {v:raining} outside. People have umbrellas up."
+    },
+    {
+     "p": [
+      [
+       "그 식당이",
+       "w"
+      ],
+      [
+       " 아주 ",
+       ""
+      ],
+      [
+       "유명한",
+       "v"
+      ],
+      [
+       "가 봐요",
+       "x"
+      ],
+      [
+       ". 줄이 길어요.",
+       ""
+      ]
+     ],
+     "en": "{w:That restaurant} {x:must be} very {v:famous}. The queue is long."
+    },
+    {
+     "p": [
+      [
+       "두 사람이",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "싸웠",
+       "v"
+      ],
+      [
+       "나 봐요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:Those two} {x:must have} {v:had a fight}."
+    }
+   ],
+   "extra": {
+    "title": "는 모양이다",
+    "text": "A firmer, more formal guess: 밖에 비가 오는 모양이에요 (it seems to be raining outside). It takes the noun-describing forms: 온 모양이다, 올 모양이다."
+   },
+   "watch": {
+    "no": [
+     "저는 피곤해 보여요."
+    ],
+    "yes": [
+     "저는 피곤해요."
+    ],
+    "why": "보이다 and 나 보다 are guesses from the outside. Your own feelings you know for sure, so say them plainly."
+   },
+   "find": "(나|한가|은가|운가|쁜가|픈가|인가) 봐요|(아|어|여|워|해|와|파|빠|러|라) 보여|모양이"
+  },
+  {
+   "id": "t3-eul-tende-tenikka",
+   "title": "(으)ㄹ 텐데, (으)ㄹ 테니까: I expect…",
+   "tag": "Guessing",
+   "rule": "Both grow from \"I expect\". <b>(으)ㄹ 텐데</b> sets up a guess as the background, often a worry or a kind thought: 바쁘실 텐데 와 주셔서 고마워요. <b>(으)ㄹ 테니까</b> says \"I will do this, so you…\" or \"it will be so, so…\", and leads to a request or suggestion.",
+   "pattern": [
+    [
+     "t",
+     "Guess or plan",
+     "stem: 바쁘, 하, 춥"
+    ],
+    [
+     "x",
+     "I expect",
+     "",
+     "ㄹ 텐데 / 테니까",
+     "l tende / tenikka"
+    ],
+    [
+     "o",
+     "Then",
+     "thanks, a request"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "바쁘",
+       "t"
+      ],
+      [
+       "실 텐데",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "와 주셔서 고마워요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:You must be busy}, {x:so} {o:thank you for coming}."
+    },
+    {
+     "p": [
+      [
+       "지금 출발하면 늦",
+       "t"
+      ],
+      [
+       "을 텐데",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "택시를 타세요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:You will be late if you leave now}, {x:so} {o:take a taxi}."
+    },
+    {
+     "p": [
+      [
+       "제가 요리할",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "테니까",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "설거지 좀 해 주세요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:I will cook}, {x:so} {o:please do the dishes}."
+    },
+    {
+     "p": [
+      [
+       "날씨가 추울",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "테니까",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "따뜻하게 입으세요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:It will be cold}, {x:so} {o:dress warmly}."
+    }
+   ],
+   "extra": {
+    "title": "Wishing: (으)면 좋을 텐데",
+    "text": "At the end of a sentence 텐데요 sounds wistful: 같이 가면 좋을 텐데요 (it would be nice if we could go together)."
+   },
+   "watch": {
+    "no": [
+     "비가 올 테니까 우산을 샀어요."
+    ],
+    "yes": [
+     "비가 올 것 같아서 우산을 샀어요."
+    ],
+    "why": "테니까 must lead to a request, an offer or a plan, not to something that already happened. For a past reason use 것 같아서 or 아서/어서."
+   },
+   "find": "(텐데|테니)"
+  },
+  {
+   "id": "t3-neunji",
+   "title": "는지, (으)ㄴ지, (으)ㄹ지: whether, who, what…",
+   "tag": "Guessing",
+   "rule": "<b>는지</b> puts a question inside a sentence: 어디에 사는지 알아요? (do you know where they live?). Verbs take 는지, describing words <b>(으)ㄴ지</b>, nouns <b>인지</b>, and a guess about the future <b>(으)ㄹ지</b>. It comes before verbs like 알다, 모르다, 궁금하다, 물어보다.",
+   "pattern": [
+    [
+     "o",
+     "Inner question",
+     "어디, 언제, 뭐 …"
+    ],
+    [
+     "x",
+     "Whether",
+     "",
+     "는지 / ㄴ지 / ㄹ지",
+     "neunji / nji / lji"
+    ],
+    [
+     "v",
+     "Know, ask",
+     "알다, 모르다"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "",
+     "Word",
+     "+ 지"
+    ],
+    "rows": [
+     [
+      "Verb",
+      "가다",
+      "가<b>는지</b>"
+     ],
+     [
+      "있다, 없다",
+      "있다",
+      "있<b>는지</b>"
+     ],
+     [
+      "Describing, vowel",
+      "크다",
+      "<b>큰지</b>"
+     ],
+     [
+      "Describing, consonant",
+      "좋다",
+      "좋<b>은지</b>"
+     ],
+     [
+      "Noun",
+      "학생",
+      "학생<b>인지</b>"
+     ],
+     [
+      "Past",
+      "갔다",
+      "갔<b>는지</b>"
+     ],
+     [
+      "Future, guess",
+      "가다",
+      "<b>갈지</b>"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "민수 씨가 어디에 사",
+       "o"
+      ],
+      [
+       "는지",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "알아요",
+       "v"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{v:Do you know} {x:where} {o:Minsu lives}?"
+    },
+    {
+     "p": [
+      [
+       "이게 얼마",
+       "o"
+      ],
+      [
+       "인지",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "몰라요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {v:do not know} {x:how much} {o:this is}."
+    },
+    {
+     "p": [
+      [
+       "내일 비가 올",
+       "o"
+      ],
+      [
+       "지",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "궁금해요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {v:wonder} {x:whether} {o:it will rain tomorrow}."
+    },
+    {
+     "p": [
+      [
+       "화장실이 어디",
+       "o"
+      ],
+      [
+       "인지",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "물어봤어요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {v:asked} {x:where} {o:the restroom was}."
+    },
+    {
+     "p": [
+      [
+       "이 영화가 얼마나 재미있",
+       "o"
+      ],
+      [
+       "는지",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "몰라요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "You {v:have no idea} {x:how} {o:fun this film is}."
+    }
+   ],
+   "extra": {
+    "title": "얼마나 …는지 몰라요",
+    "text": "This does not mean you do not know: it is strong emphasis. 얼마나 맛있는지 몰라요 = it is so delicious!"
+   },
+   "watch": {
+    "no": [
+     "어디에 가요 알아요?"
+    ],
+    "yes": [
+     "어디에 가는지 알아요?"
+    ],
+    "why": "A question inside a sentence loses its 요 and takes 는지: 어디에 가는지, 뭐가 좋은지."
+   },
+   "find": "(는지|은지|인지|올지|갈지|할지|될지|을지) |[가-힣]지 (알|몰|궁금|물어)"
+  },
+  {
+   "id": "t3-eulkka-bwa-eulji-do",
+   "title": "(으)ㄹ까 봐, (으)ㄹ지도 모르다: in case, might",
+   "tag": "Guessing",
+   "rule": "Three ways to be unsure about what is coming. <b>(으)ㄹ까 봐</b>: I worry it might happen, so I act: 늦을까 봐 택시를 탔어요. <b>(으)ㄹ까 하다</b>: a loose plan, \"I am thinking of\". <b>(으)ㄹ지도 모르다</b>: it might happen.",
+   "pattern": [
+    [
+     "t",
+     "Might happen",
+     "stem: 늦, 오, 잊"
+    ],
+    [
+     "x",
+     "Unsure",
+     "",
+     "ㄹ까 봐",
+     "lkka bwa"
+    ],
+    [
+     "o",
+     "What I do",
+     "the result"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "",
+     "Ending",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Worried",
+      "(으)ㄹ까 봐",
+      "늦<b>을까 봐</b>"
+     ],
+     [
+      "Thinking of",
+      "(으)ㄹ까 해요",
+      "<b>갈까</b> 해요"
+     ],
+     [
+      "Might",
+      "(으)ㄹ지도 몰라요",
+      "<b>올지도</b> 몰라요"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "늦",
+       "t"
+      ],
+      [
+       "을까 봐",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "택시를 탔어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:I was worried} {t:I would be late}, so {o:I took a taxi}."
+    },
+    {
+     "p": [
+      [
+       "잊어버릴",
+       "t"
+      ],
+      [
+       "까 봐",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "메모했어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:I wrote it down} {x:in case} {t:I forgot}."
+    },
+    {
+     "p": [
+      [
+       "아이가 깰",
+       "t"
+      ],
+      [
+       "까 봐",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "조용히 말했어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:I spoke quietly} {x:in case} {t:the baby woke up}."
+    },
+    {
+     "p": [
+      [
+       "주말에 ",
+       ""
+      ],
+      [
+       "부산에 갈",
+       "t"
+      ],
+      [
+       "까 해요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:I am thinking of} {t:going to Busan} at the weekend."
+    },
+    {
+     "p": [
+      [
+       "내일 비가 올",
+       "t"
+      ],
+      [
+       "지도 몰라요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:It might} {t:rain tomorrow}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "늦을까 봐 택시를 타세요."
+    ],
+    "yes": [
+     "늦을 수도 있으니까 택시를 타세요."
+    ],
+    "why": "(으)ㄹ까 봐 explains what you did or do out of worry. It cannot lead to a request or \"let us\"; for that use (으)니까."
+   },
+   "find": "[가-힣]까 봐|[가-힣]까 (해요|합니다|했)|지도 몰|지도 모르"
+  },
+  {
+   "id": "t3-jul-alda",
+   "title": "(으)ㄹ 줄 알다: know how to; I thought",
+   "tag": "Guessing",
+   "rule": "줄 has two jobs. <b>(으)ㄹ 줄 알다/모르다</b> is knowing how to do a learned skill: 운전할 줄 알아요. <b>(으)ㄴ/는 줄 알았다</b> or <b>(으)ㄹ 줄 알았다</b> is a belief, often one that turned out wrong: 쉬울 줄 알았어요 (I thought it would be easy).",
+   "pattern": [
+    [
+     "v",
+     "Skill or belief",
+     "stem: 운전하, 쉽"
+    ],
+    [
+     "x",
+     "Know how",
+     "",
+     "줄 알다 / 모르다"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "저는 ",
+       ""
+      ],
+      [
+       "운전할",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "줄 알아요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {x:know how to} {v:drive}."
+    },
+    {
+     "p": [
+      [
+       "한국 요리를 할",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "줄 몰라요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {x:do not know how to} {v:cook Korean food}."
+    },
+    {
+     "p": [
+      [
+       "한국어가 ",
+       ""
+      ],
+      [
+       "쉬울",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "줄 알았어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:I thought} Korean {v:would be easy}."
+    },
+    {
+     "p": [
+      [
+       "민수 씨가 ",
+       ""
+      ],
+      [
+       "학생인",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "줄 몰랐어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:I did not know} Minsu {v:was a student}."
+    },
+    {
+     "p": [
+      [
+       "벌써 집에 간",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "줄 알았어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:I thought} you {v:had already gone home}."
+    }
+   ],
+   "extra": {
+    "title": "줄 알다 or 수 있다",
+    "text": "줄 알다 is a skill you learned, like swimming or driving. 수 있다 also covers being able right now: 오늘은 수영할 수 없어요 (I cannot swim today)."
+   },
+   "watch": {
+    "no": [
+     "저는 피아노를 칠 줄 있어요."
+    ],
+    "yes": [
+     "저는 피아노를 칠 줄 알아요."
+    ],
+    "why": "줄 goes with 알다 and 모르다 only. With 있다 and 없다 use 수: 칠 수 있어요."
+   },
+   "find": "줄 (알|몰|아|모)"
+  },
+  {
+   "id": "t3-eodo",
+   "title": "아도/어도, 아무리: even if",
+   "tag": "Linking",
+   "rule": "<b>아도/어도</b> means \"even if\" or \"even though\": the result does not change. Put <b>아무리</b> in front for \"no matter how\": 아무리 바빠도. Nouns take <b>(이)어도</b>. As a sentence start, <b>그래도</b> means \"even so\".",
+   "pattern": [
+    [
+     "t",
+     "Even if",
+     "stem: 바쁘, 먹, 오"
+    ],
+    [
+     "x",
+     "Even if",
+     "",
+     "아도 / 어도"
+    ],
+    [
+     "o",
+     "Still",
+     "the result"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "",
+     "Word",
+     "+ 도"
+    ],
+    "rows": [
+     [
+      "ㅏ or ㅗ",
+      "비싸다",
+      "비싸<b>도</b>"
+     ],
+     [
+      "Others",
+      "먹다",
+      "먹<b>어도</b>"
+     ],
+     [
+      "하다",
+      "하다",
+      "<b>해도</b>"
+     ],
+     [
+      "ㅡ drops",
+      "바쁘다",
+      "<b>바빠도</b>"
+     ],
+     [
+      "ㅂ irregular",
+      "덥다",
+      "<b>더워도</b>"
+     ],
+     [
+      "Noun",
+      "학생",
+      "학생<b>이어도</b>"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "비가 와",
+       "t"
+      ],
+      [
+       "도",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "축구를 할 거예요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Even if} {t:it rains}, {o:we will play football}."
+    },
+    {
+     "p": [
+      [
+       "아무리 바빠",
+       "t"
+      ],
+      [
+       "도",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "아침은 먹어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:No matter how} {t:busy I am}, {o:I eat breakfast}."
+    },
+    {
+     "p": [
+      [
+       "많이 먹어",
+       "t"
+      ],
+      [
+       "도",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "살이 안 쪄요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Even if} {t:I eat a lot}, {o:I do not put on weight}."
+    },
+    {
+     "p": [
+      [
+       "약을 먹었어",
+       "t"
+      ],
+      [
+       "도",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "아직 아파요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Even though} {t:I took medicine}, {o:it still hurts}."
+    },
+    {
+     "p": [
+      [
+       "어려워요",
+       "t"
+      ],
+      [
+       ". ",
+       ""
+      ],
+      [
+       "그래도",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "재미있어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:It is hard}. {x:Even so}, {o:it is fun}."
+    }
+   ],
+   "extra": {
+    "title": "(이)라도: even just",
+    "text": "After a noun, (이)라도 also means \"at least, if nothing better\": 커피라도 마실래요? (how about at least a coffee?)"
+   },
+   "watch": {
+    "no": [
+     "아무리 바쁘지만 가요."
+    ],
+    "yes": [
+     "아무리 바빠도 가요."
+    ],
+    "why": "아무리 must be closed by 아도/어도: 아무리 바빠도, 아무리 비싸도. It never goes with 지만."
+   },
+   "find": "아무리|그래도|(어도|아도|해도|워도|와도|봐도|러도|여도|져도|빠도) "
+  },
+  {
+   "id": "t3-daga",
+   "title": "다가, 았/었다가: partway through; did, then…",
+   "tag": "Linking",
+   "rule": "<b>다가</b> means one action was going on and got cut off or changed: 가다가 돌아왔어요 (I was on my way, then came back). <b>았/었다가</b> means the first action was finished, then something else, often the opposite: 갔다가 왔어요 (went and came back). The same person does both.",
+   "pattern": [
+    [
+     "t",
+     "First action",
+     "stem: 가, 보, 샀"
+    ],
+    [
+     "x",
+     "Then",
+     "",
+     "다가 / 았다가"
+    ],
+    [
+     "o",
+     "Next",
+     "what happened"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "",
+     "Example",
+     "Means"
+    ],
+    "rows": [
+     [
+      "다가",
+      "가<b>다가</b> 왔어요",
+      "turned back on the way"
+     ],
+     [
+      "았/었다가",
+      "<b>갔다가</b> 왔어요",
+      "got there, came back"
+     ],
+     [
+      "다가",
+      "자<b>다가</b> 깼어요",
+      "woke up mid-sleep"
+     ],
+     [
+      "았/었다가",
+      "<b>샀다가</b> 바꿨어요",
+      "bought, then swapped"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "학교에 가",
+       "t"
+      ],
+      [
+       "다가",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "친구를 만났어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:On my way} {t:to school}, {o:I ran into a friend}."
+    },
+    {
+     "p": [
+      [
+       "텔레비전을 보",
+       "t"
+      ],
+      [
+       "다가",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "잠이 들었어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:While} {t:watching TV}, {o:I fell asleep}."
+    },
+    {
+     "p": [
+      [
+       "창문을 열었",
+       "t"
+      ],
+      [
+       "다가",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "추워서 닫았어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:I opened the window}, {x:then} {o:closed it because it was cold}."
+    },
+    {
+     "p": [
+      [
+       "옷을 샀",
+       "t"
+      ],
+      [
+       "다가",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "다른 색으로 바꿨어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:I bought a top}, {x:then} {o:changed it for another colour}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "제가 가다가 친구가 왔어요."
+    ],
+    "yes": [
+     "제가 가다가 넘어졌어요."
+    ],
+    "why": "다가 needs the same person in both halves. If someone else acts in the second half, use 는데: 제가 가는데 친구가 왔어요."
+   },
+   "find": "(?<=[가-힣])(?<!바)다가 "
+  },
+  {
+   "id": "t3-jamaja-daero",
+   "title": "자마자, 는 대로: as soon as",
+   "tag": "Linking",
+   "rule": "<b>자마자</b> means \"as soon as\", for anything, past or future: 집에 오자마자 잤어요. <b>는 대로</b> also means \"as soon as\" but only for what is still to come, and sounds a little more formal: 도착하는 대로 연락할게요.",
+   "pattern": [
+    [
+     "t",
+     "First",
+     "verb stem"
+    ],
+    [
+     "x",
+     "As soon as",
+     "",
+     "자마자 / 는 대로"
+    ],
+    [
+     "o",
+     "Right after",
+     "the next thing"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "집에 오",
+       "t"
+      ],
+      [
+       "자마자",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "잤어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:As soon as} {t:I got home}, {o:I went to sleep}."
+    },
+    {
+     "p": [
+      [
+       "수업이 끝나",
+       "t"
+      ],
+      [
+       "자마자",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "친구에게 전화했어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:As soon as} {t:class finished}, {o:I called my friend}."
+    },
+    {
+     "p": [
+      [
+       "일어나",
+       "t"
+      ],
+      [
+       "자마자",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "물을 마셔요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:I drink water} {x:as soon as} {t:I get up}."
+    },
+    {
+     "p": [
+      [
+       "도착하",
+       "t"
+      ],
+      [
+       "는 대로",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "연락할게요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:I will get in touch} {x:as soon as} {t:I arrive}."
+    },
+    {
+     "p": [
+      [
+       "결과가 나오",
+       "t"
+      ],
+      [
+       "는 대로",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "알려 드리겠습니다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:We will let you know} {x:as soon as} {t:the results are out}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "집에 왔자마자 잤어요.",
+     "집에 오는 대로 잤어요."
+    ],
+    "yes": [
+     "집에 오자마자 잤어요."
+    ],
+    "why": "자마자 never takes the past: the verb at the end shows the time. 는 대로 is only for things still to come."
+   },
+   "find": "(자마자|는 대로)"
+  },
+  {
+   "id": "t3-neurago",
+   "title": "느라고: because I was busy …ing",
+   "tag": "Linking",
+   "rule": "<b>느라고</b> gives a reason that is your own ongoing action, with a bad or costly result: 자느라고 전화를 못 받았어요 (I was sleeping, so I missed your call). Both halves have the same person, it takes action verbs only, and never the past before it.",
+   "pattern": [
+    [
+     "t",
+     "Busy doing",
+     "verb stem"
+    ],
+    [
+     "x",
+     "Because of",
+     "",
+     "느라고"
+    ],
+    [
+     "o",
+     "Cost",
+     "못, 늦다, 바쁘다"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "자",
+       "t"
+      ],
+      [
+       "느라고",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "전화를 못 받았어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:I was sleeping}, {x:so} {o:I missed your call}."
+    },
+    {
+     "p": [
+      [
+       "숙제하",
+       "t"
+      ],
+      [
+       "느라고",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "못 잤어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Because I was busy} {t:doing homework}, {o:I could not sleep}."
+    },
+    {
+     "p": [
+      [
+       "게임하",
+       "t"
+      ],
+      [
+       "느라고",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "밥 먹는 것도 잊었어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:I was so into the game} {x:that} {o:I forgot to eat}."
+    },
+    {
+     "p": [
+      [
+       "이사하",
+       "t"
+      ],
+      [
+       "느라고",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "돈을 많이 썼어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Because of} {t:moving house}, {o:I spent a lot of money}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "잤느라고 늦었어요.",
+     "비가 오느라고 늦었어요."
+    ],
+    "yes": [
+     "자느라고 늦었어요.",
+     "비가 와서 늦었어요."
+    ],
+    "why": "느라고 never takes the past, and the reason must be your own action. Rain is not something you do, so use 아서/어서."
+   },
+   "find": "느라"
+  },
+  {
+   "id": "t3-wihae-dorok",
+   "title": "기 위해서, 도록: in order to, so that",
+   "tag": "Linking",
+   "rule": "<b>기 위해(서)</b> is a firm, slightly formal \"in order to\"; after a noun use <b>을/를 위해(서)</b>, \"for\". <b>도록</b> means \"so that\", and can have a different person or a negative: 잊지 않도록 (so that you do not forget).",
+   "pattern": [
+    [
+     "t",
+     "Goal",
+     "verb stem or noun"
+    ],
+    [
+     "x",
+     "In order to",
+     "",
+     "위해서 / 도록"
+    ],
+    [
+     "o",
+     "What I do",
+     "the action"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "건강해지",
+       "t"
+      ],
+      [
+       "기 위해서",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "매일 운동해요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:I exercise every day} {x:in order to} {t:get healthier}."
+    },
+    {
+     "p": [
+      [
+       "한국 회사에 취직하",
+       "t"
+      ],
+      [
+       "기 위해서",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "한국어를 배워요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:I am learning Korean} {x:to} {t:get a job at a Korean company}."
+    },
+    {
+     "p": [
+      [
+       "가족",
+       "t"
+      ],
+      [
+       "을 위해서",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "열심히 일해요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:I work hard} {x:for} {t:my family}."
+    },
+    {
+     "p": [
+      [
+       "잊지 않",
+       "t"
+      ],
+      [
+       "도록",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "메모하세요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:Write it down} {x:so that} {t:you do not forget}."
+    },
+    {
+     "p": [
+      [
+       "아이가 잘 수 있",
+       "t"
+      ],
+      [
+       "도록",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "조용히 해 주세요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:Please be quiet} {x:so that} {t:the child can sleep}."
+    }
+   ],
+   "extra": {
+    "title": "도록: until, to the point that",
+    "text": "밤새도록 이야기했어요 (we talked all night long). 목이 아프도록 노래했어요 (we sang until our throats hurt)."
+   },
+   "watch": {
+    "no": [
+     "예쁘기 위해서 운동해요."
+    ],
+    "yes": [
+     "예뻐지기 위해서 운동해요."
+    ],
+    "why": "기 위해서 needs an action you can aim for. Turn a describing word into a change first with 아/어지다: 건강해지기, 예뻐지기."
+   },
+   "find": "(위해|위하여|위한|도록)"
+  },
+  {
+   "id": "t3-ryeomyeon-aya",
+   "title": "(으)려면, 아야/어야: if you want to…, only if",
+   "tag": "Linking",
+   "rule": "<b>(으)려면</b> means \"if you want to\": 명동에 가려면 4호선을 타세요. <b>아야/어야</b> names the one condition that makes the result possible, \"only if\": 연습해야 잘할 수 있어요. <b>아야겠다/어야겠다</b> means \"I had better\".",
+   "pattern": [
+    [
+     "t",
+     "Aim or condition",
+     "verb stem"
+    ],
+    [
+     "x",
+     "If, only if",
+     "",
+     "려면 / 아야"
+    ],
+    [
+     "o",
+     "Then",
+     "what is needed"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "",
+     "가다",
+     "먹다"
+    ],
+    "rows": [
+     [
+      "If you want to",
+      "가<b>려면</b>",
+      "먹<b>으려면</b>"
+     ],
+     [
+      "Only if",
+      "가<b>야</b>",
+      "먹<b>어야</b>"
+     ],
+     [
+      "I had better",
+      "가<b>야겠어요</b>",
+      "먹<b>어야겠어요</b>"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "명동에 가",
+       "t"
+      ],
+      [
+       "려면",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "4호선을 타세요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:If you want to} {t:go to Myeongdong}, {o:take Line 4}."
+    },
+    {
+     "p": [
+      [
+       "살을 빼",
+       "t"
+      ],
+      [
+       "려면",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "운동을 해야 해요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:If you want to} {t:lose weight}, {o:you have to exercise}."
+    },
+    {
+     "p": [
+      [
+       "연습을 많이 해",
+       "t"
+      ],
+      [
+       "야",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "잘할 수 있어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:You can only get good} {x:if} {t:you practise a lot}."
+    },
+    {
+     "p": [
+      [
+       "표가 있어",
+       "t"
+      ],
+      [
+       "야",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "들어갈 수 있어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:You can only go in} {x:if} {t:you have a ticket}."
+    },
+    {
+     "p": [
+      [
+       "이제 ",
+       ""
+      ],
+      [
+       "집에 가",
+       "t"
+      ],
+      [
+       "야겠어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:I had better} {t:go home} now."
+    }
+   ],
+   "watch": {
+    "no": [
+     "한국어를 잘하면 매일 공부해야 해요."
+    ],
+    "yes": [
+     "잘하려면 매일 공부해야 해요."
+    ],
+    "why": "(으)면 is a plain \"if\". When the first half is a goal you want to reach, use (으)려면."
+   },
+   "find": "려면|야겠|(어|아|해|워|와)야 [가-힣]+ 수 있"
+  },
+  {
+   "id": "t3-noda-duda",
+   "title": "아/어 놓다, 아/어 두다: done ahead and left",
+   "tag": "Shades and helpers",
+   "rule": "<b>아/어 놓다</b> and <b>아/어 두다</b> mean you did something and left the result in place, usually to be ready for later: 예약해 놓았어요 (I have booked it). 두다 leans to keeping something for a long time. In speech 놓았어요 shrinks to <b>놨어요</b>.",
+   "pattern": [
+    [
+     "o",
+     "Thing",
+     "what you prepare"
+    ],
+    [
+     "v",
+     "Action",
+     "verb stem"
+    ],
+    [
+     "x",
+     "Done ahead",
+     "",
+     "아/어 놓다"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "식당을",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "예약해",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "놓았어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {x:have} {v:booked} {o:the restaurant}."
+    },
+    {
+     "p": [
+      [
+       "창문을",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "열어",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "놓으세요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{v:Open} {o:the window} {x:and leave it open}."
+    },
+    {
+     "p": [
+      [
+       "손님이 오기 전에 ",
+       ""
+      ],
+      [
+       "음식을",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "만들어",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "놨어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {v:made} {o:the food} {x:ahead}, before the guests came."
+    },
+    {
+     "p": [
+      [
+       "이 사진은",
+       "o"
+      ],
+      [
+       " 잘 ",
+       ""
+      ],
+      [
+       "보관해",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "두세요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{v:Keep} {o:this photo} {x:somewhere safe}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "예약했놓았어요."
+    ],
+    "yes": [
+     "예약해 놓았어요."
+    ],
+    "why": "놓다 and 두다 go after the 아/어 form, with a space: 해 놓다, 사 두다. The past goes on 놓다: 해 놓았어요, 해 놨어요."
+   },
+   "find": "(어|아|해|워|와|봐|러) (놓|놨|놔|두|둬|뒀)"
+  },
+  {
+   "id": "t3-daesin-banmyeon",
+   "title": "대신에, 반면에: instead, whereas",
+   "tag": "Shades and helpers",
+   "rule": "<b>는 대신에</b> is a swap or a trade-off: 영화를 보는 대신에 책을 읽었어요; after a noun just <b>대신에</b>. <b>(으)ㄴ/는 반면에</b> sets two opposite facts side by side, a little formally. <b>기는 하지만</b> says \"it is true, but\".",
+   "pattern": [
+    [
+     "t",
+     "One side",
+     "stem or noun"
+    ],
+    [
+     "x",
+     "Instead, whereas",
+     "",
+     "대신에 / 반면에"
+    ],
+    [
+     "o",
+     "Other side",
+     "the contrast"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "영화를 보",
+       "t"
+      ],
+      [
+       "는 대신에",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "책을 읽었어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Instead of} {t:watching a film}, {o:I read a book}."
+    },
+    {
+     "p": [
+      [
+       "커피",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "대신에",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "차를 마실래요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:I will have tea} {x:instead of} {t:coffee}."
+    },
+    {
+     "p": [
+      [
+       "이 집은 비싼",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "대신에",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "아주 넓어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:This house is expensive}, {x:but in return} {o:it is very big}."
+    },
+    {
+     "p": [
+      [
+       "언니는 키가 큰",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "반면에",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "저는 작아요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:My older sister is tall}, {x:whereas} {o:I am short}."
+    },
+    {
+     "p": [
+      [
+       "맛있기는 하",
+       "t"
+      ],
+      [
+       "지만",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "너무 비싸요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:It is tasty, true}, {x:but} {o:it is too expensive}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "버스를 타는 반면에 걸어갔어요."
+    ],
+    "yes": [
+     "버스를 타는 대신에 걸어갔어요."
+    ],
+    "why": "When you do one thing in place of another, use 대신에. 반면에 only compares two facts that are both true."
+   },
+   "find": "(대신|반면|기는 하지만|기는 하는데)"
+  },
+  {
+   "id": "t3-mankeum-pyeonida",
+   "title": "만큼, 는 편이다: as much as, rather",
+   "tag": "Shades and helpers",
+   "rule": "<b>만큼</b> means \"as much as\": after a noun, 형만큼 키가 커요 (as tall as my older brother); after a verb, 먹을 만큼 (as much as you will eat). <b>(으)ㄴ/는 편이다</b> means \"rather, tends to\": a soft way to describe without a flat claim.",
+   "pattern": [
+    [
+     "t",
+     "Measure",
+     "noun or verb"
+    ],
+    [
+     "x",
+     "Degree",
+     "",
+     "만큼 / 편이다"
+    ],
+    [
+     "o",
+     "Description",
+     "big, cheap, often"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "동생도 ",
+       ""
+      ],
+      [
+       "저",
+       "t"
+      ],
+      [
+       "만큼",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "키가 커요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "My younger sibling {o:is as tall} {x:as} {t:me}."
+    },
+    {
+     "p": [
+      [
+       "먹을",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "만큼",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "가져가세요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:Take} {x:as much as} {t:you will eat}."
+    },
+    {
+     "p": [
+      [
+       "생각했던",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "만큼",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "어렵지 않았어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:It was not as hard} {x:as} {t:I had thought}."
+    },
+    {
+     "p": [
+      [
+       "저는 ",
+       ""
+      ],
+      [
+       "아침을 많이 먹",
+       "o"
+      ],
+      [
+       "는 편이에요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {x:tend to} {o:eat a big breakfast}."
+    },
+    {
+     "p": [
+      [
+       "이 식당은",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "싼",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "편이에요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:This restaurant} {x:is on the} {o:cheap} side."
+    }
+   ],
+   "watch": {
+    "no": [
+     "저는 매운 음식을 잘 먹은 편이에요."
+    ],
+    "yes": [
+     "저는 매운 걸 잘 먹는 편이에요."
+    ],
+    "why": "For a habit, verbs take 는 편이다: 먹는 편이에요. Describing words take (으)ㄴ: 싼 편이에요, 큰 편이에요."
+   },
+   "find": "(만큼|편이)"
+  }
+ ]
+}
