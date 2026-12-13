@@ -493,6 +493,15 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(15
 .gr-tw[style*="--c:4"] .gr-tr{gap:8px;padding-left:10px;padding-right:10px}
 .gr-tw[style*="--c:4"] .gr-tr span{font-size:14.5px}
 .gr-tbl p{margin-top:10px}
+.gr-eyerow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gr-rosw{display:flex;align-items:center;gap:8px;flex:none;padding:4px 0;font:600 13px/1 var(--ui);color:var(--muted)}
+.gr-rosw .switch{transform:scale(.8);transform-origin:right center;margin-left:-4px}
+.gr-cro,.gr-wro,.gr-lro{display:block;margin-top:2px;font:500 12.5px/1.3 var(--ui);color:var(--muted);letter-spacing:0}
+.gr-th .gr-cro{font-weight:600;font-size:11.5px}
+.gr-lad i .gr-lro{font-size:11.5px;color:var(--seal);opacity:.7}
+.gr-wr span small.gr-wro{width:auto;color:var(--muted);margin-top:3px}
+.gr-slot .gr-sro{font-weight:500;opacity:.7}
+.gr-ir{margin-left:.3em;font-size:.82em;font-weight:500;color:var(--muted)}
 .gr-ex{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 48px 12px 0;border-top:1px solid var(--line)}
 .gr-card h3+.gr-ex{border-top:0;padding-top:6px}
 .gr-ex .zh{font:500 20px/1.4 var(--hanzi);color:var(--ink)}
@@ -5008,6 +5017,100 @@ html.kb-up .dc-kbon,html.kb-soon .dc-kbon{bottom:16px}
 .hgc-scroll::-webkit-scrollbar{display:none}
 .hgc-grid{display:grid;grid-template-columns:34px repeat(var(--n),58px);gap:4px;width:max-content}
 .hgc-gc{display:grid;place-items:center;height:56px;border-radius:12px;font:700 19px/1 var(--hanzi)}
+/* 0.1.15: the letters in strokes, where they come from, the letter board, matching pairs */
+.hj{display:block;width:100%;height:100%;overflow:visible}
+.hj path{fill:none;stroke:currentColor;stroke-width:var(--sw,9);stroke-linecap:round;stroke-linejoin:round}
+.hj .hj-guide path{stroke:color-mix(in srgb,currentColor 12%,transparent)}
+.hj.draw .hj-s{opacity:0;stroke-dasharray:1 1;stroke-dashoffset:1;animation:hjDraw .42s var(--d) cubic-bezier(.5,.1,.35,1) forwards}
+@keyframes hjDraw{0%{opacity:1;stroke-dashoffset:1}100%{opacity:1;stroke-dashoffset:0}}
+.hj.old path{stroke-width:9}.hj.old circle{fill:currentColor}
+.hj-f{font:700 1em/1 var(--hanzi)}
+@media (prefers-reduced-motion:reduce){.hj.draw .hj-s{animation:none;opacity:1;stroke-dashoffset:0}}
+.hgc-eye{margin-top:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.hgc-les .hgc-big{width:min(168px,44vw);margin-top:10px}
+.hgc-draw{display:block;width:62%;aspect-ratio:1}
+.hgc-big.v .hgc-draw{color:var(--hg-v)}.hgc-big.c .hgc-draw{color:var(--hg-c)}.hgc-big.j .hgc-draw{color:var(--hg-j)}
+.hgc-k{position:absolute;left:14px;bottom:15px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.hgc-les .hgc-ro{margin-top:14px}
+.hgc-orig{width:100%;max-width:380px;margin-top:18px;padding:14px 16px;border-radius:20px;background:var(--card);box-shadow:var(--ring);text-align:left}
+.hgc-orig h3{margin:0 0 8px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.hgc-orig p{margin:10px 0 0;font-size:14px;line-height:1.42;color:var(--ink-2)}
+.hgc-orig .hgc-eq{justify-content:flex-start}
+.hgc-orig.cons{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center}
+.hgc-orig.cons p{margin:0 0 10px}
+.hgc-mw{align-self:stretch;display:grid;place-items:center;padding:4px;border-radius:14px;background:var(--paper)}
+.hgc-mo{display:block;width:100%;height:auto}
+.mo-face{fill:none;stroke:color-mix(in srgb,var(--ink-2) 35%,var(--card));stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mo-line,.mo-lip{fill:none;stroke:var(--ink-2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mo-tongue{fill:color-mix(in srgb,var(--hg-v) 22%,var(--card));stroke:color-mix(in srgb,var(--hg-v) 70%,var(--card));stroke-width:1.6;stroke-linejoin:round}
+.mo-tooth{fill:var(--card);stroke:var(--ink-2);stroke-width:1.3;stroke-linejoin:round}
+.mo-tooth.on{fill:color-mix(in srgb,var(--hg-c) 22%,var(--card));stroke:var(--hg-c)}
+.mo-lip.on{stroke:var(--hg-c);stroke-width:2.6}
+.mo-on{fill:color-mix(in srgb,var(--hg-c) 24%,transparent);stroke:var(--hg-c);stroke-width:1.6}
+.mo-air{fill:none;stroke:var(--hg-c);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:3 3}
+.mo-glow{fill:var(--hg-c);opacity:.2}.mo-dot{fill:var(--hg-c)}
+.hgc-t{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:9px;border-radius:12px;background:var(--paper)}
+.hgc-t.v{color:var(--hg-v)}.hgc-t.c{color:var(--hg-c)}.hgc-t.j{color:var(--hg-j)}
+.hgc-t.on{background:var(--card);box-shadow:0 0 0 2px currentColor}
+.hgc-t.old{height:auto;padding:8px 9px 5px;gap:3px;color:var(--ink-2)}
+.hgc-t.old .hj{width:26px;height:26px}
+.hgc-t.old small{font-size:10px;font-weight:700;color:var(--muted)}
+.hgc-fam{display:flex;flex-wrap:wrap;gap:6px}
+.hgc-fam.sm .hgc-t{width:34px;height:34px;padding:7px;border-radius:10px}
+.hgc-eq{display:flex;align-items:center;justify-content:center;gap:8px}
+.hgc-eq em{font-style:normal;font-size:18px;font-weight:600;color:var(--muted)}
+.hgc-eqs{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 0 20px}
+.hgc-eqs .hgc-t{background:var(--paper)}.hgc-eqs .hgc-t.on{background:var(--card)}
+.hgc-prims{display:flex;justify-content:center;gap:14px;margin:0 0 6px}
+.hgc-prim{display:flex;flex-direction:column;align-items:center;gap:7px}
+.hgc-prim .hgc-t{width:64px;height:64px;padding:14px;color:var(--hg-v)}
+.hgc-prim small{font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.hgc-mouths{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 4px}
+.hgc-mcell{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 4px 10px;border-radius:14px;background:var(--paper)}
+.hgc-mcell .hgc-t{width:36px;height:36px;padding:7px}
+.hgc-frm{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 20px}
+.hgc-frm em{font-style:normal;font-size:22px;color:var(--muted)}
+.hgc-frm>b{font:600 62px/1 var(--hanzi);color:var(--ink)}
+.hgc-box{display:grid;gap:4px;width:96px;height:96px;padding:5px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.hgc-box{flex:none}
+.hgc-box.hb-side{grid-template:minmax(0,1fr)/repeat(2,minmax(0,1fr))}.hgc-box.hb-flat{grid-template:repeat(2,minmax(0,1fr))/minmax(0,1fr)}
+.hgc-box.hb-bot{grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr))}.hgc-box.hb-bot .j{grid-column:1/3}
+.hgc-box i{display:grid;place-items:center;min-width:0;min-height:0;padding:6px;border-radius:10px}
+.hgc-box i .hj{width:100%;height:100%;max-width:40px;max-height:40px}
+.hgc-box .c{background:color-mix(in srgb,var(--hg-c) 10%,transparent);color:var(--hg-c)}
+.hgc-box .v{background:color-mix(in srgb,var(--hg-v) 10%,transparent);color:var(--hg-v)}
+.hgc-box .j{background:color-mix(in srgb,var(--hg-j) 10%,transparent);color:var(--hg-j)}
+.hgc-box.hb-bot .j{padding:6px 24px}
+.hgc-hero{padding-bottom:16px}
+.hgc-hero h1{margin-top:6px}
+.hgc-hero p{margin-bottom:0}
+.hgc-bcard{margin:0 0 16px;padding:16px;border-radius:24px;background:var(--card);box-shadow:var(--ring),0 16px 32px -26px rgba(70,30,140,.5)}
+.hgc-bcard .btn{margin-top:16px}
+.hgc-bcard.end{width:100%;max-width:380px;margin:18px 0 0;text-align:left}
+.hgc-bhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.hgc-bhead b{font-size:16px;font-weight:700}
+.hgc-bhead span{font-size:13px;font-weight:700;color:var(--muted)}
+.hgc-bl{margin:12px 0 6px;font-size:12px;font-weight:700;color:var(--muted)}
+.hgc-br{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.hgc-br+.hgc-br{margin-top:4px}
+.hgc-bt{display:grid;place-items:center;aspect-ratio:1;padding:22%;border-radius:8px;color:color-mix(in srgb,var(--line) 85%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent)}
+.hgc-bt.on{box-shadow:none;background:var(--paper)}
+.hgc-bt.on.v{color:var(--hg-v)}.hgc-bt.on.c{color:var(--hg-c)}
+.hgc-bt.new{background:var(--card);box-shadow:0 0 0 1.5px currentColor}
+.hgc-opts.m{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hgc-mcol{display:flex;flex-direction:column;gap:10px}
+.hgc-mt{display:grid;place-items:center;height:66px;padding:0 8px;border-radius:18px;background:var(--card);box-shadow:var(--ring),0 3px 0 var(--line);transition:background .2s,opacity .2s}
+.hgc-mt b{font:600 30px/1 var(--hanzi);color:var(--ink)}
+.hgc-mt span{font:700 16px/1.15 var(--ui);color:var(--ink)}
+.hgc-mt.on{box-shadow:0 0 0 3px var(--seal)}
+.hgc-mt.ok{background:color-mix(in srgb,var(--jade) 10%,var(--card));box-shadow:0 0 0 1.5px color-mix(in srgb,var(--jade) 50%,transparent);opacity:.6}
+.hgc-mt.ok b,.hgc-mt.ok span{color:var(--jade)}
+.hgc-mt.no{box-shadow:0 0 0 3px var(--hg-v);animation:hgcNo .35s}
+@keyframes hgcNo{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.hgc-mt.no{animation:none}}
+.hgc-end .hgc-shi{width:96px;height:96px}
+.hgc-score .xp-amt{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.hgc-score .xp-amt svg{width:16px;height:16px}
 .hgc-gc.vh{height:34px;color:var(--hg-v)}.hgc-gc.ch{color:var(--hg-c)}
 .hgc-gc.s{background:var(--card);box-shadow:var(--ring);align-content:center;gap:3px}
 .hgc-gc.s b{font:600 22px/1 var(--hanzi);color:var(--ink)}
@@ -9146,7 +9249,8 @@ function finishTest() {   // passing a level's last unit test finishes the level
    Routes: #/hangul (the course), #/hangul/<key> (a lesson), #/hangul/chart (every block, tap to hear) */
 const HGC = [
   { k: 'v1', t: 'Simple vowels', s: 'ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ', g: '아', role: 'v',
-    intro: ['A vowel never stands alone', 'Every block starts with a consonant. When a word starts with a vowel sound, the block uses ㅇ, which is silent at the start.', ['아', '오', '이']],
+    intro: ['Sky, earth and a person', 'In 1446 King Sejong built every vowel from three marks: a dot for the sky, a flat line for the earth and a standing line for a person.', [], 'prims'],
+    pages: [['A vowel never stands alone', 'Every block starts with a consonant. When a word starts with a vowel sound, the block uses ㅇ, which is silent at the start.', ['아', '오', '이']]],
     L: [['ㅏ', 'a', 'like the a in “father”', 'A tall line with a branch pointing out to the right.', '아이', 'child'],
       ['ㅓ', 'eo', 'like the o in “son”', 'The same line, the branch now points left.', '어머니', 'mother'],
       ['ㅗ', 'o', 'like the o in “go”, short', 'A flat line with a stick pointing up.', '오이', 'cucumber'],
@@ -9154,7 +9258,7 @@ const HGC = [
       ['ㅡ', 'eu', 'like the u in “put”, lips spread', 'Just a flat line, like a closed smile.', '크다', 'big'],
       ['ㅣ', 'i', 'like the ee in “see”', 'One tall line, like a person standing.', '이', 'tooth; two']] },
   { k: 'c1', t: 'First consonants', s: 'ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㅈ ㅎ', g: '가', role: 'c',
-    intro: ['Shapes of your mouth', 'The first consonants were drawn after the mouth that says them: ㄱ is the tongue touching the back of the mouth, ㄴ the tongue behind the teeth, ㅁ closed lips.', ['가', '나', '마']],
+    intro: ['Shapes of your mouth', 'The first consonants were drawn after the mouth that says them: ㄱ is the tongue touching the back of the mouth, ㄴ the tongue behind the teeth, ㅁ closed lips.', [], 'mouths'],
     L: [['ㄱ', 'g', 'like the g in “go”; k at the end of a block', 'The back of your tongue rising, like a hook.', '가방', 'bag'],
       ['ㄴ', 'n', 'like the n in “no”', 'Your tongue tip touching behind the teeth.', '나무', 'tree'],
       ['ㄷ', 'd', 'like the d in “do”; t at the end of a block', 'ㄴ with a lid on top.', '다리', 'leg; bridge'],
@@ -9165,31 +9269,31 @@ const HGC = [
       ['ㅈ', 'j', 'like the j in “jam”', 'ㅅ with a flat hat on.', '자동차', 'car'],
       ['ㅎ', 'h', 'like the h in “hat”', 'A head with a hat and a little top.', '하나', 'one']] },
   { k: 'blk', t: 'Building blocks', s: 'Put the letters together', g: '나', role: 'b',
-    pages: [['Side vowels go on the right', 'The tall vowels ㅏ ㅓ ㅣ stand to the right of the consonant.', ['가', '너', '미']],
-      ['Flat vowels go underneath', 'The flat vowels ㅗ ㅜ ㅡ lie under the consonant.', ['고', '누', '르']],
+    pages: [['Side vowels go on the right', 'The tall vowels ㅏ ㅓ ㅣ stand to the right of the consonant.', ['가', '너', '미'], 'side'],
+      ['Flat vowels go underneath', 'The flat vowels ㅗ ㅜ ㅡ lie under the consonant.', ['고', '누', '르'], 'flat'],
       ['One block, one sound', 'Read a block from top left to bottom right, then read the next block. 나무 is 나 + 무: na-mu, tree.', ['나', '무']]],
     B: ['나', '고', '무', '비', '소', '러', '지', '허', '두', '그'] },
   { k: 'v2', t: 'Y vowels', s: 'ㅑ ㅕ ㅛ ㅠ', g: '야', role: 'v',
-    intro: ['One more line, one y', 'Give ㅏ ㅓ ㅗ ㅜ a second branch and they start with a y.', ['야', '여', '요']],
+    intro: ['One more line, one y', 'Give ㅏ ㅓ ㅗ ㅜ a second branch and they start with a y.', ['야', '여', '요'], { eq: [['ㅏ', 'ㅑ'], ['ㅗ', 'ㅛ']] }],
     L: [['ㅑ', 'ya', 'like “ya” in “yard”', 'ㅏ with two branches.', '야구', 'baseball'],
       ['ㅕ', 'yeo', 'like “yu” in “young”', 'ㅓ with two branches.', '여자', 'woman'],
       ['ㅛ', 'yo', 'like “yo” in “yoga”', 'ㅗ with two sticks.', '요리', 'cooking'],
       ['ㅠ', 'yu', 'like “you”', 'ㅜ with two sticks.', '유리', 'glass']] },
   { k: 'c2', t: 'Breathy consonants', s: 'ㅋ ㅌ ㅍ ㅊ', g: '카', role: 'c',
-    intro: ['An extra line, an extra puff', 'Add a line to ㄱ ㄷ ㅈ and you push out a puff of air: ㅋ ㅌ ㅊ. Hold your hand in front of your mouth to feel it.', ['카', '타', '차']],
+    intro: ['An extra line, an extra puff', 'Add a line to ㄱ ㄷ ㅈ and you push out a puff of air: ㅋ ㅌ ㅊ. Hold your hand in front of your mouth to feel it.', ['카', '타', '차'], { eq: [['ㄱ', 'ㅋ'], ['ㄷ', 'ㅌ']] }],
     L: [['ㅋ', 'k', 'a k with a puff of air', 'ㄱ with an extra line.', '커피', 'coffee'],
       ['ㅌ', 't', 'a t with a puff of air', 'ㄷ with an extra line.', '토마토', 'tomato'],
       ['ㅍ', 'p', 'a p with a puff of air', 'A little table, two legs inside.', '포도', 'grapes'],
       ['ㅊ', 'ch', 'like the ch in “church”, breathy', 'ㅈ with a little dash on top.', '치마', 'skirt']] },
   { k: 'c3', t: 'Tense consonants', s: 'ㄲ ㄸ ㅃ ㅆ ㅉ', g: '까', role: 'c',
-    intro: ['Two of them: say it tight', 'A doubled consonant is said hard and tight, with no air: like the k in “sky”, not the k in “key”.', ['까', '빠', '싸']],
+    intro: ['Two of them: say it tight', 'A doubled consonant is said hard and tight, with no air: like the k in “sky”, not the k in “key”.', ['까', '빠', '싸'], { eq: [['ㄱ', 'ㄲ'], ['ㅅ', 'ㅆ']] }],
     L: [['ㄲ', 'kk', 'a tight k, no air', 'Two ㄱ side by side.', '까치', 'magpie'],
       ['ㄸ', 'tt', 'a tight t, no air', 'Two ㄷ side by side.', '딸기', 'strawberry'],
       ['ㅃ', 'pp', 'a tight p, no air', 'Two ㅂ side by side.', '빵', 'bread'],
       ['ㅆ', 'ss', 'a hissing, tight s', 'Two ㅅ side by side.', '싸다', 'cheap'],
       ['ㅉ', 'jj', 'a tight j', 'Two ㅈ side by side.', '짜다', 'salty']] },
   { k: 'v3', t: 'More vowels', s: 'ㅐ ㅔ ㅘ ㅝ ㅚ ㅟ ㅢ', g: '와', role: 'v',
-    intro: ['Vowels that join up', 'The other vowels are two you know put together: ㅗ + ㅏ makes ㅘ (wa), ㅜ + ㅓ makes ㅝ (wo).', ['와', '워', '위']],
+    intro: ['Vowels that join up', 'The other vowels are two you know put together: ㅗ + ㅏ makes ㅘ (wa), ㅜ + ㅓ makes ㅝ (wo).', ['와', '워', '위'], { eq: [['ㅗ', 'ㅏ', 'ㅘ'], ['ㅜ', 'ㅓ', 'ㅝ']] }],
     L: [['ㅐ', 'ae', 'like the e in “bed”', 'ㅏ and ㅣ joined.', '개', 'dog'],
       ['ㅔ', 'e', 'also like the e in “bed”: today ㅐ and ㅔ sound the same', 'ㅓ and ㅣ joined.', '게', 'crab'],
       ['ㅒ', 'yae', 'like “ye” in “yes”', 'ㅑ and ㅣ joined.', '얘기', 'a chat'],
@@ -9202,7 +9306,7 @@ const HGC = [
       ['ㅟ', 'wi', 'like “wee”', 'ㅜ + ㅣ', '귀', 'ear'],
       ['ㅢ', 'ui', 'ㅡ then ㅣ, quickly', 'ㅡ + ㅣ', '의사', 'doctor']] },
   { k: 'bot', t: 'Bottom consonants', s: '책 산 옷 물 밤 밥 강', g: '밥', role: 'j',
-    intro: ['A third letter underneath', 'A block can end in a consonant, under the rest. At the bottom, every consonant is said as one of just seven sounds: k, n, t, l, m, p or ng.', ['밥', '산', '강']],
+    intro: ['A third letter underneath', 'A block can end in a consonant, under the rest. At the bottom, every consonant is said as one of just seven sounds: k, n, t, l, m, p or ng.', ['밥', '산', '강'], 'bot'],
     L: [['ㄱ', 'k', 'also ㅋ and ㄲ at the bottom', 'The sound stops at the back of your mouth.', '책', 'book'],
       ['ㄴ', 'n', 'an n', 'Your tongue stays behind your teeth.', '산', 'mountain'],
       ['ㄷ', 't', 'also ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ at the bottom', 'The sound stops with your tongue up.', '옷', 'clothes'],
@@ -9219,7 +9323,7 @@ const HGC = [
 const hgcDone = () => db.prefs.hgc?.done || {};
 const hgcNext = () => HGC.find(L => !hgcDone()[L.k]);
 const hgcN = () => HGC.filter(L => hgcDone()[L.k]).length;
-/* the block a letter makes in its lesson: a vowel after silent ㅇ, a consonant before ㅏ (before ㅡ for ㄹ? no: 라 reads fine) */
+/* the block a letter makes in its lesson: a vowel after silent ㅇ, a consonant before ㅏ */
 const hgcBlock = (L, x) => L.role === 'v' ? hCom('ㅇ', x) : L.role === 'c' ? hCom(x, 'ㅏ') : null;
 const hgcRo = h => romanize(h, soundOf(h));
 /* a block split into its coloured letters, with each letter's sound under it */
@@ -9230,16 +9334,141 @@ function hgcParts(ch) {
 }
 const hgcGlyph = (L, done) => `<span class="hgc-g ${L.role}${done ? ' done' : ''}" lang="ko" aria-hidden="true">${done ? I.check : L.g}</span>`;
 
+/* 0.1.15 (ilkem: the lessons looked low effort). The letters are drawn as geometric strokes, in stroke order, the way
+   the first letters of 1446 were made: straight lines, dots and circles. Each letter page draws its letter stroke by
+   stroke over a faint guide, and shows where the shape comes from: the consonants after the mouth that says them,
+   the vowels from a dot for the sky, a flat line for the earth and a standing line for a person. */
+const hjO = (cx, cy, r) => `M${cx} ${cy - r} A${r} ${r} 0 1 0 ${cx + .01} ${cy - r}`;
+const HJ = {
+  'ㄱ': ['M22 26 H74 V82'], 'ㄴ': ['M28 20 V74 H80'], 'ㄷ': ['M26 24 H76', 'M26 24 V76 H78'],
+  'ㄹ': ['M24 18 H74 V48', 'M24 48 H74', 'M24 48 V82 H78'], 'ㅁ': ['M26 22 V80', 'M26 22 H74 V80', 'M26 80 H74'],
+  'ㅂ': ['M28 18 V82', 'M72 18 V82', 'M28 48 H72', 'M28 82 H72'], 'ㅅ': ['M50 18 Q46 58 18 84', 'M49 46 Q60 68 82 84'],
+  'ㅇ': [hjO(50, 52, 28)], 'ㅈ': ['M24 24 H72 Q58 58 20 84', 'M53 52 Q63 70 82 84'],
+  'ㅊ': ['M50 6 V18', 'M24 30 H72 Q58 62 20 88', 'M53 58 Q63 74 82 88'], 'ㅋ': ['M22 24 H74 V84', 'M24 53 H72'],
+  'ㅌ': ['M26 22 H76', 'M26 50 H74', 'M26 22 V80 H78'], 'ㅍ': ['M20 22 H80', 'M38 22 V76', 'M62 22 V76', 'M18 78 H82'],
+  'ㅎ': ['M50 4 V16', 'M24 26 H76', hjO(50, 64, 19)],
+  'ㄲ': ['M10 26 H42 V82', 'M56 26 H88 V82'], 'ㄸ': ['M12 24 H44', 'M12 24 V78 H46', 'M56 24 H88', 'M56 24 V78 H90'],
+  'ㅃ': ['M12 18 V82', 'M42 18 V82', 'M12 48 H42', 'M12 82 H42', 'M58 18 V82', 'M88 18 V82', 'M58 48 H88', 'M58 82 H88'],
+  'ㅆ': ['M30 20 Q28 58 10 84', 'M29 48 Q37 68 47 84', 'M71 20 Q69 58 52 84', 'M70 48 Q78 68 90 84'],
+  'ㅉ': ['M8 26 H44 Q38 58 8 84', 'M30 54 Q37 72 47 84', 'M54 26 H90 Q84 58 54 84', 'M76 54 Q83 72 93 84'],
+  'ㅣ': ['M50 12 V88'], 'ㅏ': ['M42 10 V90', 'M42 50 H70'], 'ㅓ': ['M30 50 H58', 'M58 10 V90'],
+  'ㅗ': ['M50 34 V62', 'M12 64 H88'], 'ㅜ': ['M12 40 H88', 'M50 40 V72'], 'ㅡ': ['M10 50 H90'],
+  'ㅑ': ['M42 10 V90', 'M42 38 H70', 'M42 62 H70'], 'ㅕ': ['M28 38 H56', 'M28 62 H56', 'M56 10 V90'],
+  'ㅛ': ['M36 34 V62', 'M64 34 V62', 'M12 64 H88'], 'ㅠ': ['M12 40 H88', 'M36 40 V72', 'M64 40 V72'],
+  'ㅐ': ['M32 10 V90', 'M32 50 H54', 'M68 10 V90'], 'ㅔ': ['M22 50 H42', 'M42 10 V90', 'M68 10 V90'],
+  'ㅒ': ['M30 10 V90', 'M30 38 H52', 'M30 62 H52', 'M66 10 V90'], 'ㅖ': ['M18 38 H38', 'M18 62 H38', 'M42 10 V90', 'M68 10 V90'],
+  'ㅘ': ['M32 46 V68', 'M8 70 H58', 'M70 8 V92', 'M70 48 H92'], 'ㅙ': ['M26 46 V68', 'M4 70 H48', 'M58 8 V92', 'M58 48 H74', 'M86 8 V92'],
+  'ㅚ': ['M32 46 V68', 'M8 70 H58', 'M74 8 V92'], 'ㅝ': ['M6 44 H54', 'M30 44 V80', 'M58 60 H72', 'M74 8 V92'],
+  'ㅞ': ['M4 44 H44', 'M24 44 V80', 'M48 60 H60', 'M62 8 V92', 'M86 8 V92'], 'ㅟ': ['M8 44 H58', 'M33 44 V80', 'M74 8 V92'],
+  'ㅢ': ['M8 66 H60', 'M74 8 V92'],
+};
+const hjRole = x => 'ㅏㅓㅗㅜㅡㅣㅑㅕㅛㅠㅐㅔㅒㅖㅘㅙㅚㅝㅞㅟㅢ'.includes(x) ? 'v' : 'c';
+/* a letter in strokes. draw: animate it stroke by stroke (a faint guide shows the whole letter first) */
+function hj(x, draw = false, w = 9) {
+  const P = HJ[x]; if (!P) return `<span class="hj-f" lang="ko">${esc(x)}</span>`;
+  return `<svg class="hj${draw ? ' draw' : ''}" viewBox="0 0 100 100" aria-hidden="true" focusable="false" style="--sw:${w}">${draw ? `<g class="hj-guide">${P.map(d => `<path d="${d}"/>`).join('')}</g>` : ''}${P.map((d, i) => `<path class="hj-s" d="${d}" pathLength="1" style="--d:${(i * .5 + .2).toFixed(2)}s"/>`).join('')}</svg>`;
+}
+
+/* where a consonant's shape comes from: the place in the mouth (5 families) and the letter it grows from */
+const HG_FAM = { velar: 'ㄱㅋㄲ', alv: 'ㄴㄷㅌㄸㄹ', lips: 'ㅁㅂㅍㅃ', teeth: 'ㅅㅈㅊㅆㅉ', throat: 'ㅇㅎ' };
+const hgPlace = x => Object.keys(HG_FAM).find(k => HG_FAM[k].includes(x));
+const HG_PLACE = {
+  velar: 'The back of your tongue rises to the roof of your mouth. ㄱ is drawn after the tongue in that shape.',
+  alv: 'The tip of your tongue touches the ridge behind your top teeth. ㄴ is the tongue bending up to it.',
+  lips: 'Your lips close. ㅁ is the shape of the closed mouth.',
+  teeth: 'The air hisses past your teeth. ㅅ is drawn after a tooth.',
+  throat: 'The sound comes from deep in the throat. ㅇ is its round opening.',
+};
+const HG_FROM = { 'ㅋ': ['ㄱ', 'puff'], 'ㄲ': ['ㄱ', 'tight'], 'ㄷ': ['ㄴ', 'line'], 'ㅌ': ['ㄷ', 'puff'], 'ㄸ': ['ㄷ', 'tight'], 'ㄹ': ['ㄴ', 'flick'],
+  'ㅂ': ['ㅁ', 'line'], 'ㅍ': ['ㅂ', 'puff'], 'ㅃ': ['ㅂ', 'tight'], 'ㅈ': ['ㅅ', 'line'], 'ㅊ': ['ㅈ', 'puff'], 'ㅆ': ['ㅅ', 'tight'], 'ㅉ': ['ㅈ', 'tight'], 'ㅎ': ['ㅇ', 'line'] };
+const hgFromTxt = (x, [b, k]) => k === 'puff' ? `${b} with one more line: the same spot, with a puff of air.`
+  : k === 'tight' ? `Two ${b} side by side: the same spot, said tight.` : k === 'flick' ? `${b} folded over: the tongue only flicks the same spot.`
+  : `${b} with a line added: the same spot, said a little stronger.`;
+/* the mouth seen from the side, facing left; the part that makes the sound in the letter's colour */
+function hgcMouth(place) {
+  const tongue = {
+    velar: 'M34 72 Q36 66 46 65 Q60 63 68 58 Q76 51 83 54 Q88 60 87 74 Q87 90 84 104 L77 104 Q76 92 70 88 Q58 82 44 80 Q36 78 34 72 Z',
+    alv: 'M34 68 Q33 59 37 57 Q42 58 46 64 Q60 66 76 65 Q86 68 87 78 Q87 90 84 104 L77 104 Q76 92 70 88 Q58 82 44 80 Q36 78 34 68 Z',
+  }[place] || 'M34 72 Q36 66 46 65 Q64 63 78 65 Q86 68 87 78 Q87 90 84 104 L77 104 Q76 92 70 88 Q58 82 44 80 Q36 78 34 72 Z';
+  const shut = place === 'lips', dot = { velar: [81, 52], alv: [37, 56], lips: [23, 66], teeth: [34.5, 66], throat: [91, 86] }[place];
+  const lipU = shut ? 'M31 55 Q23 56 23 61 Q23 66 31 66' : 'M31 55 Q24 56 24 59.5 Q24 63 31 63';
+  const lipL = shut ? 'M31 66 Q23 66 23 71 Q24 76 32 76' : 'M31 69 Q24 69 24 72.5 Q24 76 32 76';
+  return `<svg class="hgc-mo ${place}" viewBox="8 2 104 116" aria-hidden="true" focusable="false">
+    <path class="mo-face" d="M44 4 Q38 18 36 30 Q30 40 20 50 Q24 55 31 55 M33 76 Q32 84 28 88 Q30 96 44 100 Q54 102 62 106 L64 118 M100 30 Q104 50 98 64"/>
+    <path class="mo-tongue" d="${tongue}"/>
+    <path class="mo-line" d="M36 61 Q37 56 41 56 Q52 46 66 46 Q78 46 84 53 Q87 57 86 62 M96 52 Q93 80 96 118"/>
+    <path class="mo-tooth${place === 'teeth' ? ' on' : ''}" d="M32 58 H37 L36.4 64 H32.6 Z M32.6 69 H36.4 L37 75 H32 Z"/>
+    <path class="mo-lip${shut ? ' on' : ''}" d="${lipU} ${lipL}"/>
+    ${place === 'throat' ? '<ellipse class="mo-on" cx="91" cy="86" rx="4.5" ry="10"/>' : ''}
+    ${place === 'teeth' ? '<path class="mo-air" d="M26 64 H14 M26 68 H12"/>' : ''}
+    ${place === 'throat' ? '' : `<circle class="mo-glow" cx="${dot[0]}" cy="${dot[1]}" r="8"/><circle class="mo-dot" cx="${dot[0]}" cy="${dot[1]}" r="3"/>`}</svg>`;
+}
+/* a simple vowel as it was first written: the person ㅣ or the earth ㅡ, with the sky dot (or two) beside it */
+const HG_OLD = { 'ㅣ': ['P50'], 'ㅡ': ['E50'], 'ㅏ': ['P40', 'd66,50'], 'ㅓ': ['d34,50', 'P60'], 'ㅗ': ['E62', 'd50,38'], 'ㅜ': ['E38', 'd50,62'],
+  'ㅑ': ['P40', 'd66,37', 'd66,63'], 'ㅕ': ['d34,37', 'd34,63', 'P60'], 'ㅛ': ['E62', 'd37,40', 'd63,40'], 'ㅠ': ['E38', 'd37,60', 'd63,60'] };
+const hgOld = x => `<svg class="hj old" viewBox="0 0 100 100" aria-hidden="true" focusable="false">${HG_OLD[x].map(e => e[0] === 'P' ? `<path d="M${e.slice(1)} 12 V88"/>` : e[0] === 'E' ? `<path d="M12 ${e.slice(1)} H88"/>` : `<circle cx="${e.slice(1).split(',')[0]}" cy="${e.slice(1).split(',')[1]}" r="7.5"/>`).join('')}</svg>`;
+const HG_VTXT = { 'ㅣ': 'Just the person: someone standing up straight.', 'ㅡ': 'Just the earth: flat ground.',
+  'ㅏ': 'The person, with the sky dot on the right. The dot later became a short line.', 'ㅓ': 'The person, with the sky dot on the left.',
+  'ㅗ': 'The earth, with the sky dot above it.', 'ㅜ': 'The earth, with the sky dot below it.',
+  'ㅑ': 'ㅏ with a second dot. The extra dot adds a y in front.', 'ㅕ': 'ㅓ with a second dot: a y in front.', 'ㅛ': 'ㅗ with a second dot: a y in front.', 'ㅠ': 'ㅜ with a second dot: a y in front.' };
+const HG_JOIN = { 'ㅐ': 'ㅏㅣ', 'ㅔ': 'ㅓㅣ', 'ㅒ': 'ㅑㅣ', 'ㅖ': 'ㅕㅣ', 'ㅘ': 'ㅗㅏ', 'ㅙ': 'ㅗㅐ', 'ㅚ': 'ㅗㅣ', 'ㅝ': 'ㅜㅓ', 'ㅞ': 'ㅜㅔ', 'ㅟ': 'ㅜㅣ', 'ㅢ': 'ㅡㅣ' };
+const HG_BOT = { 'ㄱ': 'ㄱㅋㄲ', 'ㄴ': 'ㄴ', 'ㄷ': 'ㄷㅅㅆㅈㅊㅌㅎ', 'ㄹ': 'ㄹ', 'ㅁ': 'ㅁ', 'ㅂ': 'ㅂㅍ', 'ㅇ': 'ㅇ' };
+const hgT = (x, cls = '') => `<span class="hgc-t ${hjRole(x)} ${cls}" lang="ko">${hj(x, false, 10)}</span>`;
+/* the card under a new letter: where its shape comes from */
+function hgcOrigin(L, x) {
+  if (L.role === 'j') { const all = HG_BOT[x];
+    return `<div class="hgc-orig bot"><h3>${all.length > 1 ? `These all sound like ${esc(jamoSay(x, 'j'))} at the bottom` : `At the bottom: ${esc(jamoSay(x, 'j'))}`}</h3>
+      <div class="hgc-fam">${[...all].map(c => `<span class="hgc-t j${c === x ? ' on' : ''}" lang="ko">${hj(c, false, 10)}</span>`).join('')}</div></div>`; }
+  if (L.role === 'v') {
+    if (HG_JOIN[x]) { const [a, b] = HG_JOIN[x];
+      return `<div class="hgc-orig"><h3>Two vowels in one</h3><div class="hgc-eq">${hgT(a)}<em>+</em>${hgT(b)}<em>=</em>${hgT(x, 'on')}</div>
+        <p>Say ${esc(RR_V[a])} and ${esc(RR_V[b])} quickly, as one sound.</p></div>`; }
+    return `<div class="hgc-orig"><h3>Where the shape comes from</h3><div class="hgc-eq"><span class="hgc-t old">${hgOld(x)}<small>1446</small></span><em>›</em>${hgT(x, 'on')}</div>
+      <p>${esc(HG_VTXT[x])}</p></div>`;
+  }
+  const pl = hgPlace(x), fr = HG_FROM[x];
+  return `<div class="hgc-orig cons"><div class="hgc-mw">${hgcMouth(pl)}</div><div class="hgc-ot"><h3>Where the shape comes from</h3>
+    <p>${esc(fr ? hgFromTxt(x, fr) : HG_PLACE[pl])}</p>
+    <div class="hgc-fam sm">${[...HG_FAM[pl]].map(c => `<span class="hgc-t c${c === x ? ' on' : ''}" lang="ko">${hj(c, false, 11)}</span>`).join('')}</div></div></div>`;
+}
+/* the pictures on the explaining pages */
+function hgcFig(f) {
+  if (!f) return '';
+  if (f === 'prims') return `<div class="hgc-prims">${[['d50,50', 'sky'], ['E50', 'earth'], ['P50', 'person']].map(([e, t]) => `<span class="hgc-prim"><span class="hgc-t v">${e[0] === 'd' ? '<svg class="hj old" viewBox="0 0 100 100"><circle cx="50" cy="50" r="9"/></svg>' : hgOldRaw(e)}</span><small>${t}</small></span>`).join('')}</div>`;
+  if (f === 'mouths') return `<div class="hgc-mouths">${['ㄱ', 'ㄴ', 'ㅁ'].map(x => `<span class="hgc-mcell">${hgcMouth(hgPlace(x))}<span class="hgc-t c on">${hj(x, false, 10)}</span></span>`).join('')}</div>`;
+  if (f === 'side' || f === 'flat' || f === 'bot') {
+    const [c, v, j, blk] = f === 'side' ? ['ㄱ', 'ㅏ', '', '가'] : f === 'flat' ? ['ㄱ', 'ㅗ', '', '고'] : ['ㅂ', 'ㅏ', 'ㅂ', '밥'];
+    return `<div class="hgc-frm"><span class="hgc-box hb-${f}"><i class="c">${hj(c, true, 10)}</i><i class="v">${hj(v, true, 10)}</i>${j ? `<i class="j">${hj(j, true, 10)}</i>` : ''}</span><em>=</em><b lang="ko">${blk}</b></div>`;
+  }
+  if (f.eq) return `<div class="hgc-eqs">${f.eq.map(e => `<div class="hgc-eq">${e.length === 3 ? `${hgT(e[0])}<em>+</em>${hgT(e[1])}<em>=</em>${hgT(e[2], 'on')}` : `${hgT(e[0])}<em>›</em>${hgT(e[1], 'on')}`}</div>`).join('')}</div>`;
+  return '';
+}
+const hgcOldRaw = e => `<svg class="hj old" viewBox="0 0 100 100">${e[0] === 'P' ? '<path d="M50 14 V86"/>' : '<path d="M12 50 H88"/>'}</svg>`;
+const hgOldRaw = hgcOldRaw;
+/* the letter board: all 40 letters, the ones you know in colour. Rows follow the lessons */
+const HG_ROWS = [['Vowels', 'ㅏㅓㅗㅜㅡㅣㅑㅕㅛㅠ'], ['', 'ㅐㅔㅒㅖㅘㅙㅚㅝㅞㅟㅢ'], ['Consonants', 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅎ'], ['', 'ㅋㅌㅍㅊㄲㄸㅃㅆㅉ']];
+function hgcKnown() {
+  const d = hgcDone(), k = new Set();
+  for (const L of HGC) if (d[L.k] && L.L && L.role !== 'j') L.L.forEach(x => k.add(x[0]));
+  if (d.v1) k.add('ㅇ');
+  return k;
+}
+function hgcBoard(fresh = []) {
+  const k = hgcKnown();
+  return `<div class="hgc-board">${HG_ROWS.map(([t, r]) => `${t ? `<div class="hgc-bl">${t}</div>` : ''}<div class="hgc-br">${[...r].map(x => {
+    const on = k.has(x), nw = fresh.includes(x);
+    return `<span class="hgc-bt ${hjRole(x)}${on ? ' on' : ''}${nw ? ' new' : ''}" lang="ko" aria-label="${x}${on ? '' : ', not yet'}">${hj(x, nw, 11)}</span>`; }).join('')}</div>`).join('')}</div>`;
+}
+
 function HangulView() {
   if (S.cPart === 'chart') return HangulChart();
   const L = HGC.find(x => x.k === S.cPart);
   if (L) return HgcLesson(L);
-  const n = hgcN(), nx = hgcNext();
+  const n = hgcN(), nx = hgcNext(), kn = hgcKnown().size;
   return `<div class="screen fade-in hgc">
     <div class="topbar"><button class="icon-btn" data-act="hgc-home" aria-label="Back">${I.back}</button></div>
-    <section class="hgc-hero"><div class="hgc-word" lang="ko" aria-hidden="true"><b class="c">ㅎ</b><b class="v">ㅏ</b><b class="j">ㄴ</b><span>한글</span></div>
-      <h1>Hangul</h1><p>Korean is written with 24 letters, packed into blocks of one sound each. Most people learn to read it in a few short sittings.</p>
-      <div class="hgc-prog"><span class="hgc-bar"><i style="width:${n / HGC.length * 100}%"></i></span><span>${n === HGC.length ? 'All done' : `${n} of ${HGC.length} lessons`}</span></div>
+    <section class="hgc-hero"><h1>Hangul</h1><p>Korean is written with 40 letters, packed into blocks of one sound each. Most people learn to read it in a few short sittings.</p></section>
+    <section class="hgc-bcard"><div class="hgc-bhead"><b>Your letters</b><span>${kn === 40 ? 'All 40' : kn ? `${40 - kn} to go` : '40 to learn'}</span></div>${hgcBoard()}
       ${nx ? `<button class="btn btn-seal wide" data-act="hgc-open" data-k="${nx.k}">${n ? 'Next lesson: ' + nx.t : 'Start with the vowels'}${I.chev}</button>` : ''}</section>
     <div class="group hgc-list">${HGC.map((x, i) => { const d = hgcDone()[x.k];
       return `<button class="row hgc-row${x === nx ? ' next' : ''}" data-act="hgc-open" data-k="${x.k}">${hgcGlyph(x, d)}
@@ -9250,59 +9479,75 @@ function HangulView() {
 }
 
 /* ---- a lesson ---- */
-function hgcStart(L) {   // the pages and the quick check, made fresh each time you open the lesson
-  const P = [];
-  if (L.intro) P.push({ t: 'say', h: L.intro[0], b: L.intro[1], ex: L.intro[2] });
-  for (const p of L.pages || []) P.push({ t: 'say', h: p[0], b: p[1], ex: p[2] });
-  for (const x of L.L || []) P.push({ t: 'meet', x });
+function hgcStart(L) {   // the pages, a quick question after every two new letters, then the check; made fresh each time
+  const P = [], met = [];
+  if (L.intro) P.push({ t: 'say', h: L.intro[0], b: L.intro[1], ex: L.intro[2], f: L.intro[3] });
+  for (const p of L.pages || []) P.push({ t: 'say', h: p[0], b: p[1], ex: p[2], f: p[3] });
+  for (const x of L.L || []) {
+    P.push({ t: 'meet', x }); met.push(L.role === 'j' ? x[4] : hgcBlock(L, x[0]));
+    if (met.length >= 2 && met.length % 2 === 0 && met.length < L.L.length) { const h = met[met.length - 1 - (Math.random() * 2 | 0)];
+      P.push({ t: 'q', q: { t: 'hear', h, opts: shuffle([h, ...shuffle(met.filter(o => o !== h)).slice(0, 3)]), mini: true } }); }
+  }
   if (L.W) for (const [h, en] of L.W) P.push({ t: 'word', h, en });
   return S.hgc = { k: L.k, P, i: 0, Q: hgcQuiz(L), qi: -1, right: 0, ans: null };
 }
-function hgcQuiz(L) {   // eight questions: hear it and pick it, see it and pick its sound, or build it from letters
-  const items = L.B ? L.B.map(h => ({ h })) : L.W ? L.W.map(([h, en]) => ({ h, en })) : L.L.map(x => ({ h: L.role === 'j' ? x[4] : hgcBlock(L, x[0]), x }));
-  const pool = L.role === 'j' || L.W ? items : items, Q = [];
-  const kinds = L.B ? ['build', 'build', 'read', 'build', 'hear', 'build', 'read', 'build'] : ['hear', 'read', 'hear', 'read', 'hear', 'read', 'hear', 'read'];
+function hgcQuiz(L) {   // eight questions: hear it and pick it, see it and pick its sound, match four pairs, or build a block
+  const items = L.B ? L.B.map(h => ({ h, lab: hgcRo(h) })) : L.W ? L.W.map(([h, en]) => ({ h, lab: en }))
+    : L.L.map(x => { const h = L.role === 'j' ? x[4] : hgcBlock(L, x[0]); return { h, lab: L.role === 'j' ? x[5] : hgcRo(h) }; });
+  const Q = [], kinds = L.B ? ['build', 'read', 'build', 'match', 'build', 'hear', 'build', 'read'] : ['hear', 'read', 'hear', 'match', 'read', 'hear', 'read', 'hear'];
   const order = shuffle(items.slice()); while (order.length < 8) order.push(...shuffle(items.slice()));
   kinds.forEach((t, i) => {
-    const it = order[i], others = shuffle(pool.filter(o => o.h !== it.h)).slice(0, 3), opts = shuffle([it, ...others]);
+    if (t === 'match') { const four = shuffle(items.slice()).slice(0, 4); Q.push({ t, h: 'match', opts: four.map(o => o.h), lab: Object.fromEntries(four.map(o => [o.h, o.lab])) }); return; }
+    const it = order[i], opts = shuffle([it, ...shuffle(items.filter(o => o.h !== it.h)).slice(0, 3)]);
     Q.push({ t, h: it.h, en: it.en, opts: opts.map(o => o.h) });
   });
   return Q;
 }
+const hgcCur = G => G.qi >= 0 ? G.Q[G.qi] : G.P[G.i]?.q;
 function HgcLesson(L) {
   const G = S.hgc?.k === L.k ? S.hgc : hgcStart(L), total = G.P.length + G.Q.length, at = G.qi < 0 ? G.i : G.P.length + G.qi;
+  const p = G.P[G.i], body = G.done ? hgcEnd(L, G) : G.qi >= 0 ? hgcQ(L, G.Q[G.qi], G) : p.t === 'q' ? hgcQ(L, p.q, G) : hgcPage(L, p, G);
   return `<div class="screen hgc-les">
-    <div class="hgc-top"><button class="icon-btn" data-act="hgc-quit" aria-label="Close">${I.close}</button><span class="hgc-bar"><i style="width:${(G.done ? 1 : at / total) * 100}%"></i></span></div>
-    <div class="hgc-body" id="hgcBody">${G.done ? hgcEnd(L, G) : G.qi < 0 ? hgcPage(L, G.P[G.i]) : hgcQ(L, G.Q[G.qi], G)}</div>
+    <div class="hgc-top"><button class="icon-btn" data-act="hgc-quit" aria-label="Close">${I.close}</button><span class="hgc-bar"><i style="width:${(G.done ? 1 : Math.max(.04, at / total)) * 100}%"></i></span></div>
+    <div class="hgc-body" id="hgcBody">${body}</div>
   </div>`;
 }
-function hgcPage(L, p) {
+function hgcPage(L, p, G) {
   const say = (h, txt = '') => `data-act="say" data-h="${esc(h)}" aria-label="Hear ${esc(h)}${txt}"`;
+  const last = G.i === G.P.length - 1;
   let body = '';
-  if (p.t === 'say') body = `<div class="hgc-card hgc-say"><h2>${esc(p.h)}</h2><p>${esc(p.b)}</p>
-      <div class="hgc-exs">${p.ex.map(h => `<button class="hgc-ex" ${say(h)}><b lang="ko">${esc(h)}</b>${[...h].length === 1 ? hgcParts(h) : `<small>${esc(hgcRo(h))}</small>`}</button>`).join('')}</div></div>`;
+  if (p.t === 'say') body = `<div class="hgc-card hgc-say"><h2>${esc(p.h)}</h2><p>${esc(p.b)}</p>${hgcFig(p.f)}
+      ${p.ex?.length ? `<div class="hgc-exs">${p.ex.map(h => `<button class="hgc-ex" ${say(h)}><b lang="ko">${esc(h)}</b>${[...h].length === 1 ? hgcParts(h) : `<small>${esc(hgcRo(h))}</small>`}</button>`).join('')}</div>` : ''}</div>`;
   else if (p.t === 'meet') {
-    const [x, ro, how, tip, w, en] = p.x, blk = L.role === 'j' ? w : hgcBlock(L, x);
-    body = `<button class="hgc-big ${L.role}" ${say(blk)}><span lang="ko">${x}</span><i class="hgc-snd">${I.sound}</i></button>
+    const [x, ro, how, , w, en] = p.x, blk = L.role === 'j' ? w : hgcBlock(L, x), n = L.L.indexOf(p.x);
+    const kind = L.role === 'v' ? 'vowel' : L.role === 'j' ? 'bottom consonant' : 'consonant', k = HJ[x]?.length || 1;
+    body = `<div class="hgc-eye">New ${kind} · ${n + 1} of ${L.L.length}</div>
+      <button class="hgc-big ${L.role}" data-act="hgc-redraw" data-h="${esc(blk)}" aria-label="Hear ${esc(blk)} and draw ${x} again"><span class="hgc-draw">${hj(x, true, 9)}</span><i class="hgc-snd">${I.sound}</i><small class="hgc-k">${plural(k, 'stroke')}</small></button>
       <div class="hgc-ro">${esc(ro)}</div><p class="hgc-how">${esc(how)}</p>
-      <p class="hgc-tip">${esc(tip)}</p>
+      ${hgcOrigin(L, x)}
       <div class="hgc-pair">${[...blk].length === 1 ? `<button class="hgc-ex" ${say(blk)}><b lang="ko">${blk}</b>${hgcParts(blk)}</button>` : ''}
         <button class="hgc-w" ${say(w)}><b lang="ko">${esc(w)}</b><small>${esc(hgcRo(w))} · ${esc(en)}</small>${I.sound}</button></div>`;
   } else if (p.t === 'word') body = `<button class="hgc-big w" ${say(p.h)}><span lang="ko">${esc(p.h)}</span><i class="hgc-snd">${I.sound}</i></button>
       <div class="hgc-ro">${esc(hgcRo(p.h))}</div><p class="hgc-how">${esc(p.en)}</p>
       <div class="hgc-blks">${[...p.h].map(c => `<span class="hgc-ex sm"><b lang="ko">${c}</b>${hgcParts(c)}</span>`).join('')}</div>
       ${soundOf(p.h) !== p.h ? `<p class="hgc-tip">Said <b lang="ko">[${esc(soundOf(p.h))}]</b></p>` : ''}`;
-  return `<div class="hgc-pg fade-in">${body}</div><div class="hgc-dock"><button class="btn btn-primary wide" data-act="hgc-next">${S.hgc.i === S.hgc.P.length - 1 ? 'Quick check' : 'Next'}</button></div>`;
+  return `<div class="hgc-pg fade-in">${body}</div><div class="hgc-dock"><button class="btn btn-primary wide" data-act="hgc-next">${last ? 'Quick check' : 'Next'}</button></div>`;
 }
 function hgcQ(L, q, G) {
   const done = G.ans != null, right = done && G.ans === q.h, big = h => [...h].length > 2 ? ' long' : '';
   let ask, opts;
   if (q.t === 'hear') {
-    ask = `<p class="hgc-qt">Listen. Which one is it?</p><button class="hgc-play" data-act="hgc-play" aria-label="Play it again">${I.sound}</button>`;
+    ask = `${q.mini ? '<div class="hgc-eye">Quick one</div>' : ''}<p class="hgc-qt">Listen. Which one is it?</p><button class="hgc-play" data-act="hgc-play" aria-label="Play it again">${I.sound}</button>`;
     opts = q.opts.map(h => `<button class="hgc-opt${big(h)}${done ? h === q.h ? ' ok' : h === G.ans ? ' no' : '' : ''}" data-act="hgc-ans" data-h="${esc(h)}"${done ? ' disabled' : ''}><b lang="ko">${esc(h)}</b></button>`).join('');
   } else if (q.t === 'read') {
     ask = `<p class="hgc-qt">How do you say it?</p><div class="hgc-show${big(q.h)}" lang="ko">${esc(q.h)}</div>`;
     opts = q.opts.map(h => `<button class="hgc-opt ro${done ? h === q.h ? ' ok' : h === G.ans ? ' no' : '' : ''}" data-act="hgc-ans" data-h="${esc(h)}"${done ? ' disabled' : ''}><b>${esc(hgcRo(h))}</b></button>`).join('');
+  } else if (q.t === 'match') {   // tap a Korean card, then what it means or how it sounds
+    const M = G.m ||= { R: shuffle(q.opts.slice()), sel: null, ok: {}, miss: 0, bad: null };
+    const cls = (s, h) => `${M.ok[h] ? ' ok' : ''}${M.sel?.s === s && M.sel.h === h ? ' on' : ''}${M.bad && M.bad[s === 'L' ? 0 : 1] === h ? ' no' : ''}`;
+    ask = `<p class="hgc-qt">Match the pairs</p>`;
+    opts = `<div class="hgc-mcol">${q.opts.map(h => `<button class="hgc-mt ko${cls('L', h)}" data-act="hgc-m" data-s="L" data-h="${esc(h)}"${M.ok[h] || done ? ' disabled' : ''}><b lang="ko">${esc(h)}</b></button>`).join('')}</div>
+      <div class="hgc-mcol">${M.R.map(h => `<button class="hgc-mt${cls('R', h)}" data-act="hgc-m" data-s="R" data-h="${esc(h)}"${M.ok[h] || done ? ' disabled' : ''}><span>${esc(q.lab[h])}</span></button>`).join('')}</div>`;
   } else {   // build: tap a consonant and a vowel
     const [c, v] = hDec(q.h), B = G.b ||= { c: null, v: null };
     const cs = shuffle([...new Set([c, ...shuffle([...'ㄱㄴㄷㄹㅁㅂㅅㅈㅎ'].filter(x => x !== c)).slice(0, 3)])]), vs = shuffle([...new Set([v, ...shuffle([...'ㅏㅓㅗㅜㅡㅣ'].filter(x => x !== v)).slice(0, 3)])]);
@@ -9312,33 +9557,46 @@ function hgcQ(L, q, G) {
     const key = (x, w) => `<button class="hgc-key ${w}${B[w] === x ? ' on' : ''}" data-act="hgc-key" data-w="${w}" data-x="${x}"${done ? ' disabled' : ''} lang="ko">${x}</button>`;
     opts = `<div class="hgc-keys">${G.bc.cs.map(x => key(x, 'c')).join('')}</div><div class="hgc-keys">${G.bc.vs.map(x => key(x, 'v')).join('')}</div>`;
   }
-  const fb = done ? `<p class="hgc-fb ${right ? 'ok' : 'no'}">${right ? 'Right!' : `It’s <b lang="ko">${esc(q.h)}</b>, ${esc(hgcRo(q.h))}`}</p>` : '';
-  return `<div class="hgc-pg fade-in">${ask}<div class="hgc-opts${q.t === 'build' ? ' b' : ''}">${opts}</div>${fb}</div>
-    <div class="hgc-dock">${done ? `<button class="btn btn-primary wide" data-act="hgc-goon">${G.qi === G.Q.length - 1 ? 'Finish' : 'Continue'}</button>` : ''}</div>`;
+  const fb = !done ? '' : q.t === 'match' ? `<p class="hgc-fb ${right ? 'ok' : 'no'}">${right ? 'All four, no slips!' : `All matched, ${plural(G.m.miss, 'slip')} on the way`}</p>`
+    : `<p class="hgc-fb ${right ? 'ok' : 'no'}">${right ? 'Right!' : `It’s <b lang="ko">${esc(q.h)}</b>, ${esc(hgcRo(q.h))}`}</p>`;
+  const lastQ = G.qi === G.Q.length - 1;
+  return `<div class="hgc-pg fade-in">${ask}<div class="hgc-opts${q.t === 'build' ? ' b' : q.t === 'match' ? ' m' : ''}">${opts}</div>${fb}</div>
+    <div class="hgc-dock">${done ? `<button class="btn btn-primary wide" data-act="hgc-goon">${G.qi >= 0 && lastQ ? 'Finish' : 'Continue'}</button>` : ''}</div>`;
 }
 function hgcEnd(L, G) {
-  const i = HGC.indexOf(L), nx = HGC[i + 1], known = HGC.slice(0, i + 1).reduce((a, x) => a + (x.L && x.role !== 'j' ? x.L.length : 0), 0);
+  const i = HGC.indexOf(L), nx = HGC[i + 1], fresh = L.L && L.role !== 'j' ? L.L.map(x => x[0]).concat(L.k === 'v1' ? ['ㅇ'] : []) : [], kn = hgcKnown().size;
   return `<div class="hgc-pg hgc-end fade-in"><div class="hgc-shi">${shiFace('cheer')}</div>
     <h2>${esc(L.t)}: done</h2><p class="hgc-score">${G.right} of ${G.Q.length} right · <span class="xp-amt">${xpSvg()}+10 XP</span></p>
-    <p class="hgc-how">${nx ? (known ? `You know ${known} letters now.` : 'You can read whole words now.') + ` Next: ${esc(nx.t)}.` : 'You can read Hangul. Every word in the app is open to you now.'}</p></div>
+    <div class="hgc-bcard end"><div class="hgc-bhead"><b>${fresh.length ? `${plural(fresh.length, 'new letter')}` : 'Your letters'}</b><span>${kn === 40 ? 'All 40' : `${40 - kn} to go`}</span></div>${hgcBoard(fresh)}</div>
+    <p class="hgc-how">${nx ? `Next: ${esc(nx.t)}.` : 'You can read Hangul. Every word in the app is open to you now.'}</p></div>
     <div class="hgc-dock">${nx ? `<button class="btn btn-seal wide" data-act="hgc-open" data-k="${nx.k}">Next lesson${I.chev}</button>` : `<button class="btn btn-seal wide" data-act="hgc-decks">Go to your decks</button>`}
       <button class="ob-link" data-act="hgc-course">Back to the course</button></div>`;
 }
 function mountHangul() {
-  const G = S.hgc, L = G && HGC.find(x => x.k === S.cPart);
-  if (L && G.qi >= 0 && !G.done && G.ans == null && G.Q[G.qi].t === 'hear') setTimeout(() => sayZh(G.Q[G.qi].h), 250);
+  const G = S.hgc, L = G && HGC.find(x => x.k === S.cPart), q = G && hgcCur(G);
+  if (L && !G.done && G.ans == null && q?.t === 'hear') setTimeout(() => sayZh(q.h), 250);
   if (S.cPart === 'chart') $('#app').querySelector('.hgc-chart')?.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) sayZh(b.dataset.s); });
 }
 function hgcPaint() { $('#app').innerHTML = HangulView(); mountHangul(); window.scrollTo(0, 0); }
 function hgcAct(k, t) {
-  const G = S.hgc, L = G && HGC.find(x => x.k === G.k);
+  const G = S.hgc, L = G && HGC.find(x => x.k === G.k), q = G && hgcCur(G);
   if (k === 'next') { if (G.i < G.P.length - 1) G.i++; else G.qi = 0; return hgcPaint(); }
-  if (k === 'play') return sayZh(G.Q[G.qi].h);
-  if (k === 'ans') { const q = G.Q[G.qi]; G.ans = t.dataset.h; const ok = G.ans === q.h; if (ok) { G.right++; chime(); haptic([22, 45, 34]); } else { buzz(); haptic([45, 40, 45]); } sayZh(q.h); return hgcPaint(); }
-  if (k === 'key') { const B = G.b; B[t.dataset.w] = t.dataset.x; haptic(10);
-    if (B.c && B.v) { const q = G.Q[G.qi], h = hCom(B.c, B.v); G.ans = h; if (h === q.h) { G.right++; chime(); } else buzz(); sayZh(q.h); }
+  if (k === 'redraw') { sayZh(t.dataset.h); const d = t.querySelector('.hgc-draw'); if (d) d.innerHTML = d.innerHTML; return; }
+  if (k === 'play') return sayZh(q.h);
+  if (k === 'ans') { G.ans = t.dataset.h; const ok = G.ans === q.h; if (ok) { if (G.qi >= 0) G.right++; chime(); haptic([22, 45, 34]); } else { buzz(); haptic([45, 40, 45]); } sayZh(q.h); return hgcPaint(); }
+  if (k === 'm') { const M = G.m, s = t.dataset.s, h = t.dataset.h; M.bad = null;
+    if (s === 'L') sayZh(h);
+    if (!M.sel || M.sel.s === s) { M.sel = { s, h }; haptic(10); return hgcPaint(); }
+    if (M.sel.h === h) { M.ok[h] = 1; M.sel = null; haptic([18, 30, 18]);
+      if (Object.keys(M.ok).length === q.opts.length) { G.ans = M.miss ? 'slip' : 'match'; if (!M.miss && G.qi >= 0) G.right++; chime(); }
+    } else { M.miss++; M.bad = s === 'L' ? [h, M.sel.h] : [M.sel.h, h]; M.sel = null; buzz(); haptic([45, 40, 45]);
+      setTimeout(() => { if (S.hgc === G && G.m === M && M.bad) { M.bad = null; hgcPaint(); } }, 650); }
     return hgcPaint(); }
-  if (k === 'goon') { G.ans = null; G.b = null; G.bc = null;
+  if (k === 'key') { const B = G.b; B[t.dataset.w] = t.dataset.x; haptic(10);
+    if (B.c && B.v) { const h = hCom(B.c, B.v); G.ans = h; if (h === q.h) { G.right++; chime(); } else buzz(); sayZh(q.h); }
+    return hgcPaint(); }
+  if (k === 'goon') { G.ans = null; G.b = null; G.bc = null; G.m = null;
+    if (G.qi < 0) { if (G.i < G.P.length - 1) G.i++; else G.qi = 0; return hgcPaint(); }
     if (G.qi < G.Q.length - 1) G.qi++;
     else { G.done = true; const d = (db.prefs.hgc ||= { done: {} }).done; const first = !d[L.k]; d[L.k] = Date.now(); xpAdd(10); save(); LOG.add('hgc-done', { k: L.k, right: G.right, first }); }
     return hgcPaint(); }
@@ -11011,7 +11269,15 @@ const grHas = () => GR_LV.some(l => GR.lv[l]);
 const grBare = s => String(s || ''), grRb = s => s;
 /* the romanization under a Korean line, word by word, while the Romanization switch is on. A reading written in the note
    (for an ending that starts with a bare letter, like ㅂ니다) wins */
-const grRo = (w, ro) => !romaOn() ? '' : ro || String(w || '').split(/(\s+)/).map(x => /^\s*$/.test(x) ? x : romanize(x, '', /[읽맑밝늙굵긁낡묽붉]/.test(x))).join('');
+const grRo = (w, ro) => !romaOn() ? '' : ro || grRoJ(String(w || '').split(/(\s+)/).map(x => /^\s*$/.test(x) ? x : romanize(x, '', /[읽맑밝늙굵긁낡묽붉]/.test(x))).join(''));
+/* a bare letter in a pattern ((으)ㄹ지언정, ㄴ다) has no syllable to romanize: say it as the sound it adds */
+const GR_JR = { 'ㄱ': 'k', 'ㄴ': 'n', 'ㄷ': 't', 'ㄹ': 'l', 'ㅁ': 'm', 'ㅂ': 'p', 'ㅅ': 's', 'ㅆ': 'ss', 'ㅇ': 'ng', 'ㅈ': 'j', 'ㅊ': 'ch', 'ㅎ': 'h' };
+const grRoJ = s => s.replace(/ㅂ(?=n)/g, 'm').replace(/[ㄱ-ㅎ]/g, c => GR_JR[c] || c);
+/* 0.1.15 (ilkem: tables had no romanization): while the switch is on, every Korean word in a note gets its Latin letters,
+   in the tables, the Watch out lines, the ladder and inside the explanations too, not only in the examples */
+const grRoL = (txt, cls) => { const r = HANGUL.test(txt || '') ? grRo(grPlain(txt)) : ''; return r ? `<small class="${cls}">${esc(r)}</small>` : ''; };
+const GR_RUN = /\(?[가-힣ㄱ-ㅎ](?:[가-힣ㄱ-ㅎ()\/]|<\/?[bu]>| (?=(?:<\/?[bu]>)*\(?[가-힣]))*(?:<\/[bu]>)?/g;
+const grInl = html => !romaOn() ? html : html.replace(GR_RUN, m => { const r = grRo(m.replace(/<\/?[bu]>/g, '')); return r ? `${m}<span class="gr-ir">${esc(r)}</span>` : m; });
 const grHtml = s => grRb(esc(s).replace(/&lt;(\/?)(b|u)&gt;/g, '<$1$2>'));   // the notes may mark words with <b> and <u>, nothing else
 const grPlain = s => grBare(String(s || '').replace(/<\/?[bu]>/g, ''));
 /* an example's pieces, coloured by pattern slot; a mark like 。 or , that follows a coloured piece stays on its line */
@@ -11091,16 +11357,16 @@ function GramView() {
     return `<div class="gr-ex"><button class="gr-say" data-act="say" data-h="${esc(t)}" aria-label="Hear it">${I.sound}</button>
       <span class="zh gr-pz" lang="ko">${grPz(x.p)}</span>${r ? `<span class="gr-py">${esc(r)}</span>` : ''}<span class="gr-e">${grEn(x.en)}</span></div>`; };
   return `<div class="screen fade-in gr-note">${back}
-    <div class="gr-eye">${esc(n.tag)}</div>
+    <div class="gr-eyerow"><div class="gr-eye">${esc(n.tag)}</div><button class="gr-rosw" data-act="roma-sw" role="switch" aria-checked="${romaOn()}"><span>Romanization</span><span class="switch${romaOn() ? ' on' : ''}" aria-hidden="true"></span></button></div>
     <h1 class="gr-h1${grBare(n.title).length > 24 ? ' long' : ''}" lang="ko">${grRb(esc(n.title))}</h1>
-    <p class="gr-rule">${grHtml(n.rule)}</p>
+    <p class="gr-rule">${grInl(grHtml(n.rule))}</p>
     <div class="gr-cap">The pattern</div>
-    <div class="gr-blocks">${P.map(p => p[3] ? fixed(p) : `<div class="gr-b gr-slot gr-k${esc(p[0])}"><strong>${esc(p[1])}</strong><em>${grRb(esc(p[2]))}</em></div>`).join('')}</div>
-    ${T ? `<div class="gr-card gr-tbl"><h3>${esc(T.title)}</h3><div class="gr-tw" style="--c:${T.cols.length}"><div class="gr-tr gr-th">${T.cols.map(c => `<span>${esc(c)}</span>`).join('')}</div>${T.rows.map(r => `<div class="gr-tr">${r.map(c => `<span lang="ko">${grHtml(c)}</span>`).join('')}</div>`).join('')}</div>${T.note ? `<p>${grHtml(T.note)}</p>` : ''}</div>` : ''}
+    <div class="gr-blocks">${P.map(p => p[3] ? fixed(p) : `<div class="gr-b gr-slot gr-k${esc(p[0])}"><strong>${esc(p[1])}</strong><em>${grRb(esc(p[2]))}</em>${grRoL(p[2], 'gr-sro')}</div>`).join('')}</div>
+    ${T ? `<div class="gr-card gr-tbl"><h3>${esc(T.title)}</h3><div class="gr-tw" style="--c:${T.cols.length}"><div class="gr-tr gr-th">${T.cols.map(c => `<span>${esc(c)}${grRoL(c, 'gr-cro')}</span>`).join('')}</div>${T.rows.map(r => `<div class="gr-tr">${r.map(c => `<span lang="ko">${grHtml(c)}${grRoL(c, 'gr-cro')}</span>`).join('')}</div>`).join('')}</div>${T.note ? `<p>${grInl(grHtml(T.note))}</p>` : ''}</div>` : ''}
     <div class="gr-card"><h3>Examples</h3>${(n.examples || []).map(ex).join('')}</div>
-    ${X ? `<div class="gr-card"><h3>${esc(X.title)}</h3><p>${grHtml(X.text)}</p>${X.ladder?.length ? `<div class="gr-lad">${X.ladder.map(w => `<i lang="ko">${grRb(esc(w))}</i>`).join('<em>›</em>')}</div>` : ''}</div>` : ''}
-    <div class="gr-watch"><h3>Watch out</h3><div class="gr-wk">${W.no.map((z, i) => `<div class="gr-wr no"><small>${i ? '' : 'Not this'}</small><span lang="ko" aria-label="Wrong: ${esc(grBare(z))}">${grRb(esc(z))}</span></div>`).join('')}${W.yes.map((z, i) => `<div class="gr-wr yes"><small>${i ? '' : 'Say this'}</small><span lang="ko">${grRb(esc(z))}</span></div>`).join('')}</div>
-      ${W.why ? `<p>${grHtml(W.why)}</p>` : ''}</div>
+    ${X ? `<div class="gr-card"><h3>${esc(X.title)}</h3><p>${grInl(grHtml(X.text))}</p>${X.ladder?.length ? `<div class="gr-lad">${X.ladder.map(w => `<i lang="ko">${grRb(esc(w))}${grRoL(w, 'gr-lro')}</i>`).join('<em>›</em>')}</div>` : ''}</div>` : ''}
+    <div class="gr-watch"><h3>Watch out</h3><div class="gr-wk">${W.no.map((z, i) => `<div class="gr-wr no"><small>${i ? '' : 'Not this'}</small><span lang="ko" aria-label="Wrong: ${esc(grBare(z))}">${grRb(esc(z))}${grRoL(z, 'gr-wro')}</span></div>`).join('')}${W.yes.map((z, i) => `<div class="gr-wr yes"><small>${i ? '' : 'Say this'}</small><span lang="ko">${grRb(esc(z))}${grRoL(z, 'gr-wro')}</span></div>`).join('')}</div>
+      ${W.why ? `<p>${grInl(grHtml(W.why))}</p>` : ''}</div>
     <div class="gr-donebox">${grDoneBtn(n.id)}</div>
     <div class="gr-pn">${pn(pv, 'pv')}${pn(nx, 'nx')}</div>
   </div>`;
@@ -18055,7 +18321,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.14';
+const APP_VERSION = '0.1.15';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
@@ -20363,7 +20629,7 @@ const A = {
   'hgc-open': t => { const k = t.dataset.k; if (k && k !== 'chart') S.hgc = null; nav('#/hangul' + (k ? '/' + k : '')); },
   'hgc-course': () => nav('#/hangul'), 'hgc-home': () => goBack('#/'), 'hgc-decks': () => nav('#/'),
   'hgc-quit': () => { S.hgc = null; goBack('#/hangul'); },
-  'hgc-next': () => hgcAct('next'), 'hgc-play': () => hgcAct('play'), 'hgc-ans': t => hgcAct('ans', t), 'hgc-key': t => hgcAct('key', t), 'hgc-goon': () => hgcAct('goon'),
+  'hgc-redraw': t => hgcAct('redraw', t), 'hgc-m': t => hgcAct('m', t), 'hgc-next': () => hgcAct('next'), 'hgc-play': () => hgcAct('play'), 'hgc-ans': t => hgcAct('ans', t), 'hgc-key': t => hgcAct('key', t), 'hgc-goon': () => hgcAct('goon'),
   'lib-lv': t => {   // 3.45.143: the tabs and the list change in place; a full render() faded the whole page in again, like a reload
     db.prefs.libLv = +t.dataset.b || 0; save(); LOG.add('lib-level', { b: db.prefs.libLv });
     $$('.lib-lv button').forEach(b => { const on = +b.dataset.b === db.prefs.libLv; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
