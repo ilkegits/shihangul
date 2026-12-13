@@ -1,0 +1,3337 @@
+{
+ "level": 5,
+ "name": "Fine shades",
+ "sample": "실수는 하기 마련이다",
+ "notes": [
+  {
+   "id": "t5-written-style",
+   "title": "Writing like an essay: 는가, 것이다, 따라서",
+   "tag": "Written style",
+   "rule": "Essays, reports and the TOPIK writing answer use the plain form throughout, never 요. Questions to the reader end in <b>(으)ㄴ/는가?</b>, firm claims in <b>(으)ㄹ 것이다</b>, reasons in <b>기 때문이다</b>. Linking words change too: 그런데 becomes <b>그러나</b>, 그래서 becomes <b>따라서</b>.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "what you write about"
+    ],
+    [
+     "v",
+     "Stem",
+     "변하, 중요하"
+    ],
+    [
+     "x",
+     "Written ending",
+     "",
+     "는가 / 것이다"
+    ]
+   ],
+   "table": {
+    "title": "Speech and writing",
+    "cols": [
+     "",
+     "Speech",
+     "Writing"
+    ],
+    "rows": [
+     [
+      "Statement",
+      "중요해요",
+      "중요<b>하다</b>"
+     ],
+     [
+      "Question",
+      "왜 그래요?",
+      "왜 그런<b>가</b>?"
+     ],
+     [
+      "Reason",
+      "…아서요",
+      "…<b>기 때문이다</b>"
+     ],
+     [
+      "Prediction",
+      "많아질 거예요",
+      "많아질 <b>것이다</b>"
+     ],
+     [
+      "But",
+      "그런데, 하지만",
+      "<b>그러나</b>"
+     ],
+     [
+      "So",
+      "그래서",
+      "<b>따라서</b>"
+     ],
+     [
+      "Also",
+      "그리고",
+      "<b>또한</b>"
+     ],
+     [
+      "In other words",
+      "그러니까",
+      "<b>즉</b>"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "현대 사회는",
+       "w"
+      ],
+      [
+       " 빠르게 ",
+       ""
+      ],
+      [
+       "변하",
+       "v"
+      ],
+      [
+       "고 있다",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:Modern society} {x:is} {v:changing} fast."
+    },
+    {
+     "p": [
+      [
+       "행복이란",
+       "w"
+      ],
+      [
+       " 무엇",
+       ""
+      ],
+      [
+       "인",
+       "v"
+      ],
+      [
+       "가",
+       "x"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{x:What} {v:is} {w:happiness}?"
+    },
+    {
+     "p": [
+      [
+       "환경 문제는",
+       "w"
+      ],
+      [
+       " 앞으로 더 ",
+       ""
+      ],
+      [
+       "심각해질",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "것이다",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:Environmental problems} {x:will} {v:grow more serious} in future."
+    },
+    {
+     "p": [
+      [
+       "운동이",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "중요한",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "이유는",
+       "x"
+      ],
+      [
+       " 건강 ",
+       ""
+      ],
+      [
+       "때문이다",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "The {x:reason} {w:exercise} {v:matters} {x:is} health."
+    },
+    {
+     "p": [
+      [
+       "따라서",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "우리는",
+       "w"
+      ],
+      [
+       " 함께 ",
+       ""
+      ],
+      [
+       "노력해야",
+       "v"
+      ],
+      [
+       " 한다.",
+       ""
+      ]
+     ],
+     "en": "{x:Therefore} {w:we} {v:must work} together."
+    }
+   ],
+   "watch": {
+    "no": [
+     "환경 문제는 심각해요."
+    ],
+    "yes": [
+     "환경 문제는 심각하다."
+    ],
+    "why": "One 요 in an essay breaks the style. In the TOPIK writing answer, every sentence ends in the plain form: 심각하다, 중요하다, 필요하다."
+   },
+   "find": "(는가\\?|인가\\?|것이다|때문이다|따라서|그러나|또한)"
+  },
+  {
+   "id": "t5-eum-nominal",
+   "title": "(으)ㅁ: the noun ending for notes and facts",
+   "tag": "Written style",
+   "rule": "<b>(으)ㅁ</b> turns a verb into a noun, treating it as a settled fact: 그가 범인임이 밝혀졌다 (it came out that he was the culprit). It also ends short notices and notes: 출입 금지함, 오늘 회의 없음. <b>기</b> names an activity, <b>것</b> is the everyday choice.",
+   "pattern": [
+    [
+     "v",
+     "Stem",
+     "하, 없, 이"
+    ],
+    [
+     "x",
+     "Noun ending",
+     "",
+     "음 / ㅁ",
+     "eum / m"
+    ],
+    [
+     "o",
+     "Fact or note",
+     "what follows"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "The stem ends in",
+     "Add",
+     "Example"
+    ],
+    "rows": [
+     [
+      "a vowel",
+      "ㅁ",
+      "<b>함</b>, <b>임</b>"
+     ],
+     [
+      "a consonant",
+      "음",
+      "없<b>음</b>, 먹<b>음</b>"
+     ],
+     [
+      "ㄹ",
+      "ㅁ (ㄻ)",
+      "<b>앎</b>, <b>삶</b>"
+     ],
+     [
+      "past",
+      "음",
+      "했<b>음</b>, 왔<b>음</b>"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "내일 회의",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "없",
+       "v"
+      ],
+      [
+       "음",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:Meeting tomorrow}: {v:none}."
+    },
+    {
+     "p": [
+      [
+       "그 사람이 ",
+       ""
+      ],
+      [
+       "범인",
+       "v"
+      ],
+      [
+       "임",
+       "x"
+      ],
+      [
+       "이 ",
+       ""
+      ],
+      [
+       "밝혀졌다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:It came out} that he {v:was} the culprit."
+    },
+    {
+     "p": [
+      [
+       "밤늦게까지 공부했",
+       "v"
+      ],
+      [
+       "음",
+       "x"
+      ],
+      [
+       "에도 ",
+       ""
+      ],
+      [
+       "성적이 오르지 않았다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Despite} {v:studying late into the night}, {o:my grades did not improve}."
+    },
+    {
+     "p": [
+      [
+       "다음 주 월요일까지 서류를 제출",
+       "v"
+      ],
+      [
+       "함",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:To do:} {v:submit} the forms by next Monday."
+    }
+   ],
+   "extra": {
+    "title": "기, 것 and (으)ㅁ",
+    "text": "기 is an activity or aim: 걷기, 읽기 쉽다. 것 is the all-purpose choice in speech. (으)ㅁ is a fact, in writing: 그가 왔음을 알았다."
+   },
+   "watch": {
+    "no": [
+     "오늘 회의 없어요."
+    ],
+    "yes": [
+     "오늘 회의 없음."
+    ],
+    "why": "In notes, messages, posters and forms, sentences are often cut to (으)ㅁ. 요 does not belong in a note like that."
+   },
+   "find": "(없음|있음|했음|함\\.|임이|임을|음에도|음을|음이)"
+  },
+  {
+   "id": "t5-eumyeo-euna-goja",
+   "title": "(으)며, (으)나, 고자: written and, but, to",
+   "tag": "Written style",
+   "rule": "Writing has its own linking endings. <b>(으)며</b> is a written \"and\" or \"while\": 크며 아름답다. <b>(으)나</b> is a written \"but\": 노력했으나 실패했다. <b>고자</b> is a written \"in order to\", heard in speeches: 감사의 말씀을 드리고자 합니다.",
+   "pattern": [
+    [
+     "t",
+     "First part",
+     "stem"
+    ],
+    [
+     "x",
+     "Written link",
+     "",
+     "며 / 나 / 고자"
+    ],
+    [
+     "o",
+     "Second part",
+     "the rest"
+    ]
+   ],
+   "table": {
+    "title": "Speech and writing",
+    "cols": [
+     "",
+     "Speech",
+     "Writing"
+    ],
+    "rows": [
+     [
+      "And",
+      "크고",
+      "크<b>며</b>"
+     ],
+     [
+      "While",
+      "들으면서",
+      "들으<b>며</b>"
+     ],
+     [
+      "But",
+      "했지만",
+      "했<b>으나</b>"
+     ],
+     [
+      "In order to",
+      "하려고",
+      "하<b>고자</b>"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "서울은 한국의 수도이",
+       "t"
+      ],
+      [
+       "며",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "가장 큰 도시이다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:Seoul is the capital of Korea} {x:and} {o:its largest city}."
+    },
+    {
+     "p": [
+      [
+       "그는 음악을 들으",
+       "t"
+      ],
+      [
+       "며",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "책을 읽었다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:He listened to music} {x:while} {o:reading a book}."
+    },
+    {
+     "p": [
+      [
+       "열심히 노력했으",
+       "t"
+      ],
+      [
+       "나",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "결과는 좋지 않았다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:He tried hard}, {x:but} {o:the result was not good}."
+    },
+    {
+     "p": [
+      [
+       "오늘은 감사의 말씀을 드리",
+       "t"
+      ],
+      [
+       "고자",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "합니다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:Today I would like} {x:to} {t:say thank you}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "어제 친구를 만났으며 영화 봤어요."
+    ],
+    "yes": [
+     "친구를 만났고 영화를 봤어요."
+    ],
+    "why": "(으)며 and (으)나 are for writing and speeches. In a 요 sentence they sound stiff; use 고 and 지만."
+   },
+   "find": "(으며 |이며 |으나 |했으나|고자 )"
+  },
+  {
+   "id": "t5-eumeuro-inhae",
+   "title": "(으)므로, (으)로 인해: formal because",
+   "tag": "Written style",
+   "rule": "Reports, laws and news give reasons with <b>(으)므로</b> after a verb: 위험하므로 들어가지 마시오. After a noun they use <b>(으)로 인해(서)</b>, usually for a cause with a bad result: 폭우로 인해 도로가 막혔다. <b>그러므로</b> starts a sentence: \"therefore\".",
+   "pattern": [
+    [
+     "t",
+     "Cause",
+     "stem or noun"
+    ],
+    [
+     "x",
+     "Because",
+     "",
+     "므로 / 로 인해"
+    ],
+    [
+     "o",
+     "Result",
+     "the effect"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "",
+     "After",
+     "Example"
+    ],
+    "rows": [
+     [
+      "(으)므로",
+      "a verb, vowel",
+      "위험하<b>므로</b>"
+     ],
+     [
+      "(으)므로",
+      "a verb, consonant",
+      "없<b>으므로</b>"
+     ],
+     [
+      "(으)로 인해",
+      "a noun",
+      "사고<b>로 인해</b>"
+     ],
+     [
+      "(으)로 인한 + noun",
+      "a noun",
+      "폭우<b>로 인한</b> 피해"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "이곳은 위험하",
+       "t"
+      ],
+      [
+       "므로",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "들어가지 마십시오",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:As} {t:this area is dangerous}, {o:do not enter}."
+    },
+    {
+     "p": [
+      [
+       "시간이 부족하",
+       "t"
+      ],
+      [
+       "므로",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "간단히 설명하겠습니다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:As} {t:time is short}, {o:I will explain briefly}."
+    },
+    {
+     "p": [
+      [
+       "폭우",
+       "t"
+      ],
+      [
+       "로 인해",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "도로가 통제되었다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Because of} {t:the heavy rain}, {o:the roads were closed}."
+    },
+    {
+     "p": [
+      [
+       "교통사고",
+       "t"
+      ],
+      [
+       "로 인한",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "피해가 늘고 있다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:Damage} {x:caused by} {t:traffic accidents} {o:is rising}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "비가 오므로 우산 가져가."
+    ],
+    "yes": [
+     "비가 오니까 우산 가져가."
+    ],
+    "why": "(으)므로 belongs to signs, rules, news and essays. Between friends it sounds like a legal notice; say (으)니까 or 아서/어서."
+   },
+   "find": "(므로|로 인해|로 인한|로 인하여)"
+  },
+  {
+   "id": "t5-euroseo-eurosseo",
+   "title": "(으)로서, (으)로써: as a…; by means of",
+   "tag": "Written style",
+   "rule": "Two look-alikes. <b>(으)로서</b> means \"in the role of\": 부모로서 (as a parent). <b>(으)로써</b> means \"by using, by way of\": 대화로써 문제를 풀다. <b>(으)ㅁ으로써</b> means \"by doing\": 운동함으로써 건강을 지킨다.",
+   "pattern": [
+    [
+     "t",
+     "Noun",
+     "role or means"
+    ],
+    [
+     "x",
+     "As, by",
+     "",
+     "로서 / 로써"
+    ],
+    [
+     "o",
+     "Rest",
+     "the sentence"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "",
+     "Means",
+     "Example"
+    ],
+    "rows": [
+     [
+      "(으)로서",
+      "as, in the role of",
+      "학생<b>으로서</b>"
+     ],
+     [
+      "(으)로써",
+      "by means of",
+      "대화<b>로써</b>"
+     ],
+     [
+      "(으)ㅁ으로써",
+      "by doing",
+      "노력<b>함으로써</b>"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "부모",
+       "t"
+      ],
+      [
+       "로서",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "아이를 보호해야 한다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:As} {t:parents}, {o:we must protect our children}."
+    },
+    {
+     "p": [
+      [
+       "이 회사의 대표",
+       "t"
+      ],
+      [
+       "로서",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "감사드립니다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:As} {t:the head of this company}, {o:I thank you}."
+    },
+    {
+     "p": [
+      [
+       "대화",
+       "t"
+      ],
+      [
+       "로써",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "문제를 해결했다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:They solved the problem} {x:through} {t:talking}."
+    },
+    {
+     "p": [
+      [
+       "매일 운동함",
+       "t"
+      ],
+      [
+       "으로써",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "건강을 지킬 수 있다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:By} {t:exercising every day}, {o:you can stay healthy}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "선생님으로써 말씀드립니다."
+    ],
+    "yes": [
+     "선생님으로서 말씀드립니다."
+    ],
+    "why": "A role, like a teacher or a parent, takes 로서 (서 for status). 로써 is for a tool or method (써 from 쓰다, use)."
+   },
+   "find": "(로서|로써|으로서|으로써)"
+  },
+  {
+   "id": "t5-e-gwanhae-bulguhago",
+   "title": "에 관해, 에도 불구하고, 을/를 통해",
+   "tag": "Written style",
+   "rule": "More phrases for formal writing. <b>에 관해(서)</b> is a formal \"about\"; before a noun <b>에 관한</b>. <b>에도 불구하고</b> means \"despite\": 비에도 불구하고. After a verb it is <b>(으)ㅁ에도 불구하고</b>. <b>을/를 통해(서)</b> means \"through\".",
+   "pattern": [
+    [
+     "t",
+     "Noun",
+     "topic, obstacle, means"
+    ],
+    [
+     "x",
+     "Phrase",
+     "",
+     "에 관해 / 통해"
+    ],
+    [
+     "o",
+     "Rest",
+     "the sentence"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "",
+     "Means",
+     "Example"
+    ],
+    "rows": [
+     [
+      "에 관해(서)",
+      "about",
+      "환경<b>에 관해</b>"
+     ],
+     [
+      "에 관한 + noun",
+      "about",
+      "건강<b>에 관한</b> 책"
+     ],
+     [
+      "에도 불구하고",
+      "despite",
+      "비<b>에도 불구하고</b>"
+     ],
+     [
+      "(으)ㅁ에도 불구하고",
+      "despite doing",
+      "노력<b>했음에도 불구하고</b>"
+     ],
+     [
+      "을/를 통해(서)",
+      "through",
+      "경험<b>을 통해</b>"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "환경 문제",
+       "t"
+      ],
+      [
+       "에 관해",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "토론했다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:We debated} {x:about} {t:environmental problems}."
+    },
+    {
+     "p": [
+      [
+       "건강",
+       "t"
+      ],
+      [
+       "에 관한",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "기사를 읽었다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:I read an article} {x:about} {t:health}."
+    },
+    {
+     "p": [
+      [
+       "비",
+       "t"
+      ],
+      [
+       "에도 불구하고",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "많은 사람들이 모였다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Despite} {t:the rain}, {o:many people gathered}."
+    },
+    {
+     "p": [
+      [
+       "열심히 노력했음",
+       "t"
+      ],
+      [
+       "에도 불구하고",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "실패했다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Despite} {t:trying hard}, {o:he failed}."
+    },
+    {
+     "p": [
+      [
+       "여행",
+       "t"
+      ],
+      [
+       "을 통해",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "많은 것을 배웠다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:I learned a lot} {x:through} {t:travelling}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "노력에 불구하고 실패했다."
+    ],
+    "yes": [
+     "노력에도 불구하고 실패했다."
+    ],
+    "why": "불구하고 always needs 에도: after a noun 에도 불구하고, after a verb in writing (으)ㅁ에도 불구하고."
+   },
+   "find": "(에 관해|에 관한|불구하고|을 통해|를 통해)"
+  },
+  {
+   "id": "t5-gi-maryeon-beop",
+   "title": "기 마련이다, 는 법이다: bound to",
+   "tag": "How things go",
+   "rule": "Both state a general truth about life. <b>기 마련이다</b>: \"it is bound to happen, naturally\": 누구나 실수하기 마련이에요. <b>(으)ㄴ/는 법이다</b>: \"that is the way of things\", often in sayings: 노력하면 좋은 결과가 있는 법이에요.",
+   "pattern": [
+    [
+     "w",
+     "Anyone",
+     "people, things"
+    ],
+    [
+     "v",
+     "What happens",
+     "verb stem"
+    ],
+    [
+     "x",
+     "Bound to",
+     "",
+     "기 마련 / 는 법"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "누구나",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "실수하",
+       "v"
+      ],
+      [
+       "기 마련이에요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:Everyone} {x:is bound to} {v:make mistakes}."
+    },
+    {
+     "p": [
+      [
+       "시간이 지나면",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "잊",
+       "v"
+      ],
+      [
+       "기 마련이다",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:As time passes}, {x:you naturally} {v:forget}."
+    },
+    {
+     "p": [
+      [
+       "처음에는",
+       "w"
+      ],
+      [
+       " 누구나 ",
+       ""
+      ],
+      [
+       "어렵",
+       "v"
+      ],
+      [
+       "기 마련이에요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:At first} it {x:is bound to} {v:be hard} for anyone."
+    },
+    {
+     "p": [
+      [
+       "노력하면",
+       "w"
+      ],
+      [
+       " 좋은 결과가 ",
+       ""
+      ],
+      [
+       "있",
+       "v"
+      ],
+      [
+       "는 법이에요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:If you try hard}, good results {x:are sure to} {v:come}."
+    },
+    {
+     "p": [
+      [
+       "아무리 바빠도",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "쉬어야 하",
+       "v"
+      ],
+      [
+       "는 법이다",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:However busy you are}, {x:you} {v:have to rest}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "어제 실수하기 마련이었어요."
+    ],
+    "yes": [
+     "누구나 실수하기 마련이에요."
+    ],
+    "why": "마련이다 and 법이다 are general truths, not one event. Say them about everyone and everything: 누구나, 사람은."
+   },
+   "find": "(마련이|는 법이|은 법이|ㄴ 법이)"
+  },
+  {
+   "id": "t5-gi-nareum-dallyeo",
+   "title": "기 나름이다, 에 달려 있다: it depends on",
+   "tag": "How things go",
+   "rule": "<b>기 나름이다</b> means \"it all depends on how you…\": 생각하기 나름이에요 (it depends how you look at it). After a noun: <b>나름이다</b>. <b>에 달려 있다</b> means \"depends on, is up to\": 성공은 노력에 달려 있어요.",
+   "pattern": [
+    [
+     "t",
+     "What it rests on",
+     "verb stem or noun"
+    ],
+    [
+     "x",
+     "Depends on",
+     "",
+     "나름 / 달려 있다"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "행복은 ",
+       ""
+      ],
+      [
+       "생각하",
+       "t"
+      ],
+      [
+       "기 나름이에요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "Happiness {x:depends on} how you {t:look at it}."
+    },
+    {
+     "p": [
+      [
+       "같은 옷도 ",
+       ""
+      ],
+      [
+       "입",
+       "t"
+      ],
+      [
+       "기 나름이에요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "Even the same clothes {x:depend on} how you {t:wear them}."
+    },
+    {
+     "p": [
+      [
+       "맛은 ",
+       ""
+      ],
+      [
+       "사람",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "나름이에요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "Taste {x:depends on} {t:the person}."
+    },
+    {
+     "p": [
+      [
+       "성공은 ",
+       ""
+      ],
+      [
+       "노력",
+       "t"
+      ],
+      [
+       "에 달려 있어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "Success {x:depends on} {t:effort}."
+    },
+    {
+     "p": [
+      [
+       "이번 일은 ",
+       ""
+      ],
+      [
+       "여러분",
+       "t"
+      ],
+      [
+       "에게 달려 있습니다",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "This {x:is up to} {t:all of you}."
+    }
+   ],
+   "extra": {
+    "title": "느냐에 달려 있다",
+    "text": "With a question inside: 어떻게 하느냐에 달려 있어요 (it depends on how you do it)."
+   },
+   "watch": {
+    "no": [
+     "결과는 노력에 따라 있어요."
+    ],
+    "yes": [
+     "결과는 노력에 달려 있어요."
+    ],
+    "why": "\"Depends on\" here is 에 달려 있다 (hangs on). 에 따라 means \"according to\" and needs a verb after it: 노력에 따라 달라요."
+   },
+   "find": "(나름이|에 달려|에게 달려|에 달렸)"
+  },
+  {
+   "id": "t5-gi-ilssu-sipsang",
+   "title": "기 일쑤이다, 기 십상이다: keeps happening",
+   "tag": "How things go",
+   "rule": "Both are about bad things. <b>기 일쑤이다</b>: it happens again and again, like a bad habit: 늦잠을 자기 일쑤예요. <b>기 십상이다</b>: it is all too likely to happen, a risk: 그렇게 하면 다치기 십상이에요.",
+   "pattern": [
+    [
+     "t",
+     "Situation",
+     "what leads to it"
+    ],
+    [
+     "v",
+     "Bad result",
+     "verb stem"
+    ],
+    [
+     "x",
+     "Often, likely",
+     "",
+     "일쑤 / 십상"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "요즘 바빠서",
+       "t"
+      ],
+      [
+       " 점심을 ",
+       ""
+      ],
+      [
+       "거르",
+       "v"
+      ],
+      [
+       "기 일쑤예요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:I am busy these days}, so I {x:keep} {v:skipping lunch}."
+    },
+    {
+     "p": [
+      [
+       "동생은",
+       "t"
+      ],
+      [
+       " 약속에 ",
+       ""
+      ],
+      [
+       "늦",
+       "v"
+      ],
+      [
+       "기 일쑤예요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:My younger sibling} {x:is always} {v:late} for appointments."
+    },
+    {
+     "p": [
+      [
+       "서두르면",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "실수하",
+       "v"
+      ],
+      [
+       "기 십상이에요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:If you rush}, {x:you are likely to} {v:make mistakes}."
+    },
+    {
+     "p": [
+      [
+       "준비 운동을 안 하면",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "다치",
+       "v"
+      ],
+      [
+       "기 십상이다",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:If you do not warm up}, {x:you can easily} {v:get hurt}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "저는 운동하기 일쑤예요."
+    ],
+    "yes": [
+     "저는 운동을 자주 해요."
+    ],
+    "why": "일쑤 and 십상 are only for unwanted things: being late, forgetting, getting hurt. For a good habit, just say 자주."
+   },
+   "find": "(일쑤|십상)"
+  },
+  {
+   "id": "t5-neun-semida",
+   "title": "는 셈이다, 셈 치다: as good as",
+   "tag": "How things go",
+   "rule": "<b>(으)ㄴ/는 셈이다</b> means \"it amounts to that, more or less\": 거의 다 한 셈이에요 (it is as good as done). <b>(으)ㄴ/는 셈 치다</b> means \"let us count it as so\", though it is not: 속는 셈 치고 한번 믿어 보세요.",
+   "pattern": [
+    [
+     "t",
+     "Fact",
+     "what happened"
+    ],
+    [
+     "v",
+     "Amounts to",
+     "verb or noun"
+    ],
+    [
+     "x",
+     "As good as",
+     "",
+     "셈이다 / 셈 치다"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "보고서는",
+       "t"
+      ],
+      [
+       " 거의 다 ",
+       ""
+      ],
+      [
+       "쓴",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "셈이에요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:The report} {x:is as good as} {v:written}."
+    },
+    {
+     "p": [
+      [
+       "한 달에 두 번 만나니까",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "자주 보는",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "셈이에요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:We meet twice a month}, so {x:in effect} we {v:see each other often}."
+    },
+    {
+     "p": [
+      [
+       "반값에 샀으니까",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "공짜",
+       "v"
+      ],
+      [
+       "인 셈이에요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:I got it for half price}, so it {x:is practically} {v:free}."
+    },
+    {
+     "p": [
+      [
+       "속는",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "셈 치고",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "한번 믿어 보세요",
+       "t"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Just assume} {v:you might be fooled} and {t:give it a try}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "거의 다 했는 셈이에요."
+    ],
+    "yes": [
+     "거의 다 한 셈이에요."
+    ],
+    "why": "셈이다 takes the noun-describing form: 한 셈 for the past, 하는 셈 for now. 했는 is never right."
+   },
+   "find": "(셈이|셈 치)"
+  },
+  {
+   "id": "t5-neun-han-isang",
+   "title": "는 한, (으)ㄴ/는 이상: as long as; now that",
+   "tag": "Conditions and choices",
+   "rule": "<b>는 한</b> means \"as long as, only while this holds\": 제가 살아 있는 한 (as long as I live). <b>(으)ㄴ/는 이상</b> means \"now that this is so, the rest must follow\": 약속한 이상 지켜야 해요 (now that you have promised, you must keep it).",
+   "pattern": [
+    [
+     "t",
+     "Condition",
+     "verb stem"
+    ],
+    [
+     "x",
+     "As long as",
+     "",
+     "는 한 / 는 이상"
+    ],
+    [
+     "o",
+     "Then",
+     "what holds"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "제가 여기 있",
+       "t"
+      ],
+      [
+       "는 한",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "걱정하지 마세요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:As long as} {t:I am here}, {o:do not worry}."
+    },
+    {
+     "p": [
+      [
+       "특별한 일이 없",
+       "t"
+      ],
+      [
+       "는 한",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "내일 출발합니다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Unless} {t:something comes up}, {o:we leave tomorrow}."
+    },
+    {
+     "p": [
+      [
+       "약속한",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "이상",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "꼭 지켜야 해요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Now that} {t:you have promised}, {o:you must keep it}."
+    },
+    {
+     "p": [
+      [
+       "시작한",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "이상",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "끝까지 해 봅시다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Since} {t:we have started}, {o:let us see it through}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "약속하는 이상 지켜야 해요."
+    ],
+    "yes": [
+     "약속한 이상 지켜야 해요."
+    ],
+    "why": "With an action, 이상 takes the past form (으)ㄴ: it is already done, so the rest follows. 는 한 takes 는: 있는 한, 사는 한."
+   },
+   "find": "(는 한 |없는 한|있는 한|ㄴ 이상|한 이상|은 이상|인 이상)"
+  },
+  {
+   "id": "t5-neuni-eul-baeya",
+   "title": "느니, (으)ㄹ 바에야: I would rather… than",
+   "tag": "Conditions and choices",
+   "rule": "Both options are bad, and you pick the less bad one. <b>느니 (차라리)</b>: 이렇게 기다리느니 차라리 걸어가겠어요 (rather than wait like this, I will walk). <b>(으)ㄹ 바에야</b> means the same, a little stronger.",
+   "pattern": [
+    [
+     "t",
+     "Worse option",
+     "verb stem"
+    ],
+    [
+     "x",
+     "Rather than",
+     "",
+     "느니 / ㄹ 바에야",
+     "neuni / l baeya"
+    ],
+    [
+     "o",
+     "Better option",
+     "often with 차라리"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "이렇게 기다리",
+       "t"
+      ],
+      [
+       "느니",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "차라리 걸어가겠어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Rather than} {t:wait like this}, {o:I would sooner walk}."
+    },
+    {
+     "p": [
+      [
+       "맛없는 걸 먹",
+       "t"
+      ],
+      [
+       "느니",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "안 먹는 게 나아요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Rather than} {t:eat something bad}, {o:I would rather not eat}."
+    },
+    {
+     "p": [
+      [
+       "억지로 할",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "바에야",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "안 하는 게 나아요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:If} {t:you are going to do it unwillingly}, {o:better not to do it at all}."
+    },
+    {
+     "p": [
+      [
+       "그 돈을 주고 살",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "바에는",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "새것을 사겠어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Rather than} {t:pay that much for it}, {o:I would buy a new one}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "기다리느니 걸어가는 게 좋아해요."
+    ],
+    "yes": [
+     "기다리느니 차라리 걸어갈래요."
+    ],
+    "why": "The second half says what you would rather do or what is better: 차라리 …겠어요, …는 게 나아요."
+   },
+   "find": "(느니|ㄹ 바에|을 바에)"
+  },
+  {
+   "id": "t5-euljirado",
+   "title": "(으)ㄹ지라도: even if, firmly",
+   "tag": "Conditions and choices",
+   "rule": "<b>(으)ㄹ지라도</b> is a strong, formal \"even if\", for essays and speeches: 힘들지라도 포기하지 않겠다. <b>는 한이 있더라도</b> goes further: \"even if it comes to that\": 밤을 새우는 한이 있더라도 끝내겠어요.",
+   "pattern": [
+    [
+     "t",
+     "Even if",
+     "stem"
+    ],
+    [
+     "x",
+     "Even if",
+     "",
+     "ㄹ지라도",
+     "ljirado"
+    ],
+    [
+     "o",
+     "Still",
+     "the firm decision"
+    ]
+   ],
+   "table": {
+    "title": "How strong",
+    "cols": [
+     "",
+     "Ending",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Plain",
+      "아도/어도",
+      "힘들<b>어도</b>"
+     ],
+     [
+      "Firmer",
+      "더라도",
+      "힘들<b>더라도</b>"
+     ],
+     [
+      "Formal",
+      "(으)ㄹ지라도",
+      "힘들<b>지라도</b>"
+     ],
+     [
+      "Even if it comes to",
+      "는 한이 있더라도",
+      "새우<b>는 한이 있더라도</b>"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "힘들",
+       "t"
+      ],
+      [
+       "지라도",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "포기하지 않겠다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Even if} {t:it is hard}, {o:I will not give up}."
+    },
+    {
+     "p": [
+      [
+       "아무도 믿지 않을",
+       "t"
+      ],
+      [
+       "지라도",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "나는 진실을 말하겠다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Even if} {t:no one believes me}, {o:I will tell the truth}."
+    },
+    {
+     "p": [
+      [
+       "실패할",
+       "t"
+      ],
+      [
+       "지라도",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "도전할 가치가 있다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Even if} {t:we fail}, {o:it is worth trying}."
+    },
+    {
+     "p": [
+      [
+       "밤을 새우",
+       "t"
+      ],
+      [
+       "는 한이 있더라도",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "오늘 끝내겠어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Even if it means} {t:staying up all night}, {o:I will finish today}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "비가 왔을지라도 갔어요."
+    ],
+    "yes": [
+     "비가 왔지만 갔어요."
+    ],
+    "why": "(으)ㄹ지라도 leads to a firm decision or claim, not a report of the past. For \"it rained, but I went\", use 지만 or 는데도."
+   },
+   "find": "(지라도|한이 있더라도|한이 있어도)"
+  },
+  {
+   "id": "t5-giga-museopge",
+   "title": "기가 무섭게, 자: the moment…",
+   "tag": "Conditions and choices",
+   "rule": "<b>기가 무섭게</b> is a vivid \"the moment…, no sooner than\": 월급을 받기가 무섭게 다 써 버려요. <b>자</b> on its own means \"upon…, as soon as\", common in news and stories: 문을 열자 고양이가 뛰어나왔다.",
+   "pattern": [
+    [
+     "t",
+     "First",
+     "verb stem"
+    ],
+    [
+     "x",
+     "The moment",
+     "",
+     "기가 무섭게 / 자"
+    ],
+    [
+     "o",
+     "Right then",
+     "what followed"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "월급을 받",
+       "t"
+      ],
+      [
+       "기가 무섭게",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "다 써 버려요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:The moment} {t:I get paid}, {o:I spend it all}."
+    },
+    {
+     "p": [
+      [
+       "수업이 끝나",
+       "t"
+      ],
+      [
+       "기가 무섭게",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "학생들이 뛰어나갔다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:No sooner} {t:had class ended} {x:than} {o:the students ran out}."
+    },
+    {
+     "p": [
+      [
+       "문을 열",
+       "t"
+      ],
+      [
+       "자",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "고양이가 뛰어나왔다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:As soon as} {t:I opened the door}, {o:the cat jumped out}."
+    },
+    {
+     "p": [
+      [
+       "봄이 오",
+       "t"
+      ],
+      [
+       "자",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "꽃이 피기 시작했다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:As} {t:spring came}, {o:the flowers began to bloom}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "문을 열었자 고양이가 나왔다."
+    ],
+    "yes": [
+     "문을 열자 고양이가 나왔다."
+    ],
+    "why": "Like 자마자, 자 and 기가 무섭게 never take the past: the verb at the end shows the time."
+   },
+   "find": "기가? 무섭게"
+  },
+  {
+   "id": "t5-gillae-gie",
+   "title": "길래, 기에: because (I saw, so I…)",
+   "tag": "Reasons and results",
+   "rule": "<b>길래</b> gives a reason that came from outside and made you act: 맛있어 보이길래 샀어요 (it looked good, so I bought it). It is spoken; <b>기에</b> is the written twin. With a quote: <b>다길래</b>, \"because they said\".",
+   "pattern": [
+    [
+     "t",
+     "What I noticed",
+     "stem"
+    ],
+    [
+     "x",
+     "So I",
+     "",
+     "길래 / 기에"
+    ],
+    [
+     "o",
+     "What I did",
+     "my action"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "맛있어 보이",
+       "t"
+      ],
+      [
+       "길래",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "하나 샀어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:It looked tasty}, {x:so} {o:I bought one}."
+    },
+    {
+     "p": [
+      [
+       "친구가 아프",
+       "t"
+      ],
+      [
+       "길래",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "약을 사 줬어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:My friend was sick}, {x:so} {o:I bought her some medicine}."
+    },
+    {
+     "p": [
+      [
+       "세일한다",
+       "t"
+      ],
+      [
+       "길래",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "백화점에 갔어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:They said there was a sale}, {x:so} {o:I went to the department store}."
+    },
+    {
+     "p": [
+      [
+       "날씨가 좋",
+       "t"
+      ],
+      [
+       "기에",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "공원을 산책했다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:As} {t:the weather was fine}, {o:I took a walk in the park}."
+    },
+    {
+     "p": [
+      [
+       "뭘 했",
+       "t"
+      ],
+      [
+       "길래",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "그렇게 피곤해요",
+       "o"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{t:What did you do} {x:that} {o:you are so tired}?"
+    }
+   ],
+   "watch": {
+    "no": [
+     "내가 배고프길래 밥을 먹었어요."
+    ],
+    "yes": [
+     "배고파서 밥을 먹었어요."
+    ],
+    "why": "길래 is for something you noticed outside yourself. Your own hunger or tiredness is a plain reason: 아서/어서."
+   },
+   "find": "(길래|기에 )"
+  },
+  {
+   "id": "t5-eun-nameoji-tonge",
+   "title": "(으)ㄴ 나머지, 는 통에: so much that; in all the…",
+   "tag": "Reasons and results",
+   "rule": "<b>(으)ㄴ 나머지</b>: a feeling or action went so far that it led to a result, usually bad: 너무 긴장한 나머지 말을 못 했어요. <b>는 통에</b>: a noisy or messy situation got in the way: 아이들이 떠드는 통에 잠을 못 잤어요.",
+   "pattern": [
+    [
+     "t",
+     "Too much",
+     "verb or describing"
+    ],
+    [
+     "x",
+     "So that",
+     "",
+     "나머지 / 통에"
+    ],
+    [
+     "o",
+     "Result",
+     "usually bad"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "너무 긴장한",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "나머지",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "아무 말도 못 했어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:I was so nervous} {x:that} {o:I could not say a word}."
+    },
+    {
+     "p": [
+      [
+       "너무 기쁜",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "나머지",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "눈물이 났어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:I was so happy} {x:that} {o:I cried}."
+    },
+    {
+     "p": [
+      [
+       "아이들이 떠드",
+       "t"
+      ],
+      [
+       "는 통에",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "잠을 못 잤어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:With} {t:the children making so much noise}, {o:I could not sleep}."
+    },
+    {
+     "p": [
+      [
+       "옆집이 공사하",
+       "t"
+      ],
+      [
+       "는 통에",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "공부를 할 수 없었다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:What with} {t:the building work next door}, {o:I could not study}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "긴장하는 나머지 실수했어요."
+    ],
+    "yes": [
+     "긴장한 나머지 실수했어요."
+    ],
+    "why": "나머지 always takes the (으)ㄴ form: 긴장한 나머지, 기쁜 나머지. 통에 takes 는: 떠드는 통에."
+   },
+   "find": "(나머지|는 통에)"
+  },
+  {
+   "id": "t5-deuthada-beophada",
+   "title": "듯하다, (으)ㄹ 법하다: it seems; it could well be",
+   "tag": "Sure or doubtful",
+   "rule": "<b>(으)ㄴ/는/(으)ㄹ 듯하다</b> is the careful, written twin of 것 같다: 비가 올 듯하다. <b>듯싶다</b> is a softer variant. <b>(으)ㄹ 법하다</b> means \"it would be natural, it could well be\": 화가 날 법해요 (it is understandable to be angry).",
+   "pattern": [
+    [
+     "t",
+     "Guess",
+     "verb or describing"
+    ],
+    [
+     "x",
+     "It seems",
+     "",
+     "듯하다 / 법하다"
+    ]
+   ],
+   "table": {
+    "title": "Speech and writing",
+    "cols": [
+     "",
+     "Speech",
+     "Writing"
+    ],
+    "rows": [
+     [
+      "Now",
+      "오는 것 같다",
+      "오<b>는 듯하다</b>"
+     ],
+     [
+      "Done",
+      "온 것 같다",
+      "<b>온 듯하다</b>"
+     ],
+     [
+      "Coming",
+      "올 것 같다",
+      "<b>올 듯하다</b>"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "하늘을 보니 비가 올",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "듯하다",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "Looking at the sky, {x:it looks like} {t:it will rain}."
+    },
+    {
+     "p": [
+      [
+       "그는 이미 알고 있는",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "듯했다",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:He seemed} {t:to know already}."
+    },
+    {
+     "p": [
+      [
+       "이 방법이 더 나을",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "듯싶어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:I think} {t:this way might be better}."
+    },
+    {
+     "p": [
+      [
+       "그런 말을 들으면 화가 날",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "법해요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:It is only natural} {t:to be angry after hearing that}."
+    },
+    {
+     "p": [
+      [
+       "그 정도면 합격할",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "법하다",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:With a score like that, you} {x:could well} {t:pass}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "내일 비가 오는 듯해요."
+    ],
+    "yes": [
+     "내일 비가 올 듯해요."
+    ],
+    "why": "Like 것 같다, a guess about the future takes the (으)ㄹ form: 올 듯하다. 오는 듯하다 means it seems to be raining now."
+   },
+   "find": "(듯하|듯했|듯싶|법하|법해|법했)"
+  },
+  {
+   "id": "t5-eul-manhada-eul-riga",
+   "title": "(으)ㄹ 만하다, (으)ㄹ 리가 없다: worth it; it cannot be",
+   "tag": "Sure or doubtful",
+   "rule": "<b>(으)ㄹ 만하다</b> means worth doing, or good enough to manage: 이 영화는 볼 만해요, 매운데 먹을 만해요. <b>(으)ㄹ 리가 없다</b> means \"there is no way that…\": 그럴 리가 없어요! As a question, <b>(으)ㄹ 리가 있어요?</b> means the same.",
+   "pattern": [
+    [
+     "t",
+     "Action",
+     "verb stem"
+    ],
+    [
+     "x",
+     "Worth, no way",
+     "",
+     "ㄹ 만하다 / ㄹ 리가",
+     "l manhada / l riga"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "이 영화는 ",
+       ""
+      ],
+      [
+       "볼",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "만해요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "This film {x:is worth} {t:seeing}."
+    },
+    {
+     "p": [
+      [
+       "좀 맵지만 ",
+       ""
+      ],
+      [
+       "먹을",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "만해요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "It is a bit spicy, but {t:eating it} {x:is fine}."
+    },
+    {
+     "p": [
+      [
+       "민수 씨가 거짓말을 할",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "리가 없어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:There is no way} {t:Minsu would lie}."
+    },
+    {
+     "p": [
+      [
+       "그럴",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "리가 없어요",
+       "x"
+      ],
+      [
+       "!",
+       ""
+      ]
+     ],
+     "en": "{x:That cannot} {t:be}!"
+    },
+    {
+     "p": [
+      [
+       "그 사람이 벌써 왔을",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "리가 있어요",
+       "x"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{x:How could} {t:he be here already}?"
+    }
+   ],
+   "watch": {
+    "no": [
+     "그 영화는 보는 만해요."
+    ],
+    "yes": [
+     "그 영화는 볼 만해요."
+    ],
+    "why": "만하다 and 리가 없다 always take the (으)ㄹ form, even about the past: 볼 만해요, 했을 리가 없어요."
+   },
+   "find": "(만해요|만하다|만한|만했|리가 없|리가 있|리 없)"
+  },
+  {
+   "id": "t5-dasipi",
+   "title": "다시피: as you know; practically",
+   "tag": "Sure or doubtful",
+   "rule": "With verbs of knowing, seeing and hearing, <b>다시피</b> means \"as you…\": 아시다시피 (as you know), 보시다시피 (as you can see). With other verbs plus <b>하다</b>, it means \"practically, almost\": 도서관에서 살다시피 했어요 (I practically lived in the library).",
+   "pattern": [
+    [
+     "t",
+     "Know, live",
+     "verb stem"
+    ],
+    [
+     "x",
+     "As, practically",
+     "",
+     "다시피"
+    ],
+    [
+     "o",
+     "Rest",
+     "the point"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "아시",
+       "t"
+      ],
+      [
+       "다시피",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "내일은 휴일입니다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:As} {t:you know}, {o:tomorrow is a holiday}."
+    },
+    {
+     "p": [
+      [
+       "보시",
+       "t"
+      ],
+      [
+       "다시피",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "방이 아주 넓어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:As} {t:you can see}, {o:the room is very spacious}."
+    },
+    {
+     "p": [
+      [
+       "말씀드렸",
+       "t"
+      ],
+      [
+       "다시피",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "이번 주는 바빠요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:As} {t:I mentioned}, {o:this week is busy}."
+    },
+    {
+     "p": [
+      [
+       "시험 때문에 ",
+       ""
+      ],
+      [
+       "도서관에서 살",
+       "t"
+      ],
+      [
+       "다시피 했어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "Because of the exams, I {x:practically} {t:lived in the library}."
+    },
+    {
+     "p": [
+      [
+       "너무 바빠서 ",
+       ""
+      ],
+      [
+       "굶",
+       "t"
+      ],
+      [
+       "다시피 했어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I was so busy I {x:practically} {t:starved}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "아시는 다시피 내일 쉬어요."
+    ],
+    "yes": [
+     "아시다시피 내일 쉬어요."
+    ],
+    "why": "다시피 joins straight to the stem, with no 는 and no space: 알다시피, 아시다시피, 보다시피."
+   },
+   "find": "다시피"
+  },
+  {
+   "id": "t5-dagiboda",
+   "title": "다기보다는: rather than say…",
+   "tag": "Sure or doubtful",
+   "rule": "<b>ㄴ/는다기보다(는)</b> corrects a description to a better one: 싫다기보다는 관심이 없어요 (it is not so much that I dislike it; I am just not interested). After a noun: <b>(이)라기보다는</b>.",
+   "pattern": [
+    [
+     "t",
+     "First word",
+     "plain form"
+    ],
+    [
+     "x",
+     "Rather than say",
+     "",
+     "다기보다는"
+    ],
+    [
+     "o",
+     "Better word",
+     "the truer one"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "싫",
+       "t"
+      ],
+      [
+       "다기보다는",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "관심이 없어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:It is not so much that} {t:I dislike it}; {o:I am just not interested}."
+    },
+    {
+     "p": [
+      [
+       "그 사람은 친구",
+       "t"
+      ],
+      [
+       "라기보다는",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "가족 같아요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Rather than} {t:a friend}, {o:he is more like family}."
+    },
+    {
+     "p": [
+      [
+       "화가 났",
+       "t"
+      ],
+      [
+       "다기보다는",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "좀 서운했어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:I was not so much} {t:angry} {x:as} {o:a little hurt}."
+    },
+    {
+     "p": [
+      [
+       "공부를 못한",
+       "t"
+      ],
+      [
+       "다기보다는",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "시험 운이 나빴어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:It is not that} {t:I am bad at studying}; {o:I was unlucky in the exam}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "싫어요기보다는 관심이 없어요."
+    ],
+    "yes": [
+     "싫다기보다는 관심이 없어요."
+    ],
+    "why": "다기보다는 is built on a quote, so it sits on the plain form: 싫다, 간다, 친구라."
+   },
+   "find": "(다기보다|라기보다)"
+  },
+  {
+   "id": "t5-ppundeoreo-mullon",
+   "title": "(으)ㄹ뿐더러, 은/는 물론: not only; let alone",
+   "tag": "Sure or doubtful",
+   "rule": "Formal ways to add more. <b>(으)ㄹ뿐더러</b> means \"not only… but also\": 값이 쌀뿐더러 품질도 좋다. <b>은/는 물론(이고)</b> means \"not to mention, of course\": 한국어는 물론이고 일본어도 해요. <b>은/는 말할 것도 없고</b> is the spoken cousin.",
+   "pattern": [
+    [
+     "t",
+     "First fact",
+     "stem or noun"
+    ],
+    [
+     "x",
+     "Not only",
+     "",
+     "ㄹ뿐더러 / 물론",
+     "lppundeoreo / mullon"
+    ],
+    [
+     "o",
+     "More",
+     "what is added"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "이 제품은 값이 쌀",
+       "t"
+      ],
+      [
+       "뿐더러",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "품질도 좋다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Not only} {t:is this product cheap}, {o:the quality is good too}."
+    },
+    {
+     "p": [
+      [
+       "그는 성실할",
+       "t"
+      ],
+      [
+       "뿐더러",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "실력도 뛰어나다",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Not only} {t:is he hard-working}, {o:he is very skilled too}."
+    },
+    {
+     "p": [
+      [
+       "한국어",
+       "t"
+      ],
+      [
+       "는 물론이고",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "일본어도 잘해요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:She speaks Japanese well}, {x:not to mention} {t:Korean}."
+    },
+    {
+     "p": [
+      [
+       "주말",
+       "t"
+      ],
+      [
+       "은 물론",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "평일에도 사람이 많아요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:It is crowded even on weekdays}, {x:let alone} {t:weekends}."
+    },
+    {
+     "p": [
+      [
+       "아이들",
+       "t"
+      ],
+      [
+       "은 말할 것도 없고",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "어른들도 좋아해요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:Adults love it too}, {x:never mind} {t:children}."
+    }
+   ],
+   "watch": {
+    "no": [
+     "값이 싼뿐더러 품질도 좋아요."
+    ],
+    "yes": [
+     "값이 쌀뿐더러 품질도 좋아요."
+    ],
+    "why": "뿐더러 takes the (으)ㄹ form and is written as one word with it: 쌀뿐더러, 좋을뿐더러."
+   },
+   "find": "(뿐더러|물론|말할 것도 없고)"
+  }
+ ]
+}
