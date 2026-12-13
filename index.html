@@ -5109,6 +5109,29 @@ html.kb-up .dc-kbon,html.kb-soon .dc-kbon{bottom:16px}
 @keyframes hgcNo{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @media (prefers-reduced-motion:reduce){.hgc-mt.no{animation:none}}
 .hgc-end .hgc-shi{width:96px;height:96px}
+/* 0.1.16 the questions in Test's own look (qb-card, tqs-opt, tq-go): only what Test has no piece for */
+.hgc-les{--jade-hi:#12A672}
+.hgc-tq{flex:1;display:flex;flex-direction:column;width:100%}
+.hgc-tq>.tq-body{width:100%}
+.hgc-tq .tqs-hint .hgc-tgt{margin-left:6px;color:var(--seal)}
+.hgc-hear .tq-spk{position:static;width:76px;height:76px;margin:0;color:var(--muted)}
+.hgc-hear .tq-spk svg{width:76px;height:76px;stroke-width:1.8}
+.hgc-tq .tq-ask{padding-top:6px}
+.hgc-mx{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:22px;margin-bottom:auto}
+.hgc-mx .tqs-opts{margin-top:0}
+.hgc-tq .tqs-opt b[lang]{font-size:30px}
+.hgc-tq .tqs-opt.hsel{box-shadow:0 0 0 2.5px var(--ink-2),0 3px 0 2.5px color-mix(in srgb,var(--ink-2) 40%,#E6DFF1)}
+.hgc-tq .tqs-opt.yes{animation:qbFlip .45s cubic-bezier(.2,.8,.3,1.15) both}
+.hgc-tq .qb-card.hgc-built{width:min(176px,46vw);margin:22px auto 26px}
+.hgc-tq .qb-card.hgc-built.yes{animation:qbFlip .45s cubic-bezier(.2,.8,.3,1.15) both}
+.hgc-tq .qb-card.hgc-built.gone{opacity:.6;box-shadow:0 0 0 2px color-mix(in srgb,var(--seal) 40%,#E6DFF1)}
+.hgc-tq .hgc-ph{font:700 64px/1 var(--display);color:var(--line)}
+.hgc-tq .hgc-keys{display:flex;gap:10px;justify-content:center;width:100%;margin-top:12px}
+.hgc-tq .hgc-keys .tqs-opt{flex:1;max-width:76px;min-height:66px;padding:0}
+.hgc-tq .hgc-keys .tqs-opt.c b{color:var(--hg-c)}.hgc-tq .hgc-keys .tqs-opt.v b{color:var(--hg-v)}
+.hgc-tq .hgc-keys .tqs-opt.hsel{background:var(--paper)}
+.hgc-tq .tq-body>.hgc-keys:last-child{margin-bottom:auto}
+@media (prefers-reduced-motion:reduce){.hgc-tq .tqs-opt.yes,.hgc-tq .qb-card.hgc-built.yes{animation:none}}
 .hgc-score .xp-amt{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
 .hgc-score .xp-amt svg{width:16px;height:16px}
 .hgc-gc.vh{height:34px;color:var(--hg-v)}.hgc-gc.ch{color:var(--hg-c)}
@@ -9498,7 +9521,7 @@ function hgcQuiz(L) {   // eight questions: hear it and pick it, see it and pick
   const order = shuffle(items.slice()); while (order.length < 8) order.push(...shuffle(items.slice()));
   kinds.forEach((t, i) => {
     if (t === 'match') { const four = shuffle(items.slice()).slice(0, 4); Q.push({ t, h: 'match', opts: four.map(o => o.h), lab: Object.fromEntries(four.map(o => [o.h, o.lab])) }); return; }
-    const it = order[i], opts = shuffle([it, ...shuffle(items.filter(o => o.h !== it.h)).slice(0, 3)]);
+    const it = order[i], opts = shuffle([it, ...shuffle(items.filter(o => o.h !== it.h)).slice(0, t === 'read' ? 2 : 3)]);
     Q.push({ t, h: it.h, en: it.en, opts: opts.map(o => o.h) });
   });
   return Q;
@@ -9533,35 +9556,45 @@ function hgcPage(L, p, G) {
       ${soundOf(p.h) !== p.h ? `<p class="hgc-tip">Said <b lang="ko">[${esc(soundOf(p.h))}]</b></p>` : ''}`;
   return `<div class="hgc-pg fade-in">${body}</div><div class="hgc-dock"><button class="btn btn-primary wide" data-act="hgc-next">${last ? 'Quick check' : 'Next'}</button></div>`;
 }
+/* 0.1.16 (ilkem: "i want similar aesthetics [to Test], w the 1x1 version and 2x2 grid version, and also the animations"):
+   the questions are drawn with Test's own pieces. Hearing a block: Test's 2x2 grid of cards. Reading a block: Shi Shi with
+   the block in his speech bubble over Test's wide rows. As in Test a wrong pick shakes, greys out and you pick again (only
+   the first try counts), the right card turns over in green, and Continue waits, grey, until you have found it */
 function hgcQ(L, q, G) {
-  const done = G.ans != null, right = done && G.ans === q.h, big = h => [...h].length > 2 ? ' long' : '';
-  let ask, opts;
+  const done = G.ans != null, W = G.wrong ||= new Set();
+  const cnt = q.mini ? '<p class="tq-count">Quick one</p>' : G.qi >= 0 ? `<p class="tq-count">${G.qi + 1} / ${G.Q.length}</p>` : '';
+  const st = h => done && h === q.h ? ' yes' : W.has(h) ? ' gone' + (h === G.lastWrong ? ' no' : '') : '';
+  const dis = h => done || W.has(h) ? ' disabled' : '';
+  const big = (h, found) => Math.round([74, 74, 54, 40, 31, 26, 22][Math.min(6, [...h].length)] * (found ? .8 : 1));
+  let body;
   if (q.t === 'hear') {
-    ask = `${q.mini ? '<div class="hgc-eye">Quick one</div>' : ''}<p class="hgc-qt">Listen. Which one is it?</p><button class="hgc-play" data-act="hgc-play" aria-label="Play it again">${I.sound}</button>`;
-    opts = q.opts.map(h => `<button class="hgc-opt${big(h)}${done ? h === q.h ? ' ok' : h === G.ans ? ' no' : '' : ''}" data-act="hgc-ans" data-h="${esc(h)}"${done ? ' disabled' : ''}><b lang="ko">${esc(h)}</b></button>`).join('');
+    body = `${cnt}<div class="tq-ask"><button class="tq-hear hgc-hear" data-act="hgc-play" aria-label="Play it again"><span class="tq-spk">${I.sound}</span></button></div>
+      <p class="tq-hint">Which one do you hear?</p>
+      <div class="qb-grid">${q.opts.map(h => { const f = done && h === q.h;
+        return `<button class="qb-card${st(h)}" data-act="hgc-ans" data-h="${esc(h)}"${dis(h)}><b lang="ko" style="font-size:${big(h, f)}px">${esc(h)}</b>${f ? `<span class="qb-more">${esc(hgcRo(h))}</span>` : ''}</button>`; }).join('')}</div>`;
   } else if (q.t === 'read') {
-    ask = `<p class="hgc-qt">How do you say it?</p><div class="hgc-show${big(q.h)}" lang="ko">${esc(q.h)}</div>`;
-    opts = q.opts.map(h => `<button class="hgc-opt ro${done ? h === q.h ? ' ok' : h === G.ans ? ' no' : '' : ''}" data-act="hgc-ans" data-h="${esc(h)}"${done ? ' disabled' : ''}><b>${esc(hgcRo(h))}</b></button>`).join('');
-  } else if (q.t === 'match') {   // tap a Korean card, then what it means or how it sounds
+    const n = [...q.h].length, fs = [44, 44, 38, 32, 27, 23][Math.min(5, n)];
+    body = `${cnt}<p class="tq-hint tqs-hint">How do you say it?</p>
+      <div class="tqs-stage${n >= 4 ? ' longer' : n === 3 ? ' long' : ''}"><span class="tqs-shi">${shiBody(done ? 'happy' : 'focus')}</span><div class="tqs-say"><b class="zh" lang="ko" style="font-size:${fs}px">${esc(q.h)}</b></div></div>
+      <div class="tqs-opts">${q.opts.map(h => `<button class="tqs-opt${st(h)}" data-act="hgc-ans" data-h="${esc(h)}"${dis(h)}><b>${esc(hgcRo(h))}</b></button>`).join('')}</div>`;
+  } else if (q.t === 'match') {   // Test's rows in two columns: tap a Korean one, then what it means or how it sounds
     const M = G.m ||= { R: shuffle(q.opts.slice()), sel: null, ok: {}, miss: 0, bad: null };
-    const cls = (s, h) => `${M.ok[h] ? ' ok' : ''}${M.sel?.s === s && M.sel.h === h ? ' on' : ''}${M.bad && M.bad[s === 'L' ? 0 : 1] === h ? ' no' : ''}`;
-    ask = `<p class="hgc-qt">Match the pairs</p>`;
-    opts = `<div class="hgc-mcol">${q.opts.map(h => `<button class="hgc-mt ko${cls('L', h)}" data-act="hgc-m" data-s="L" data-h="${esc(h)}"${M.ok[h] || done ? ' disabled' : ''}><b lang="ko">${esc(h)}</b></button>`).join('')}</div>
-      <div class="hgc-mcol">${M.R.map(h => `<button class="hgc-mt${cls('R', h)}" data-act="hgc-m" data-s="R" data-h="${esc(h)}"${M.ok[h] || done ? ' disabled' : ''}><span>${esc(q.lab[h])}</span></button>`).join('')}</div>`;
-  } else {   // build: tap a consonant and a vowel
+    const cls = (s, h) => M.ok[h] ? ' yes' : M.bad && M.bad[s === 'L' ? 0 : 1] === h ? ' gone no' : M.sel?.s === s && M.sel.h === h ? ' hsel' : '';
+    body = `${cnt}<p class="tq-hint tqs-hint">Match the pairs</p>
+      <div class="hgc-mx"><div class="tqs-opts">${q.opts.map(h => `<button class="tqs-opt${cls('L', h)}" data-act="hgc-m" data-s="L" data-h="${esc(h)}"${M.ok[h] || done ? ' disabled' : ''}><b lang="ko">${esc(h)}</b></button>`).join('')}</div>
+      <div class="tqs-opts">${M.R.map(h => `<button class="tqs-opt${cls('R', h)}" data-act="hgc-m" data-s="R" data-h="${esc(h)}"${M.ok[h] || done ? ' disabled' : ''}><b>${esc(q.lab[h])}</b></button>`).join('')}</div></div>`;
+  } else {   // build: tap a consonant and a vowel; the block appears on a Test card
     const [c, v] = hDec(q.h), B = G.b ||= { c: null, v: null };
-    const cs = shuffle([...new Set([c, ...shuffle([...'ㄱㄴㄷㄹㅁㅂㅅㅈㅎ'].filter(x => x !== c)).slice(0, 3)])]), vs = shuffle([...new Set([v, ...shuffle([...'ㅏㅓㅗㅜㅡㅣ'].filter(x => x !== v)).slice(0, 3)])]);
-    G.bc ||= { cs, vs };
-    const shown = B.c && B.v ? hCom(B.c, B.v) : (B.c || '') + (B.v || '');
-    ask = `<p class="hgc-qt">Build <b>${esc(hgcRo(q.h))}</b></p><div class="hgc-show build${done ? right ? ' ok' : ' no' : ''}" lang="ko">${esc(shown) || '<span class="hgc-ph">?</span>'}</div>`;
-    const key = (x, w) => `<button class="hgc-key ${w}${B[w] === x ? ' on' : ''}" data-act="hgc-key" data-w="${w}" data-x="${x}"${done ? ' disabled' : ''} lang="ko">${x}</button>`;
-    opts = `<div class="hgc-keys">${G.bc.cs.map(x => key(x, 'c')).join('')}</div><div class="hgc-keys">${G.bc.vs.map(x => key(x, 'v')).join('')}</div>`;
+    G.bc ||= { cs: shuffle([...new Set([c, ...shuffle([...'ㄱㄴㄷㄹㅁㅂㅅㅈㅎ'].filter(x => x !== c)).slice(0, 3)])]), vs: shuffle([...new Set([v, ...shuffle([...'ㅏㅓㅗㅜㅡㅣ'].filter(x => x !== v)).slice(0, 3)])]) };
+    const shown = B.c && B.v ? hCom(B.c, B.v) : (B.c || '') + (B.v || ''), lock = done || !!G.bno;
+    const key = (x, w) => `<button class="tqs-opt hgc-key ${w}${B[w] === x ? ' hsel' : ''}" data-act="hgc-key" data-w="${w}" data-x="${x}"${lock ? ' disabled' : ''}><b lang="ko">${x}</b></button>`;
+    body = `${cnt}<p class="tq-hint tqs-hint">Build <span class="hgc-tgt">${esc(hgcRo(q.h))}</span></p>
+      <div class="qb-card hgc-built${done ? ' yes' : G.bno ? ' gone no' : ''}">${shown ? `<b lang="ko" style="font-size:${done ? 60 : 74}px">${esc(shown)}</b>` : '<b class="hgc-ph">?</b>'}${done ? `<span class="qb-more">${esc(hgcRo(q.h))}</span>` : ''}</div>
+      <div class="hgc-keys">${G.bc.cs.map(x => key(x, 'c')).join('')}</div><div class="hgc-keys">${G.bc.vs.map(x => key(x, 'v')).join('')}</div>`;
   }
-  const fb = !done ? '' : q.t === 'match' ? `<p class="hgc-fb ${right ? 'ok' : 'no'}">${right ? 'All four, no slips!' : `All matched, ${plural(G.m.miss, 'slip')} on the way`}</p>`
-    : `<p class="hgc-fb ${right ? 'ok' : 'no'}">${right ? 'Right!' : `It’s <b lang="ko">${esc(q.h)}</b>, ${esc(hgcRo(q.h))}`}</p>`;
-  const lastQ = G.qi === G.Q.length - 1;
-  return `<div class="hgc-pg fade-in">${ask}<div class="hgc-opts${q.t === 'build' ? ' b' : q.t === 'match' ? ' m' : ''}">${opts}</div>${fb}</div>
-    <div class="hgc-dock">${done ? `<button class="btn btn-primary wide" data-act="hgc-goon">${G.qi >= 0 && lastQ ? 'Finish' : 'Continue'}</button>` : ''}</div>`;
+  const lastQ = G.qi >= 0 && G.qi === G.Q.length - 1;
+  return `<div class="tq hgc-tq"><div class="tq-body${G.calm ? ' calm' : ' fade-in'}">${body}</div></div>
+    <div class="hgc-dock"><button class="btn wide tq-go ${done ? 'btn-jade' : 'off'}" data-act="hgc-goon"${done ? '' : ' disabled'}>${lastQ ? 'Finish' : 'Continue'}</button></div>`;
 }
 function hgcEnd(L, G) {
   const i = HGC.indexOf(L), nx = HGC[i + 1], fresh = L.L && L.role !== 'j' ? L.L.map(x => x[0]).concat(L.k === 'v1' ? ['ㅇ'] : []) : [], kn = hgcKnown().size;
@@ -9574,17 +9607,20 @@ function hgcEnd(L, G) {
 }
 function mountHangul() {
   const G = S.hgc, L = G && HGC.find(x => x.k === S.cPart), q = G && hgcCur(G);
-  if (L && !G.done && G.ans == null && q?.t === 'hear') setTimeout(() => sayZh(q.h), 250);
+  if (L && !G.done && G.ans == null && !G.calm && q?.t === 'hear') setTimeout(() => sayZh(q.h), 250);   // once when the question opens, not after each guess
   if (S.cPart === 'chart') $('#app').querySelector('.hgc-chart')?.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) sayZh(b.dataset.s); });
 }
 function hgcPaint() { $('#app').innerHTML = HangulView(); mountHangul(); window.scrollTo(0, 0); }
 function hgcAct(k, t) {
   const G = S.hgc, L = G && HGC.find(x => x.k === G.k), q = G && hgcCur(G);
-  if (k === 'next') { if (G.i < G.P.length - 1) G.i++; else G.qi = 0; return hgcPaint(); }
+  if (k === 'next') { G.calm = false; if (G.i < G.P.length - 1) G.i++; else G.qi = 0; return hgcPaint(); }
   if (k === 'redraw') { sayZh(t.dataset.h); const d = t.querySelector('.hgc-draw'); if (d) d.innerHTML = d.innerHTML; return; }
   if (k === 'play') return sayZh(q.h);
-  if (k === 'ans') { G.ans = t.dataset.h; const ok = G.ans === q.h; if (ok) { if (G.qi >= 0) G.right++; chime(); haptic([22, 45, 34]); } else { buzz(); haptic([45, 40, 45]); } sayZh(q.h); return hgcPaint(); }
-  if (k === 'm') { const M = G.m, s = t.dataset.s, h = t.dataset.h; M.bad = null;
+  if (k === 'ans') { const h = t.dataset.h, W = G.wrong ||= new Set(); if (G.ans != null || W.has(h)) return; sayZh(h); G.calm = true;
+    if (h === q.h) { G.ans = h; if (!W.size && G.qi >= 0) G.right++; chime(); haptic([22, 45, 34]); }   // only the first try counts, as in Test
+    else { W.add(h); G.lastWrong = h; buzz(); haptic([45, 40, 45]); }
+    return hgcPaint(); }
+  if (k === 'm') { const M = G.m, s = t.dataset.s, h = t.dataset.h; M.bad = null; G.calm = true;
     if (s === 'L') sayZh(h);
     if (!M.sel || M.sel.s === s) { M.sel = { s, h }; haptic(10); return hgcPaint(); }
     if (M.sel.h === h) { M.ok[h] = 1; M.sel = null; haptic([18, 30, 18]);
@@ -9592,10 +9628,13 @@ function hgcAct(k, t) {
     } else { M.miss++; M.bad = s === 'L' ? [h, M.sel.h] : [M.sel.h, h]; M.sel = null; buzz(); haptic([45, 40, 45]);
       setTimeout(() => { if (S.hgc === G && G.m === M && M.bad) { M.bad = null; hgcPaint(); } }, 650); }
     return hgcPaint(); }
-  if (k === 'key') { const B = G.b; B[t.dataset.w] = t.dataset.x; haptic(10);
-    if (B.c && B.v) { const h = hCom(B.c, B.v); G.ans = h; if (h === q.h) { G.right++; chime(); } else buzz(); sayZh(q.h); }
+  if (k === 'key') { if (G.ans != null || G.bno) return; const B = G.b; B[t.dataset.w] = t.dataset.x; haptic(10); G.calm = true;
+    if (B.c && B.v) { const h = hCom(B.c, B.v); sayZh(h);
+      if (h === q.h) { G.ans = h; if (!G.bmiss && G.qi >= 0) G.right++; chime(); haptic([22, 45, 34]); }
+      else { G.bmiss = (G.bmiss || 0) + 1; G.bno = h; buzz(); haptic([45, 40, 45]);   // shakes, then the card clears for another try
+        setTimeout(() => { if (S.hgc === G && G.bno === h && G.ans == null) { G.b = { c: null, v: null }; G.bno = null; hgcPaint(); } }, 750); } }
     return hgcPaint(); }
-  if (k === 'goon') { G.ans = null; G.b = null; G.bc = null; G.m = null;
+  if (k === 'goon') { G.ans = null; G.b = null; G.bc = null; G.m = null; G.wrong = null; G.lastWrong = null; G.bmiss = 0; G.bno = null; G.calm = false;
     if (G.qi < 0) { if (G.i < G.P.length - 1) G.i++; else G.qi = 0; return hgcPaint(); }
     if (G.qi < G.Q.length - 1) G.qi++;
     else { G.done = true; const d = (db.prefs.hgc ||= { done: {} }).done; const first = !d[L.k]; d[L.k] = Date.now(); xpAdd(10); save(); LOG.add('hgc-done', { k: L.k, right: G.right, first }); }
@@ -18321,7 +18360,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.15';
+const APP_VERSION = '0.1.16';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
