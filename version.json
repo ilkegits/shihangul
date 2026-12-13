@@ -1,1 +1,1 @@
-{"version": "0.1.4", "notes": "ShiHangul on Android, with home-screen widgets: Word of the day (gold with 한 engraved in it; scratch it on the home screen; the word with its romanization) and two streak widgets. The website is unchanged."}
+{"version": "0.1.5", "notes": "New Story time card on the Decks page: no picture, it opens the story. The story's first sentence runs off the edge with the words you already know marked, the story's minutes in the corner, and the title by the Read now button."}
