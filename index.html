@@ -4940,8 +4940,12 @@ html.kb-up .dc-kbon,html.kb-soon .dc-kbon{bottom:16px}
 .hgc-hero h1,.hgc-chead h1{margin:22px 0 6px;font:800 30px/1.1 var(--display);letter-spacing:-.01em}
 .hgc-hero p,.hgc-chead p{margin:0 0 18px;max-width:340px;color:var(--ink-2);font-size:15px;line-height:1.45}
 .hgc-prog{display:flex;align-items:center;gap:10px;width:100%;max-width:340px;margin-bottom:16px;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
-.hgc-bar{position:relative;display:block;flex:1;height:8px;border-radius:8px;background:var(--paper-deep);overflow:hidden}
-.hgc-bar i{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--seal-grad);transition:width .4s cubic-bezier(.3,.7,.4,1)}
+.hgc-bar{position:relative;display:block;flex:1 1 auto;height:14px;border-radius:10px;background:var(--fill);overflow:hidden}   /* 0.1.18: the Test bar's look (thick, a shine on top), never empty */
+.hgc-bar i{position:absolute;inset:0 auto 0 0;border-radius:10px;background:var(--seal);transition:width .6s cubic-bezier(.3,.85,.3,1)}
+.hgc-bar i::after{content:"";position:absolute;left:8px;right:8px;top:3px;height:3px;border-radius:3px;background:rgba(255,255,255,.32)}
+.hgc-top .hgc-bar{height:18px}.hgc-top .hgc-bar i::after{left:9px;right:9px;top:4px;height:4px}
+.hgc-card-d .hgc-bar{flex:none}
+@media (prefers-reduced-motion:reduce){.hgc-bar i{transition:none}}
 .hgc-list{margin-bottom:14px}
 .hgc-row{gap:14px}
 .hgc-g{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:13px;background:var(--paper-deep);font:700 21px/1 var(--hanzi)}
@@ -9531,7 +9535,7 @@ function HgcLesson(L) {
   const G = S.hgc?.k === L.k ? S.hgc : hgcStart(L), total = G.P.length + G.Q.length, at = G.qi < 0 ? G.i : G.P.length + G.qi;
   const p = G.P[G.i], body = G.done ? hgcEnd(L, G) : G.qi >= 0 ? hgcQ(L, G.Q[G.qi], G) : p.t === 'q' ? hgcQ(L, p.q, G) : hgcPage(L, p, G);
   return `<div class="screen hgc-les">
-    <div class="hgc-top"><button class="icon-btn" data-act="hgc-quit" aria-label="Close">${I.close}</button><span class="hgc-bar"><i style="width:${(G.done ? 1 : Math.max(.04, at / total)) * 100}%"></i></span></div>
+    <div class="hgc-top"><button class="icon-btn" data-act="hgc-quit" aria-label="Close">${I.close}</button><span class="hgc-bar"><i style="width:${gBar(G.done ? 1 : at / total)}%"></i></span></div>
     <div class="hgc-body" id="hgcBody">${body}</div>
   </div>`;
 }
@@ -9657,8 +9661,8 @@ function HangulChart() {
 function HangulCard() {
   const n = hgcN(), nx = hgcNext(); if (!nx) return '';
   return `<section class="hgc-card-d"><div class="hgc-cd-top"><span class="hgc-word sm" lang="ko" aria-hidden="true"><b class="c">ㅎ</b><b class="v">ㅏ</b><b class="j">ㄴ</b><span>한</span></span>
-      <span class="hgc-cd-t"><span class="hd-lbl">Hangul course</span><b>${n ? 'Next: ' + esc(nx.t) : 'Learn to read Korean'}</b><small>${n} of ${HGC.length} lessons · about 5 minutes each</small></span></div>
-    <span class="hgc-bar"><i style="width:${n / HGC.length * 100}%"></i></span>
+      <span class="hgc-cd-t"><span class="hd-lbl">Hangul course</span><b>${n ? 'Next: ' + esc(nx.t) : 'Learn to read Korean'}</b><small>${plural(HGC.length - n, 'lesson')} to go · about 5 minutes each</small></span></div>
+    <span class="hgc-bar"><i style="width:${gBar(n / HGC.length)}%"></i></span>
     <button class="btn btn-seal wide" data-act="hgc-open" data-k="${nx.k}">${n ? 'Continue' : 'Start lesson 1'}${I.chev}</button></section>`;
 }
 function HangulRow() {
@@ -11370,7 +11374,7 @@ function GramHome() {
 /* the Stories | Grammar switch: the white sheet slides over and the page under it changes in place (the switch is not drawn again) */
 function grSide(s) {
   s = s === 'g' ? 'g' : 's'; const G = gramDb(); if ((G.side === 'g' ? 'g' : 's') === s) return;
-  G.side = s; save(); LOG.add('read-side', s);
+  G.side = s; save(); LOG.add('read-side', s); haptic(12);   // ilkem: a small buzz as the switch slides between Stories and Grammar
   const sw = $('.rd-sw'), box = $('#rdSide'); if (!sw || !box) { render(); return; }
   sw.classList.toggle('g', s === 'g');
   $$('button', sw).forEach(b => { const on = b.dataset.s === s; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
@@ -18363,7 +18367,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.17';
+const APP_VERSION = '0.1.18';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
