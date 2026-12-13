@@ -23,6 +23,15 @@ Change this folder only when ilkem says ShiHangul, Hangul or the Korean app. ilk
   (prepared, not run) in the shared Supabase project. **Ask ilkem before any Supabase change.** Never test with
   ilkem's own Google login.
 
+## Grammar notes
+
+The Read tab has a Stories | Grammar switch (ShiHanzi 3.45.312-323 brought over in ShiHangul 0.1.9; the Review card
+is gone from the daily deck, never bring it back). The notes are data: `grammar/topik1.json` and up, one file per TOPIK
+level; `GR_LV` in index.html lists the levels that have a file. `tools/grammar/README.md` is the format (the "How it
+changes" table, colours, Watch out; no romanization in the notes, the app writes it), `tools/grammar/syllabus.md` is
+the researched plan for all six levels, and `node tools/grammar/check.mjs` must say `all good` before notes ship.
+Levels sit on a quiet rail with no progress, no route and no "Your level" tag.
+
 ## How the code is laid out
 
 One page: `index.html` (styles, then the app). Names from ShiHanzi are kept so the code stays comparable:

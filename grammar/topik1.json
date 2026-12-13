@@ -1,0 +1,5856 @@
+{
+ "level": 1,
+ "name": "First sentences",
+ "sample": "저는 학생이에요",
+ "notes": [
+  {
+   "id": "t1-word-order",
+   "title": "Who, what, does: the verb comes last",
+   "tag": "First sentences",
+   "rule": "In a Korean sentence the verb comes <b>last</b>. Who does it comes first and the thing it is done to goes in the middle: \"I bread eat\". A small tag called a particle sits after each noun and shows its job in the sentence.",
+   "pattern": [
+    [
+     "w",
+     "Who",
+     "the doer, first"
+    ],
+    [
+     "o",
+     "What",
+     "the thing, in between"
+    ],
+    [
+     "v",
+     "Verb",
+     "always last"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "빵을",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "먹어요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {v:eat} {o:bread}."
+    },
+    {
+     "p": [
+      [
+       "친구는",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "영화를",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "봐요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:My friend} {v:watches} {o:a film}."
+    },
+    {
+     "p": [
+      [
+       "동생은",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "우유를",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "마셔요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:My younger sibling} {v:drinks} {o:milk}."
+    },
+    {
+     "p": [
+      [
+       "고양이는",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "생선을",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "좋아해요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:Cats} {v:like} {o:fish}."
+    },
+    {
+     "p": [
+      [
+       "매일 ",
+       ""
+      ],
+      [
+       "신문을",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "읽어요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {v:read} {o:the newspaper} every day."
+    }
+   ],
+   "extra": {
+    "title": "Leaving out I and you",
+    "text": "When it is clear who you mean, leave the person out. 신문을 읽어요 can mean 'I read the newspaper'. Say it with a rising voice, 신문을 읽어요?, and it means 'Do you read the newspaper?'"
+   },
+   "watch": {
+    "no": [
+     "저는 먹어요 빵을."
+    ],
+    "yes": [
+     "저는 빵을 먹어요."
+    ],
+    "why": "English says 'I eat bread'. Korean keeps the verb for the very end: 'I bread eat'."
+   },
+   "find": null
+  },
+  {
+   "id": "t1-ieyo-yeyo",
+   "title": "이에요/예요: \"is\", and 아니에요: \"is not\"",
+   "tag": "First sentences",
+   "rule": "To say one thing is another, put <b>이에요</b> or <b>예요</b> right after the noun: 이에요 after a bottom consonant (받침), 예요 after a vowel. To say it is not, put 이/가 after the noun and then <b>아니에요</b>.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "who or what"
+    ],
+    [
+     "o",
+     "Noun",
+     "what it is"
+    ],
+    [
+     "x",
+     "Is",
+     "",
+     "이에요 / 예요"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "The noun ends in",
+     "Is",
+     "Is not"
+    ],
+    "rows": [
+     [
+      "a consonant",
+      "학생<b>이에요</b>",
+      "학생<b>이</b> 아니에요"
+     ],
+     [
+      "a vowel",
+      "가수<b>예요</b>",
+      "가수<b>가</b> 아니에요"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "회사원",
+       "o"
+      ],
+      [
+       "이에요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {x:am} {o:an office worker}."
+    },
+    {
+     "p": [
+      [
+       "이름이",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "뭐",
+       "o"
+      ],
+      [
+       "예요",
+       "x"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{o:What} {x:is} {w:your name}?"
+    },
+    {
+     "p": [
+      [
+       "동생은",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "대학생",
+       "o"
+      ],
+      [
+       "이에요",
+       "x"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{x:Is} {w:your younger sibling} {o:a university student}?"
+    },
+    {
+     "p": [
+      [
+       "아니요, ",
+       ""
+      ],
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "학생",
+       "o"
+      ],
+      [
+       "이 아니에요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "No, {w:I} {x:am not} {o:a student}."
+    },
+    {
+     "p": [
+      [
+       "네, ",
+       ""
+      ],
+      [
+       "제 친구",
+       "o"
+      ],
+      [
+       "예요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "Yes, that {x:is} {o:my friend}."
+    }
+   ],
+   "extra": {
+    "title": "Questions, 네 and 아니요",
+    "text": "A question is built exactly like a statement. Only your voice rises at the end: 학생이에요? Answer with 네 (yes) or 아니요 (no). To ask what something is, say 뭐예요?"
+   },
+   "watch": {
+    "no": [
+     "선생님예요."
+    ],
+    "yes": [
+     "선생님이에요."
+    ],
+    "why": "선생님 ends in a consonant, so it needs 이에요. 예요 is only for nouns that end in a vowel. And 아니에요 is always spelled with 에, never 아니예요."
+   },
+   "find": "(이에요|(?<!거)예요|아니에요)[.?!]"
+  },
+  {
+   "id": "t1-isseoyo-eopseoyo",
+   "title": "있어요/없어요: there is, I have",
+   "tag": "First sentences",
+   "rule": "<b>있어요</b> means both 'there is' and 'I have'. <b>없어요</b> is its opposite: 'there is not' or 'I do not have'. The thing takes 이/가, and to say where something is, add 에 to the place: 집에 있어요.",
+   "pattern": [
+    [
+     "t",
+     "Place",
+     "where, with 에"
+    ],
+    [
+     "w",
+     "Thing",
+     "what, with 이/가"
+    ],
+    [
+     "x",
+     "There is / have",
+     "",
+     "있어요 / 없어요"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "시간이",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "있어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {x:have} {w:time}."
+    },
+    {
+     "p": [
+      [
+       "집에",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "고양이가",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "있어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:There is} {w:a cat} {t:at home}."
+    },
+    {
+     "p": [
+      [
+       "오늘은 ",
+       ""
+      ],
+      [
+       "수업이",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "없어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:There is no} {w:class} today."
+    },
+    {
+     "p": [
+      [
+       "은행이",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "어디에",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "있어요",
+       "x"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{t:Where} {x:is} {w:the bank}?"
+    },
+    {
+     "p": [
+      [
+       "친구는",
+       "w"
+      ],
+      [
+       " 지금 ",
+       ""
+      ],
+      [
+       "학교에",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "있어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:My friend} {x:is} {t:at school} now."
+    }
+   ],
+   "extra": {
+    "title": "One word for have",
+    "text": "Korean has no separate word for 'have'. 저는 동생이 있어요 is 'I have a younger sibling', built as 'as for me, a younger sibling exists'. The owner takes 은/는 and the thing takes 이/가."
+   },
+   "watch": {
+    "no": [
+     "오늘은 월요일이 없어요."
+    ],
+    "yes": [
+     "오늘은 월요일이 아니에요."
+    ],
+    "why": "없어요 means 'there is none' or 'I have none'. To say one thing is not another ('today is not Monday'), use 아니에요."
+   },
+   "find": "[이가에] (있어요|없어요)[.?!]"
+  },
+  {
+   "id": "t1-i-geu-jeo",
+   "title": "이, 그, 저: this, that, that over there",
+   "tag": "First sentences",
+   "rule": "Korean points in three ways: <b>이</b> (this, near me), <b>그</b> (that, near you) and <b>저</b> (that over there, far from both of us), each right before a noun. For things say 이거, 그거, 저거. For places say 여기, 거기, 저기.",
+   "pattern": [
+    [
+     "x",
+     "Pointing word",
+     "",
+     "이 / 그 / 저"
+    ],
+    [
+     "w",
+     "Noun",
+     "책, 사람, 집"
+    ],
+    [
+     "o",
+     "The rest",
+     "what you say about it"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "이",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "책",
+       "w"
+      ],
+      [
+       "은 ",
+       ""
+      ],
+      [
+       "재미있어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:This} {w:book} {o:is fun}."
+    },
+    {
+     "p": [
+      [
+       "그",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "사람",
+       "w"
+      ],
+      [
+       "은 ",
+       ""
+      ],
+      [
+       "제 친구예요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:That} {w:person} {o:is my friend}."
+    },
+    {
+     "p": [
+      [
+       "저",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "건물",
+       "w"
+      ],
+      [
+       "은 ",
+       ""
+      ],
+      [
+       "병원이에요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:That} {w:building} {x:over there} {o:is a hospital}."
+    },
+    {
+     "p": [
+      [
+       "이거",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "얼마예요",
+       "o"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{o:How much is} {x:this}?"
+    },
+    {
+     "p": [
+      [
+       "화장실은 ",
+       ""
+      ],
+      [
+       "저기",
+       "x"
+      ],
+      [
+       "에 ",
+       ""
+      ],
+      [
+       "있어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "The restroom {o:is} {x:over there}."
+    }
+   ],
+   "extra": {
+    "title": "그 for what you both know",
+    "text": "그 also means 'the one we were talking about', even when it is nowhere in sight: 그 영화 is 'that film (we mentioned)'. 저 is only for things you can both see."
+   },
+   "watch": {
+    "no": [
+     "이 뭐예요?"
+    ],
+    "yes": [
+     "이거 뭐예요?"
+    ],
+    "why": "이, 그 and 저 cannot stand alone. They need a noun after them (이 책), or use 이거, 그거, 저거 for 'this thing' and 'that thing'."
+   },
+   "find": "(^| )(이|그) [가-힣]|(^| )(이거|그거|저거|이것|그것|저것|여기|거기|저기)"
+  },
+  {
+   "id": "t1-polite-yo-jeo",
+   "title": "요 and 저: polite by default",
+   "tag": "First sentences",
+   "rule": "A sentence that ends in <b>요</b> is polite: the safe, everyday style with anyone you are not close to. With 요, say <b>저</b> for 'I' and 제 for 'my'; with friends these become 나 and 내. 저희 is the humble form of 우리 (we, our). For 'you', use the name + 씨 or a title.",
+   "pattern": [
+    [
+     "w",
+     "I, or a name",
+     "저는, 민수 씨는"
+    ],
+    [
+     "v",
+     "What you say",
+     "verb, or noun + is"
+    ],
+    [
+     "x",
+     "Polite ending",
+     "",
+     "요"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " 서울에 ",
+       ""
+      ],
+      [
+       "살아",
+       "v"
+      ],
+      [
+       "요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {v:live} in Seoul."
+    },
+    {
+     "p": [
+      [
+       "민수 씨는",
+       "w"
+      ],
+      [
+       " 어디에 ",
+       ""
+      ],
+      [
+       "살아",
+       "v"
+      ],
+      [
+       "요",
+       "x"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{w:Minsu}, where do you {v:live}?"
+    },
+    {
+     "p": [
+      [
+       "제",
+       "w"
+      ],
+      [
+       " 이름은 ",
+       ""
+      ],
+      [
+       "사라예",
+       "v"
+      ],
+      [
+       "요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:My} name {v:is Sara}."
+    },
+    {
+     "p": [
+      [
+       "저희",
+       "w"
+      ],
+      [
+       " 선생님은 ",
+       ""
+      ],
+      [
+       "한국 사람이에",
+       "v"
+      ],
+      [
+       "요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:Our} teacher {v:is Korean}."
+    }
+   ],
+   "extra": {
+    "title": "Three steps of politeness",
+    "text": "요 is the middle step, and the examples in this app use it. Endings like 습니다 are more formal: news, announcements, first meetings. Dropping 요 gives casual speech, which is only for close friends and younger people.",
+    "ladder": [
+     "먹어",
+     "먹어요",
+     "먹습니다"
+    ]
+   },
+   "watch": {
+    "no": [
+     "당신은 학생이에요?"
+    ],
+    "yes": [
+     "민수 씨는 학생이에요?"
+    ],
+    "why": "The dictionary gives 당신 for 'you', but said to someone's face it can sound rude, like the start of a quarrel. Use the name + 씨 (never about yourself), or a title such as 선생님."
+   },
+   "find": null
+  },
+  {
+   "id": "t1-eun-neun-i-ga",
+   "title": "은/는 and 이/가: topic and subject",
+   "tag": "Particles",
+   "rule": "<b>은/는</b> marks the topic, the thing you are talking about: 'as for…'. <b>이/가</b> marks the subject and brings in something new, such as the answer to 'who?' or 'what?'. Use 이/가 with 있어요, 없어요 and 아니에요 too.",
+   "pattern": [
+    [
+     "w",
+     "Noun",
+     "who or what"
+    ],
+    [
+     "x",
+     "Topic or subject",
+     "",
+     "은/는, 이/가"
+    ],
+    [
+     "v",
+     "The rest",
+     "what you say about it"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "The noun ends in",
+     "Topic",
+     "Subject"
+    ],
+    "rows": [
+     [
+      "a consonant",
+      "선생님<b>은</b>",
+      "선생님<b>이</b>"
+     ],
+     [
+      "a vowel",
+      "친구<b>는</b>",
+      "친구<b>가</b>"
+     ]
+    ],
+    "note": "Three words change shape before 가: 저 + 가 is 제가, 나 + 가 is 내가, 누구 + 가 is 누가."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "저",
+       "w"
+      ],
+      [
+       "는",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "미국 사람이에요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {v:am American}."
+    },
+    {
+     "p": [
+      [
+       "버스",
+       "w"
+      ],
+      [
+       "가",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "와요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:The bus} {v:is coming}."
+    },
+    {
+     "p": [
+      [
+       "저",
+       "w"
+      ],
+      [
+       "는",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "동생",
+       "w"
+      ],
+      [
+       "이",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "있어요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {v:have} {w:a younger sibling}."
+    },
+    {
+     "p": [
+      [
+       "저",
+       "w"
+      ],
+      [
+       "는",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "의사",
+       "w"
+      ],
+      [
+       "가",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "아니에요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {v:am not} {w:a doctor}."
+    },
+    {
+     "p": [
+      [
+       "이 식당",
+       "w"
+      ],
+      [
+       "은",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "비빔밥",
+       "w"
+      ],
+      [
+       "이",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "맛있어요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:As for} {w:this restaurant}, {w:the bibimbap} {v:is delicious}."
+    }
+   ],
+   "extra": {
+    "title": "This one, but not that one",
+    "text": "은/는 also sets two things against each other. 빵은 있어요. 우유는 없어요: 'Bread, we have. Milk, we do not.'"
+   },
+   "watch": {
+    "no": [
+     "뭐는 맛있어요?"
+    ],
+    "yes": [
+     "뭐가 맛있어요?"
+    ],
+    "why": "A question word asks for something new, so it takes 이/가, and so does the answer: 비빔밥이 맛있어요. 은/는 is for things you both already know about."
+   },
+   "find": null
+  },
+  {
+   "id": "t1-eul-reul",
+   "title": "을/를: the thing acted on",
+   "tag": "Particles",
+   "rule": "<b>을/를</b> marks the thing the action is done to: the bread you eat, the film you watch. Use 을 after a bottom consonant and 를 after a vowel.",
+   "pattern": [
+    [
+     "w",
+     "Who",
+     "the doer"
+    ],
+    [
+     "o",
+     "Thing",
+     "what it is done to"
+    ],
+    [
+     "x",
+     "Object marker",
+     "",
+     "을 / 를"
+    ],
+    [
+     "v",
+     "Verb",
+     "the action"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "The noun ends in",
+     "Add",
+     "Example"
+    ],
+    "rows": [
+     [
+      "a consonant",
+      "을",
+      "밥<b>을</b>"
+     ],
+     [
+      "a vowel",
+      "를",
+      "커피<b>를</b>"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "한국어",
+       "o"
+      ],
+      [
+       "를",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "배워요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {v:am learning} {o:Korean}."
+    },
+    {
+     "p": [
+      [
+       "친구가",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "사진",
+       "o"
+      ],
+      [
+       "을",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "찍어요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:My friend} {v:is taking} {o:a photo}."
+    },
+    {
+     "p": [
+      [
+       "무슨 음식",
+       "o"
+      ],
+      [
+       "을",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "좋아해요",
+       "v"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{o:What food} do you {v:like}?"
+    },
+    {
+     "p": [
+      [
+       "주말에 ",
+       ""
+      ],
+      [
+       "친구",
+       "o"
+      ],
+      [
+       "를",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "만나요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {v:meet} {o:a friend} at the weekend."
+    }
+   ],
+   "extra": {
+    "title": "Often dropped in speech",
+    "text": "In everyday talk people often leave 을/를 out when the meaning is clear: 커피 마셔요? In writing, keep it in."
+   },
+   "watch": {
+    "no": [
+     "저는 커피를 좋아요."
+    ],
+    "yes": [
+     "저는 커피를 좋아해요.",
+     "저는 커피가 좋아요."
+    ],
+    "why": "좋아해요 (like) is an action, so the thing you like takes 을/를. 좋아요 (is good) describes the thing, so it takes 이/가."
+   },
+   "find": null
+  },
+  {
+   "id": "t1-e-eseo",
+   "title": "에 and 에서: at, to, in",
+   "tag": "Particles",
+   "rule": "<b>에</b> marks a point: the time something happens, the place you go to, or the place where something is. <b>에서</b> marks the place where an action happens, and it also means 'from' a place.",
+   "pattern": [
+    [
+     "t",
+     "Place or time",
+     "학교, 일곱 시"
+    ],
+    [
+     "x",
+     "At, to, from",
+     "",
+     "에 / 에서"
+    ],
+    [
+     "v",
+     "Verb",
+     "go, be, or an action"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "저는 ",
+       ""
+      ],
+      [
+       "학교",
+       "t"
+      ],
+      [
+       "에",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "가요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {v:go} {x:to} {t:school}."
+    },
+    {
+     "p": [
+      [
+       "일곱 시",
+       "t"
+      ],
+      [
+       "에",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "일어나요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {v:get up} {x:at} {t:seven}."
+    },
+    {
+     "p": [
+      [
+       "엄마는 지금 ",
+       ""
+      ],
+      [
+       "집",
+       "t"
+      ],
+      [
+       "에",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "있어요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "My mother {v:is} {x:at} {t:home} now."
+    },
+    {
+     "p": [
+      [
+       "도서관",
+       "t"
+      ],
+      [
+       "에서",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "공부해요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {v:study} {x:at} {t:the library}."
+    },
+    {
+     "p": [
+      [
+       "저는 ",
+       ""
+      ],
+      [
+       "캐나다",
+       "t"
+      ],
+      [
+       "에서",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "왔어요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {v:came} {x:from} {t:Canada}."
+    }
+   ],
+   "extra": {
+    "title": "Time words without 에",
+    "text": "오늘, 내일, 어제, 지금 and 매일 take no 에: 내일 만나요. Clock times, days of the week and dates do: 토요일에 만나요."
+   },
+   "watch": {
+    "no": [
+     "도서관에 공부해요."
+    ],
+    "yes": [
+     "도서관에서 공부해요."
+    ],
+    "why": "Studying is an action, so its place takes 에서. 에 is for going to a place (도서관에 가요) or simply being there (도서관에 있어요)."
+   },
+   "find": "[가-힣]에서 "
+  },
+  {
+   "id": "t1-do-man",
+   "title": "도 and 만: also, only",
+   "tag": "Particles",
+   "rule": "<b>도</b> means 'also, too' and <b>만</b> means 'only'. Both go right after the noun they are about. 도 takes the place of 은/는, 이/가 and 을/를, but it comes after 에 and 에서: 집에도.",
+   "pattern": [
+    [
+     "w",
+     "Noun",
+     "who or what"
+    ],
+    [
+     "x",
+     "Also / only",
+     "",
+     "도 / 만"
+    ],
+    [
+     "v",
+     "The rest",
+     "verb, or noun + is"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "저",
+       "w"
+      ],
+      [
+       "도",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "학생이에요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {v:am a student} {x:too}."
+    },
+    {
+     "p": [
+      [
+       "저는 ",
+       ""
+      ],
+      [
+       "차",
+       "w"
+      ],
+      [
+       "도",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "마셔요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {v:drink} {w:tea} {x:as well}."
+    },
+    {
+     "p": [
+      [
+       "주말",
+       "w"
+      ],
+      [
+       "에",
+       ""
+      ],
+      [
+       "도",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "일해요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {v:work} at {w:the weekend} {x:too}."
+    },
+    {
+     "p": [
+      [
+       "동생은 ",
+       ""
+      ],
+      [
+       "게임",
+       "w"
+      ],
+      [
+       "만",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "해요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "My younger sibling {x:only} {v:plays} {w:games}."
+    },
+    {
+     "p": [
+      [
+       "저는 아침에 ",
+       ""
+      ],
+      [
+       "커피",
+       "w"
+      ],
+      [
+       "만",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "마셔요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "In the morning I {v:drink} {x:only} {w:coffee}."
+    }
+   ],
+   "extra": {
+    "title": "도 with a negative",
+    "text": "With a 'not' sentence, 도 means 'not … either': 저도 몰라요 is 'I do not know either'. English changes 'too' to 'either'. Korean keeps 도."
+   },
+   "watch": {
+    "no": [
+     "저는도 학생이에요."
+    ],
+    "yes": [
+     "저도 학생이에요."
+    ],
+    "why": "도 replaces 은/는, 이/가 and 을/를. It never sits next to them. Only particles like 에 and 에서 stay: 학교에도 가요."
+   },
+   "find": null
+  },
+  {
+   "id": "t1-hago-rang-wa",
+   "title": "하고, (이)랑, 와/과: and, with",
+   "tag": "Particles",
+   "rule": "Three particles join two nouns as 'and': <b>하고</b> and <b>(이)랑</b> in speech, <b>와/과</b> in writing and formal talk. After a person they also mean 'with', often followed by 같이 (together).",
+   "pattern": [
+    [
+     "w",
+     "Noun",
+     "빵, 친구"
+    ],
+    [
+     "x",
+     "And / with",
+     "",
+     "하고 / 랑 / 와"
+    ],
+    [
+     "o",
+     "The rest",
+     "a noun, or 같이 + verb"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "",
+     "After a consonant",
+     "After a vowel"
+    ],
+    "rows": [
+     [
+      "하고",
+      "빵<b>하고</b>",
+      "우유<b>하고</b>"
+     ],
+     [
+      "(이)랑",
+      "빵<b>이랑</b>",
+      "우유<b>랑</b>"
+     ],
+     [
+      "와/과",
+      "빵<b>과</b>",
+      "우유<b>와</b>"
+     ]
+    ],
+    "note": "하고 never changes. (이)랑 is the most casual of the three."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "빵",
+       "w"
+      ],
+      [
+       "하고",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "우유",
+       "o"
+      ],
+      [
+       "를 사요.",
+       ""
+      ]
+     ],
+     "en": "I buy {w:bread} {x:and} {o:milk}."
+    },
+    {
+     "p": [
+      [
+       "친구",
+       "w"
+      ],
+      [
+       "하고",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "같이",
+       "o"
+      ],
+      [
+       " 영화를 봐요.",
+       ""
+      ]
+     ],
+     "en": "I watch a film {o:together} {x:with} {w:a friend}."
+    },
+    {
+     "p": [
+      [
+       "엄마",
+       "w"
+      ],
+      [
+       "랑",
+       "x"
+      ],
+      [
+       " 시장에 가요.",
+       ""
+      ]
+     ],
+     "en": "I go to the market {x:with} {w:my mother}."
+    },
+    {
+     "p": [
+      [
+       "수박",
+       "w"
+      ],
+      [
+       "이랑",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "딸기",
+       "o"
+      ],
+      [
+       "를 좋아해요.",
+       ""
+      ]
+     ],
+     "en": "I like {w:watermelon} {x:and} {o:strawberries}."
+    },
+    {
+     "p": [
+      [
+       "책상 위에 ",
+       ""
+      ],
+      [
+       "책",
+       "w"
+      ],
+      [
+       "과",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "연필",
+       "o"
+      ],
+      [
+       "이 있어요.",
+       ""
+      ]
+     ],
+     "en": "There is {w:a book} {x:and} {o:a pencil} on the desk."
+    }
+   ],
+   "extra": {
+    "title": "Nouns only",
+    "text": "These three join nouns, never verbs or whole sentences. 'I eat and then go' needs the verb ending 고, which has its own note."
+   },
+   "watch": {
+    "no": [
+     "친구과 같이 가요.",
+     "선생님와 같이 가요."
+    ],
+    "yes": [
+     "친구와 같이 가요.",
+     "선생님과 같이 가요."
+    ],
+    "why": "와/과 works the other way round from 은/는 and 을/를: 와 goes after a vowel, 과 after a consonant."
+   },
+   "find": "[가-힣](하고|랑|와|과) 같이 "
+  },
+  {
+   "id": "t1-ui",
+   "title": "의: 's, of",
+   "tag": "Particles",
+   "rule": "<b>의</b> links an owner to a thing, like 's: 친구의 가방 is 'my friend's bag'. The owner comes first. In speech 의 is usually dropped (친구 가방), 저의 shortens to <b>제</b> and 나의 to <b>내</b>. For family and home, Korean says <b>우리</b> (our) where English says 'my'.",
+   "pattern": [
+    [
+     "w",
+     "Owner",
+     "whose"
+    ],
+    [
+     "x",
+     "Of",
+     "",
+     "의"
+    ],
+    [
+     "o",
+     "Thing",
+     "what is owned"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "이거는 ",
+       ""
+      ],
+      [
+       "친구",
+       "w"
+      ],
+      [
+       "의",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "가방",
+       "o"
+      ],
+      [
+       "이에요.",
+       ""
+      ]
+     ],
+     "en": "This is {w:my friend}{x:'s} {o:bag}."
+    },
+    {
+     "p": [
+      [
+       "제",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "이름",
+       "o"
+      ],
+      [
+       "은 유나예요.",
+       ""
+      ]
+     ],
+     "en": "{x:My} {o:name} is Yuna."
+    },
+    {
+     "p": [
+      [
+       "한국",
+       "w"
+      ],
+      [
+       "의",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "여름",
+       "o"
+      ],
+      [
+       "은 더워요.",
+       ""
+      ]
+     ],
+     "en": "{o:Summer} {x:in} {w:Korea} is hot."
+    },
+    {
+     "p": [
+      [
+       "우리",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "언니",
+       "o"
+      ],
+      [
+       "는 의사예요.",
+       ""
+      ]
+     ],
+     "en": "{x:My} {o:older sister} is a doctor."
+    },
+    {
+     "p": [
+      [
+       "그 사람",
+       "w"
+      ],
+      [
+       "의",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "직업",
+       "o"
+      ],
+      [
+       "이 뭐예요?",
+       ""
+      ]
+     ],
+     "en": "What is {w:that person}{x:'s} {o:job}?"
+    }
+   ],
+   "extra": {
+    "title": "Said like 에",
+    "text": "As a particle, 의 is usually said like 에: 친구의 sounds like [친구에]. The spelling is always 의."
+   },
+   "watch": {
+    "no": [
+     "제의 가방이에요."
+    ],
+    "yes": [
+     "제 가방이에요."
+    ],
+    "why": "제 already has 의 inside it (저 + 의), so it never takes another 의. The same goes for 내."
+   },
+   "find": "(^| )(제|내) [가-힣]|[가-힣](?<![거회강주예합동논문편])의 [가-힣]"
+  },
+  {
+   "id": "t1-buteo-kkaji",
+   "title": "부터/까지, 에서/까지: from… to",
+   "tag": "Particles",
+   "rule": "<b>부터</b> means 'from' a starting time and <b>까지</b> means 'until' or 'as far as'. For times say 부터 … 까지. For places say <b>에서</b> … 까지. Each goes right after its noun, and each can be used alone.",
+   "pattern": [
+    [
+     "t",
+     "Start",
+     "아홉 시, 집"
+    ],
+    [
+     "x",
+     "From",
+     "",
+     "부터 / 에서"
+    ],
+    [
+     "o",
+     "End",
+     "여섯 시, 학교"
+    ],
+    [
+     "x",
+     "To",
+     "",
+     "까지"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "아홉 시",
+       "t"
+      ],
+      [
+       "부터",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "여섯 시",
+       "o"
+      ],
+      [
+       "까지",
+       "x"
+      ],
+      [
+       " 일해요.",
+       ""
+      ]
+     ],
+     "en": "I work {x:from} {t:nine} {x:to} {o:six}."
+    },
+    {
+     "p": [
+      [
+       "집",
+       "t"
+      ],
+      [
+       "에서",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "학교",
+       "o"
+      ],
+      [
+       "까지",
+       "x"
+      ],
+      [
+       " 멀어요?",
+       ""
+      ]
+     ],
+     "en": "Is it far {x:from} {t:home} {x:to} {o:school}?"
+    },
+    {
+     "p": [
+      [
+       "내일",
+       "t"
+      ],
+      [
+       "부터",
+       "x"
+      ],
+      [
+       " 운동해요.",
+       ""
+      ]
+     ],
+     "en": "{x:From} {t:tomorrow} I am going to exercise."
+    },
+    {
+     "p": [
+      [
+       "오늘은 ",
+       ""
+      ],
+      [
+       "열 시",
+       "o"
+      ],
+      [
+       "까지",
+       "x"
+      ],
+      [
+       " 공부해요.",
+       ""
+      ]
+     ],
+     "en": "Today I am studying {x:until} {o:ten}."
+    },
+    {
+     "p": [
+      [
+       "서울역",
+       "o"
+      ],
+      [
+       "까지",
+       "x"
+      ],
+      [
+       " 얼마나 걸려요?",
+       ""
+      ]
+     ],
+     "en": "How long does it take to get {x:to} {o:Seoul Station}?"
+    }
+   ],
+   "extra": {
+    "title": "Until, or by",
+    "text": "까지 covers both 'until' and 'by'. 다섯 시까지 일해요 is 'I work until five'. 다섯 시까지 가요 is 'I will be there by five'."
+   },
+   "watch": {
+    "no": [
+     "아홉 시에서 일해요."
+    ],
+    "yes": [
+     "아홉 시부터 일해요."
+    ],
+    "why": "A starting time on its own takes 부터. 에서 is the 'from' for places: 집에서 학교까지."
+   },
+   "find": "[가-힣](부터|까지)"
+  },
+  {
+   "id": "t1-euro",
+   "title": "(으)로: by, with, toward",
+   "tag": "Particles",
+   "rule": "<b>(으)로</b> marks the means: the transport you go by, the tool you use, the language you speak in. It also marks the direction you head in. Use 으로 after a bottom consonant, and 로 after a vowel or after ㄹ.",
+   "pattern": [
+    [
+     "o",
+     "Noun",
+     "bus, spoon, left"
+    ],
+    [
+     "x",
+     "By, with, toward",
+     "",
+     "(으)로"
+    ],
+    [
+     "v",
+     "Verb",
+     "go, eat, speak"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "The noun ends in",
+     "Add",
+     "Example"
+    ],
+    "rows": [
+     [
+      "a vowel",
+      "로",
+      "버스<b>로</b>"
+     ],
+     [
+      "ㄹ",
+      "로",
+      "지하철<b>로</b>"
+     ],
+     [
+      "another consonant",
+      "으로",
+      "젓가락<b>으로</b>"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "학교에 ",
+       ""
+      ],
+      [
+       "버스",
+       "o"
+      ],
+      [
+       "로",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "가요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {v:go} to school {x:by} {o:bus}."
+    },
+    {
+     "p": [
+      [
+       "젓가락",
+       "o"
+      ],
+      [
+       "으로",
+       "x"
+      ],
+      [
+       " 라면을 ",
+       ""
+      ],
+      [
+       "먹어요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {v:eat} ramyeon {x:with} {o:chopsticks}."
+    },
+    {
+     "p": [
+      [
+       "이거 ",
+       ""
+      ],
+      [
+       "한국어",
+       "o"
+      ],
+      [
+       "로",
+       "x"
+      ],
+      [
+       " 뭐예요?",
+       ""
+      ]
+     ],
+     "en": "What is this {x:in} {o:Korean}?"
+    },
+    {
+     "p": [
+      [
+       "여기에서 ",
+       ""
+      ],
+      [
+       "왼쪽",
+       "o"
+      ],
+      [
+       "으로",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "가요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "From here you {v:go} {x:to} {o:the left}."
+    },
+    {
+     "p": [
+      [
+       "지하철",
+       "o"
+      ],
+      [
+       "로",
+       "x"
+      ],
+      [
+       " 삼십 분 걸려요.",
+       ""
+      ]
+     ],
+     "en": "It takes thirty minutes {x:by} {o:subway}."
+    }
+   ],
+   "extra": {
+    "title": "With a tool, not with a person",
+    "text": "The 'with' of (으)로 is for tools only. 'With a friend' is 친구하고 or 친구랑, not 친구로."
+   },
+   "watch": {
+    "no": [
+     "지하철으로 가요."
+    ],
+    "yes": [
+     "지하철로 가요."
+    ],
+    "why": "After ㄹ it is 로, not 으로, even though ㄹ is a consonant. The same goes for 연필로 and 교실로."
+   },
+   "find": "[가-힣]으로 |(버스|지하철|택시|기차|비행기|자전거|한국어|영어|쪽)로 "
+  },
+  {
+   "id": "t1-stems-endings",
+   "title": "다 and the stem: how endings attach",
+   "tag": "Verb endings",
+   "rule": "Every verb and describing word (adjective) ends in <b>다</b> in the dictionary. Take 다 off and you have the stem, the part every ending attaches to. Endings come in three kinds: some you just add (고), some choose 아 or 어 to match the stem (아요/어요), and some add 으 after a bottom consonant ((으)세요).",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "who or what"
+    ],
+    [
+     "v",
+     "Stem",
+     "읽다 without 다"
+    ],
+    [
+     "x",
+     "Ending",
+     "고, 어요, 으세요"
+    ]
+   ],
+   "table": {
+    "title": "Three kinds of ending",
+    "cols": [
+     "Dictionary",
+     "+ 고",
+     "+ 아요/어요",
+     "+ (으)세요"
+    ],
+    "rows": [
+     [
+      "읽다",
+      "읽<b>고</b>",
+      "읽<b>어요</b>",
+      "읽<b>으세요</b>"
+     ],
+     [
+      "웃다",
+      "웃<b>고</b>",
+      "웃<b>어요</b>",
+      "웃<b>으세요</b>"
+     ],
+     [
+      "앉다",
+      "앉<b>고</b>",
+      "앉<b>아요</b>",
+      "앉<b>으세요</b>"
+     ],
+     [
+      "받다",
+      "받<b>고</b>",
+      "받<b>아요</b>",
+      "받<b>으세요</b>"
+     ],
+     [
+      "쉬다",
+      "쉬<b>고</b>",
+      "쉬<b>어요</b>",
+      "쉬<b>세요</b>"
+     ],
+     [
+      "가다",
+      "가<b>고</b>",
+      "가<b>요</b>",
+      "가<b>세요</b>"
+     ]
+    ],
+    "note": "고 is 'and', 아요/어요 is the polite present and (으)세요 is 'please do'. Each has its own note. 가 + 아요 squeezes into 가요."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " 책을 ",
+       ""
+      ],
+      [
+       "읽",
+       "v"
+      ],
+      [
+       "어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {v:read} books."
+    },
+    {
+     "p": [
+      [
+       "날씨가",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "좋",
+       "v"
+      ],
+      [
+       "아요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:The weather} is {v:good}."
+    },
+    {
+     "p": [
+      [
+       "이 방은",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "작",
+       "v"
+      ],
+      [
+       "고",
+       "x"
+      ],
+      [
+       " 깨끗해요.",
+       ""
+      ]
+     ],
+     "en": "{w:This room} is {v:small} {x:and} clean."
+    },
+    {
+     "p": [
+      [
+       "여기 ",
+       ""
+      ],
+      [
+       "앉",
+       "v"
+      ],
+      [
+       "으세요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Please} {v:sit} here."
+    }
+   ],
+   "extra": {
+    "title": "No extra 'is'",
+    "text": "Describing words such as 좋다 (to be good) and 작다 (to be small) take endings exactly like verbs. The 'is' is already inside the word, so 날씨가 좋아요 is a full sentence: 'The weather is good.'"
+   },
+   "watch": {
+    "no": [
+     "책을 읽다요.",
+     "날씨가 좋다예요."
+    ],
+    "yes": [
+     "책을 읽어요.",
+     "날씨가 좋아요."
+    ],
+    "why": "An ending goes on the stem, so take 다 off first. And a describing word already holds 'is', so it never takes 이에요 or 예요."
+   },
+   "find": null
+  },
+  {
+   "id": "t1-ayo-eoyo",
+   "title": "아요/어요: the polite present",
+   "tag": "Verb endings",
+   "rule": "To say something politely in the present, add <b>아요</b> or <b>어요</b> to the stem. If the last vowel of the stem is ㅏ or ㅗ, add 아요; after any other vowel add 어요. The form is the same for I, you, he, she and they.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "who or what"
+    ],
+    [
+     "v",
+     "Stem",
+     "받, 먹"
+    ],
+    [
+     "x",
+     "Polite ending",
+     "",
+     "아요 / 어요"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "Dictionary",
+     "Last vowel",
+     "Polite"
+    ],
+    "rows": [
+     [
+      "받다",
+      "ㅏ",
+      "받<b>아요</b>"
+     ],
+     [
+      "살다",
+      "ㅏ",
+      "살<b>아요</b>"
+     ],
+     [
+      "좋다",
+      "ㅗ",
+      "좋<b>아요</b>"
+     ],
+     [
+      "놀다",
+      "ㅗ",
+      "놀<b>아요</b>"
+     ],
+     [
+      "먹다",
+      "ㅓ",
+      "먹<b>어요</b>"
+     ],
+     [
+      "웃다",
+      "ㅜ",
+      "웃<b>어요</b>"
+     ],
+     [
+      "만들다",
+      "ㅡ",
+      "만들<b>어요</b>"
+     ],
+     [
+      "읽다",
+      "ㅣ",
+      "읽<b>어요</b>"
+     ]
+    ],
+    "note": "Stems that end in a vowel (가다, 오다, 마시다) squeeze together with the ending. The next note shows how."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " 아침에 빵을 ",
+       ""
+      ],
+      [
+       "먹",
+       "v"
+      ],
+      [
+       "어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {v:eat} bread in the morning."
+    },
+    {
+     "p": [
+      [
+       "동생은",
+       "w"
+      ],
+      [
+       " 방에서 책을 ",
+       ""
+      ],
+      [
+       "읽",
+       "v"
+      ],
+      [
+       "어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:My younger sibling} {v:is reading} a book in the room."
+    },
+    {
+     "p": [
+      [
+       "이 식당은",
+       "w"
+      ],
+      [
+       " 정말 ",
+       ""
+      ],
+      [
+       "좋",
+       "v"
+      ],
+      [
+       "아요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:This restaurant} is really {v:good}."
+    },
+    {
+     "p": [
+      [
+       "민수 씨는",
+       "w"
+      ],
+      [
+       " 어디에 ",
+       ""
+      ],
+      [
+       "살",
+       "v"
+      ],
+      [
+       "아요",
+       "x"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "Where does {w:Minsu} {v:live}?"
+    },
+    {
+     "p": [
+      [
+       "우리",
+       "w"
+      ],
+      [
+       " 여기 ",
+       ""
+      ],
+      [
+       "앉",
+       "v"
+      ],
+      [
+       "아요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "Let {w:us} {v:sit} here."
+    }
+   ],
+   "extra": {
+    "title": "One form, many jobs",
+    "text": "아요/어요 covers 'I eat' and 'I am eating'. With a time word like 내일 (tomorrow) it is also a near plan. Said with a rising voice it is a question, and in the right moment it can be a soft 'please do' or 'let us'."
+   },
+   "watch": {
+    "no": [
+     "빵을 먹아요.",
+     "날씨가 좋어요."
+    ],
+    "yes": [
+     "빵을 먹어요.",
+     "날씨가 좋아요."
+    ],
+    "why": "Look at the last vowel of the stem. 먹 has ㅓ, so it takes 어요. 좋 has ㅗ, so it takes 아요. Only ㅏ and ㅗ take 아요."
+   },
+   "find": "[^았었였했갔왔봤샀났됐셨졌웠썼탔잤냈랐렀췄켰겼렸쳤혔섰줬뒀놨컸팠뻤빴겠 ](아요|어요)[.?!]"
+  },
+  {
+   "id": "t1-ayo-contractions",
+   "title": "가요, 와요, 마셔요, 해요: squeezed forms",
+   "tag": "Verb endings",
+   "rule": "When a stem ends in a vowel, it squeezes together with <b>아요/어요</b> into a shorter word. 가 + 아요 is 가요, 오 + 아요 is 와요, 마시 + 어요 is 마셔요 and 배우 + 어요 is 배워요. Every 하다 word becomes <b>해요</b>, and 되다 becomes <b>돼요</b>.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "who or what"
+    ],
+    [
+     "o",
+     "Object",
+     "what"
+    ],
+    [
+     "x",
+     "Squeezed verb",
+     "가요, 와요, 해요"
+    ]
+   ],
+   "table": {
+    "title": "How they squeeze",
+    "cols": [
+     "What squeezes",
+     "Dictionary",
+     "Polite"
+    ],
+    "rows": [
+     [
+      "ㅏ + 아 = ㅏ",
+      "가다, 사다",
+      "<b>가</b>요, <b>사</b>요"
+     ],
+     [
+      "ㅗ + 아 = ㅘ",
+      "오다, 보다",
+      "<b>와</b>요, <b>봐</b>요"
+     ],
+     [
+      "ㅣ + 어 = ㅕ",
+      "마시다, 다니다",
+      "마<b>셔</b>요, 다<b>녀</b>요"
+     ],
+     [
+      "ㅜ + 어 = ㅝ",
+      "배우다, 주다",
+      "배<b>워</b>요, <b>줘</b>요"
+     ],
+     [
+      "ㅐ + 어 = ㅐ",
+      "보내다, 지내다",
+      "보<b>내</b>요, 지<b>내</b>요"
+     ],
+     [
+      "하다 words",
+      "하다, 공부하다",
+      "<b>해</b>요, 공부<b>해</b>요"
+     ],
+     [
+      "ㅚ + 어 = ㅙ",
+      "되다",
+      "<b>돼</b>요"
+     ]
+    ],
+    "note": "Stems that end in ㅡ (쓰다, 바쁘다) have their own rule. It is in the next note."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " 학교에 ",
+       ""
+      ],
+      [
+       "가요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {x:go} to school."
+    },
+    {
+     "p": [
+      [
+       "친구가",
+       "w"
+      ],
+      [
+       " 우리 집에 ",
+       ""
+      ],
+      [
+       "와요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:My friend} {x:is coming} to my house."
+    },
+    {
+     "p": [
+      [
+       "동생은",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "우유를",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "마셔요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:My younger sibling} {x:drinks} {o:milk}."
+    },
+    {
+     "p": [
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " 요즘 ",
+       ""
+      ],
+      [
+       "한국어를",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "배워요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {x:am learning} {o:Korean} these days."
+    },
+    {
+     "p": [
+      [
+       "오늘 ",
+       ""
+      ],
+      [
+       "뭐",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "해요",
+       "x"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{o:What} {x:are you doing} today?"
+    }
+   ],
+   "extra": {
+    "title": "되다 becomes 돼요",
+    "text": "되다 (to become, to be all right) squeezes too: 되 + 어요 is 돼요. You will hear it most in 안 돼요, 'that is not allowed' or 'it does not work'. Write 돼요, never 되요."
+   },
+   "watch": {
+    "no": [
+     "학교에 가아요.",
+     "매일 공부하요."
+    ],
+    "yes": [
+     "학교에 가요.",
+     "매일 공부해요."
+    ],
+    "why": "When the stem ends in ㅏ, the 아 of 아요 disappears into it: 가요. 하다 is special and always becomes 해요."
+   },
+   "find": "((^| )(가요|와요|봐요|줘요|돼요)|해요|마셔요|배워요)[.?!]"
+  },
+  {
+   "id": "t1-eu-l-drop",
+   "title": "으 and ㄹ drop out: 바빠요, 써요, 삽니다",
+   "tag": "Verb endings",
+   "rule": "Two letters fall out of a stem by rule. A final <b>ㅡ</b> drops before 아요/어요, and the vowel before it picks 아 or 어: 바쁘다 is 바빠요, 쓰다 is 써요. A final <b>ㄹ</b> drops before an ending that starts with ㄴ, ㅂ or ㅅ: 살다 is 삽니다 and 사세요, but 살아요 keeps its ㄹ.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "who or what"
+    ],
+    [
+     "o",
+     "Object",
+     "what"
+    ],
+    [
+     "x",
+     "Changed word",
+     "바빠요, 써요, 삽니다"
+    ]
+   ],
+   "table": {
+    "title": "How it changes",
+    "cols": [
+     "Dictionary",
+     "아요 / 어요",
+     "ㅂ니다"
+    ],
+    "rows": [
+     [
+      "바쁘다",
+      "바<b>빠</b>요",
+      "바쁩니다"
+     ],
+     [
+      "예쁘다",
+      "예<b>뻐</b>요",
+      "예쁩니다"
+     ],
+     [
+      "쓰다",
+      "<b>써</b>요",
+      "씁니다"
+     ],
+     [
+      "크다",
+      "<b>커</b>요",
+      "큽니다"
+     ],
+     [
+      "살다",
+      "살아요",
+      "<b>삽</b>니다"
+     ],
+     [
+      "알다",
+      "알아요",
+      "<b>압</b>니다"
+     ],
+     [
+      "만들다",
+      "만들어요",
+      "만<b>듭</b>니다"
+     ],
+     [
+      "멀다",
+      "멀어요",
+      "<b>멉</b>니다"
+     ]
+    ],
+    "note": "With no vowel before ㅡ, use 어: 써요, 커요. ㄹ also drops before 세요: 만들다 is 만드세요, 열다 is 여세요."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "제 친구는",
+       "w"
+      ],
+      [
+       " 요즘 ",
+       ""
+      ],
+      [
+       "바빠요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:My friend} {x:is busy} these days."
+    },
+    {
+     "p": [
+      [
+       "이 꽃은",
+       "w"
+      ],
+      [
+       " 정말 ",
+       ""
+      ],
+      [
+       "예뻐요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:This flower} is really {x:pretty}."
+    },
+    {
+     "p": [
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " 친구에게 ",
+       ""
+      ],
+      [
+       "편지를",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "써요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {x:am writing} {o:a letter} to my friend."
+    },
+    {
+     "p": [
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " 서울에 ",
+       ""
+      ],
+      [
+       "삽니다",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {x:live} in Seoul."
+    },
+    {
+     "p": [
+      [
+       "창문을",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "여세요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Please open} {o:the window}."
+    }
+   ],
+   "extra": {
+    "title": "The other irregulars",
+    "text": "Five more groups of stems change their shape, and they wait for level 2. Until then, learn 추워요 (it is cold, from 춥다) and 더워요 (it is hot, from 덥다) as fixed words."
+   },
+   "watch": {
+    "no": [
+     "저는 바쁘어요.",
+     "서울에 살습니다."
+    ],
+    "yes": [
+     "저는 바빠요.",
+     "서울에 삽니다."
+    ],
+    "why": "ㅡ never stays before 아요/어요, and the ㅏ in 바 picks 아. 살 loses its ㄹ before ㅂ니다, so the ㅂ goes straight under 사."
+   },
+   "find": null
+  },
+  {
+   "id": "t1-hamnida",
+   "title": "ㅂ니다/습니다: the formal polite style",
+   "tag": "Verb endings",
+   "rule": "For the formal polite style, add <b>ㅂ니다</b> to a stem that ends in a vowel and <b>습니다</b> to a stem that ends in a consonant. You hear it in the news, in announcements, at interviews and when people first meet. For a question, change 다 to 까: <b>ㅂ니까?</b> or <b>습니까?</b>",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "who or what"
+    ],
+    [
+     "v",
+     "Stem",
+     "가, 먹"
+    ],
+    [
+     "x",
+     "Formal ending",
+     "",
+     "ㅂ니다 / 습니다",
+     "mnida / seumnida"
+    ]
+   ],
+   "table": {
+    "title": "How it changes",
+    "cols": [
+     "Dictionary",
+     "Statement",
+     "Question"
+    ],
+    "rows": [
+     [
+      "가다",
+      "<b>갑니다</b>",
+      "<b>갑니까?</b>"
+     ],
+     [
+      "하다",
+      "<b>합니다</b>",
+      "<b>합니까?</b>"
+     ],
+     [
+      "먹다",
+      "먹<b>습니다</b>",
+      "먹<b>습니까?</b>"
+     ],
+     [
+      "좋다",
+      "좋<b>습니다</b>",
+      "좋<b>습니까?</b>"
+     ],
+     [
+      "있다",
+      "있<b>습니다</b>",
+      "있<b>습니까?</b>"
+     ],
+     [
+      "살다",
+      "<b>삽니다</b>",
+      "<b>삽니까?</b>"
+     ],
+     [
+      "이다",
+      "<b>입니다</b>",
+      "<b>입니까?</b>"
+     ],
+     [
+      "아니다",
+      "<b>아닙니다</b>",
+      "<b>아닙니까?</b>"
+     ]
+    ],
+    "note": "The ㅂ is said as ㅁ before ㄴ: 갑니다 sounds like [감니다] and 먹습니다 like [먹씀니다]."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " 김민수",
+       ""
+      ],
+      [
+       "입니다",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {x:am} Kim Minsu."
+    },
+    {
+     "p": [
+      [
+       "제 동생은",
+       "w"
+      ],
+      [
+       " 은행에서 ",
+       ""
+      ],
+      [
+       "일합니다",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:My younger sibling} {x:works} at a bank."
+    },
+    {
+     "p": [
+      [
+       "오늘은 ",
+       ""
+      ],
+      [
+       "날씨가",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "좋",
+       "v"
+      ],
+      [
+       "습니다",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:The weather} is {v:good} today."
+    },
+    {
+     "p": [
+      [
+       "이 버스는",
+       "w"
+      ],
+      [
+       " 시청에 ",
+       ""
+      ],
+      [
+       "갑니까",
+       "x"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "Does {w:this bus} {x:go} to City Hall?"
+    },
+    {
+     "p": [
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " 학생이 ",
+       ""
+      ],
+      [
+       "아닙니다",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {x:am not} a student."
+    }
+   ],
+   "extra": {
+    "title": "Phrases you already know",
+    "text": "Some everyday phrases always come in this style: 감사합니다 (thank you), 죄송합니다 (I am sorry), 알겠습니다 (understood) and 잘 먹겠습니다 (said before a meal). People say them even when the rest of their sentences end in 요."
+   },
+   "watch": {
+    "no": [
+     "학교에 가습니다.",
+     "저는 학생임니다."
+    ],
+    "yes": [
+     "학교에 갑니다.",
+     "저는 학생입니다."
+    ],
+    "why": "가 ends in a vowel, so ㅂ goes under it; 습니다 is only for stems that end in a consonant. And although you hear [임니다], it is always written 입니다."
+   },
+   "find": "(습니다|습니까|[^아 ]니다|[가-힣]니까)[.?!]"
+  },
+  {
+   "id": "t1-past",
+   "title": "았어요/었어요: it happened",
+   "tag": "Past and future",
+   "rule": "For the past, put <b>았</b> or <b>었</b> between the stem and 어요. The choice is the same as for 아요/어요: 았어요 after ㅏ or ㅗ, 었어요 after any other vowel, and 하다 becomes <b>했어요</b>. Vowel stems squeeze in the same way: 가요 turns into 갔어요, 마셔요 into 마셨어요.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "who or what"
+    ],
+    [
+     "v",
+     "Stem",
+     "받, 먹"
+    ],
+    [
+     "x",
+     "Past ending",
+     "",
+     "았어요 / 었어요"
+    ]
+   ],
+   "table": {
+    "title": "How it changes",
+    "cols": [
+     "Dictionary",
+     "Present",
+     "Past"
+    ],
+    "rows": [
+     [
+      "받다",
+      "받아요",
+      "받<b>았어요</b>"
+     ],
+     [
+      "먹다",
+      "먹어요",
+      "먹<b>었어요</b>"
+     ],
+     [
+      "가다",
+      "가요",
+      "<b>갔어요</b>"
+     ],
+     [
+      "오다",
+      "와요",
+      "<b>왔어요</b>"
+     ],
+     [
+      "보다",
+      "봐요",
+      "<b>봤어요</b>"
+     ],
+     [
+      "마시다",
+      "마셔요",
+      "마<b>셨어요</b>"
+     ],
+     [
+      "배우다",
+      "배워요",
+      "배<b>웠어요</b>"
+     ],
+     [
+      "쓰다",
+      "써요",
+      "<b>썼어요</b>"
+     ],
+     [
+      "하다",
+      "해요",
+      "<b>했어요</b>"
+     ],
+     [
+      "이다",
+      "이에요/예요",
+      "이었어요/였어요"
+     ]
+    ],
+    "note": "A shortcut: take the present form, drop 요, put ㅆ under the last block and add 어요 (봐요, 봤어요). It works for every word except 이에요 / 예요."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " 어제 친구를 ",
+       ""
+      ],
+      [
+       "만났어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {x:met} a friend yesterday."
+    },
+    {
+     "p": [
+      [
+       "동생은",
+       "w"
+      ],
+      [
+       " 아침에 빵을 ",
+       ""
+      ],
+      [
+       "먹",
+       "v"
+      ],
+      [
+       "었어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:My younger sibling} {v:ate} bread in the morning."
+    },
+    {
+     "p": [
+      [
+       "민수 씨는",
+       "w"
+      ],
+      [
+       " 주말에 뭐 ",
+       ""
+      ],
+      [
+       "했어요",
+       "x"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "What did {w:Minsu} {x:do} at the weekend?"
+    },
+    {
+     "p": [
+      [
+       "영화가",
+       "w"
+      ],
+      [
+       " 정말 ",
+       ""
+      ],
+      [
+       "재미있",
+       "v"
+      ],
+      [
+       "었어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:The film} {x:was} really {v:fun}."
+    },
+    {
+     "p": [
+      [
+       "어제는",
+       "w"
+      ],
+      [
+       " 제 생일",
+       ""
+      ],
+      [
+       "이었어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:Yesterday} {x:was} my birthday."
+    }
+   ],
+   "extra": {
+    "title": "Was: 이었어요 / 였어요",
+    "text": "The past of 이에요 / 예요 is 이었어요 after a bottom consonant and 였어요 after a vowel: 학생이었어요 (I was a student), 의사였어요 (she was a doctor). In the formal style the past ends in 았습니다 / 었습니다: 갔습니다, 먹었습니다."
+   },
+   "watch": {
+    "no": [
+     "학교에 가았어요.",
+     "저는 학생였어요."
+    ],
+    "yes": [
+     "학교에 갔어요.",
+     "저는 학생이었어요."
+    ],
+    "why": "가 and 았 squeeze into 갔, just as 가 + 아요 is 가요. After a noun that ends in a consonant, 'was' is 이었어요; 였어요 is only for nouns that end in a vowel."
+   },
+   "find": "[았었였했갔왔봤샀났됐셨졌웠썼탔잤냈랐렀췄켰겼렸쳤혔섰줬뒀놨컸팠뻤빴](어요|습니다)[.?!]"
+  },
+  {
+   "id": "t1-future-geoyeyo",
+   "title": "(으)ㄹ 거예요: will, going to",
+   "tag": "Past and future",
+   "rule": "For a plan or a guess about the future, add <b>ㄹ 거예요</b> to a stem that ends in a vowel and <b>을 거예요</b> to a stem that ends in a consonant. The ㄹ goes under the last block of the stem: 가다 becomes 갈 거예요. A stem that already ends in ㄹ just adds 거예요: 살 거예요.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "who or what"
+    ],
+    [
+     "v",
+     "Stem",
+     "가, 먹"
+    ],
+    [
+     "x",
+     "Future",
+     "",
+     "(으)ㄹ 거예요",
+     "(eu)l geoyeyo"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "Stem ends in",
+     "Add",
+     "Example"
+    ],
+    "rows": [
+     [
+      "a vowel",
+      "ㄹ 거예요",
+      "가다: <b>갈</b> 거예요"
+     ],
+     [
+      "a vowel",
+      "ㄹ 거예요",
+      "하다: <b>할</b> 거예요"
+     ],
+     [
+      "a consonant",
+      "을 거예요",
+      "먹다: 먹<b>을</b> 거예요"
+     ],
+     [
+      "a consonant",
+      "을 거예요",
+      "읽다: 읽<b>을</b> 거예요"
+     ],
+     [
+      "ㄹ",
+      "거예요",
+      "살다: 살 거예요"
+     ],
+     [
+      "ㄹ",
+      "거예요",
+      "만들다: 만들 거예요"
+     ]
+    ],
+    "note": "After the ㄹ, 거 is said like 꺼: 갈 거예요 sounds like [갈 꺼예요]."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " 내일 친구를 ",
+       ""
+      ],
+      [
+       "만날",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "거예요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {x:am going to} {v:meet} a friend tomorrow."
+    },
+    {
+     "p": [
+      [
+       "주말에 집에서 책을 ",
+       ""
+      ],
+      [
+       "읽",
+       "v"
+      ],
+      [
+       "을 거예요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {x:am going to} {v:read} a book at home this weekend."
+    },
+    {
+     "p": [
+      [
+       "내일은 ",
+       ""
+      ],
+      [
+       "비가",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "올",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "거예요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "It {x:will} {v:rain} tomorrow."
+    },
+    {
+     "p": [
+      [
+       "방학에 뭐 ",
+       ""
+      ],
+      [
+       "할",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "거예요",
+       "x"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "What {x:are you going to} {v:do} in the holidays?"
+    },
+    {
+     "p": [
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " 내년에 서울에서 ",
+       ""
+      ],
+      [
+       "살",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "거예요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {x:am going to} {v:live} in Seoul next year."
+    }
+   ],
+   "extra": {
+    "title": "Or simply the present",
+    "text": "For a near plan, Koreans often just use the present with a time word: 내일 친구를 만나요, 'I am meeting a friend tomorrow.' (으)ㄹ 거예요 makes it clearly about the future."
+   },
+   "watch": {
+    "no": [
+     "서울에서 살을 거예요.",
+     "내일 갈 거에요."
+    ],
+    "yes": [
+     "서울에서 살 거예요.",
+     "내일 갈 거예요."
+    ],
+    "why": "살 already ends in ㄹ, so it only adds 거예요. And 거 ends in a vowel, so what follows is 예요, never 에요."
+   },
+   "find": "[을갈할올볼살줄될날쓸울실릴칠길질탈잘낼놀들알열팔걸일쉴닐둘풀쁠플클킬] 거예요[.?!]"
+  },
+  {
+   "id": "t1-an-ji-anta",
+   "title": "안 and 지 않다: not",
+   "tag": "Saying no",
+   "rule": "To say 'not', put <b>안</b> right before the verb or describing word: 안 가요, 안 커요. The longer way adds <b>지 않아요</b> to the stem (가지 않아요); it means the same and is more common in writing. With a 하다 verb made from a noun, 안 goes in the middle: 공부 안 해요.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "who or what"
+    ],
+    [
+     "x",
+     "Not",
+     "",
+     "안"
+    ],
+    [
+     "v",
+     "Verb",
+     "가요, 먹어요"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " 커피를 ",
+       ""
+      ],
+      [
+       "안",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "마셔요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {x:do not} {v:drink} coffee."
+    },
+    {
+     "p": [
+      [
+       "이 가방은",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "안",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "비싸요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:This bag} is {x:not} {v:expensive}."
+    },
+    {
+     "p": [
+      [
+       "왜 아침을 ",
+       ""
+      ],
+      [
+       "안",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "먹어요",
+       "v"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "Why do you {x:not} {v:eat} breakfast?"
+    },
+    {
+     "p": [
+      [
+       "동생은",
+       "w"
+      ],
+      [
+       " 주말에 ",
+       ""
+      ],
+      [
+       "공부",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "안",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "해요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:My younger sibling} {x:does not} {v:study} at the weekend."
+    },
+    {
+     "p": [
+      [
+       "이 버스는",
+       "w"
+      ],
+      [
+       " 시청에 ",
+       ""
+      ],
+      [
+       "가",
+       "v"
+      ],
+      [
+       "지 않아요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:This bus} {x:does not} {v:go} to City Hall."
+    }
+   ],
+   "extra": {
+    "title": "Words with their own opposite",
+    "text": "A few words do not take 안. The opposite of 있어요 is 없어요, of 알아요 is 몰라요, and of 이에요 / 예요 is 아니에요. So 'I do not know' is 몰라요, not 안 알아요."
+   },
+   "watch": {
+    "no": [
+     "안 공부해요.",
+     "좋아 안 해요."
+    ],
+    "yes": [
+     "공부 안 해요.",
+     "안 좋아해요."
+    ],
+    "why": "공부하다 is the noun 공부 plus 하다, so 안 goes right before 해요. 좋아하다 is not built from a noun, so it stays in one piece."
+   },
+   "find": "(^| )안 [가-힣]|지 않"
+  },
+  {
+   "id": "t1-mot",
+   "title": "못 and 지 못하다: can't",
+   "tag": "Saying no",
+   "rule": "<b>못</b> before a verb means you cannot do it: something stops you, or you do not have the skill. Compare 안 가요 (I am not going, my choice) with 못 가요 (I cannot go). The longer way is the stem plus <b>지 못해요</b>, mostly in writing. As with 안, a 하다 verb made from a noun splits: 전화 못 해요.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "who or what"
+    ],
+    [
+     "x",
+     "Cannot",
+     "",
+     "못"
+    ],
+    [
+     "v",
+     "Verb",
+     "가요, 먹어요"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " 술을 ",
+       ""
+      ],
+      [
+       "못",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "마셔요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {x:cannot} {v:drink} alcohol."
+    },
+    {
+     "p": [
+      [
+       "민수 씨는",
+       "w"
+      ],
+      [
+       " 왜 ",
+       ""
+      ],
+      [
+       "못",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "와요",
+       "v"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "Why can {w:Minsu} {x:not} {v:come}?"
+    },
+    {
+     "p": [
+      [
+       "어제는 숙제를 ",
+       ""
+      ],
+      [
+       "못",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "했어요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {x:could not} {v:do} my homework yesterday."
+    },
+    {
+     "p": [
+      [
+       "동생은",
+       "w"
+      ],
+      [
+       " 아직 자전거를 ",
+       ""
+      ],
+      [
+       "못",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "타요",
+       "v"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:My younger sibling} {x:cannot} {v:ride} a bike yet."
+    },
+    {
+     "p": [
+      [
+       "어젯밤에 잠을 ",
+       ""
+      ],
+      [
+       "자",
+       "v"
+      ],
+      [
+       "지 못했어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {x:could not} {v:sleep} last night."
+    }
+   ],
+   "extra": {
+    "title": "How it sounds",
+    "text": "The spelling of 못 never changes, but its sound does. 못 해요 is said [모태요], and before ㄴ or ㅁ it turns nasal: 못 먹어요 is [몬머거요], 못 만나요 is [몬만나요]."
+   },
+   "watch": {
+    "no": [
+     "못 전화해요.",
+     "가방이 못 예뻐요."
+    ],
+    "yes": [
+     "전화 못 해요.",
+     "가방이 안 예뻐요."
+    ],
+    "why": "With a noun plus 하다, 못 goes right before 하다. And short 못 is only for actions: a describing word takes 안."
+   },
+   "find": "(^| )못 [가-힣]|지 못"
+  },
+  {
+   "id": "t1-question-words",
+   "title": "뭐, 누구, 어디, 언제, 왜, 어떻게, 몇: question words",
+   "tag": "Asking and wanting",
+   "rule": "A question word sits exactly where the answer would sit; nothing moves to the front. The main ones are <b>뭐</b> (what), <b>누구</b> (who), <b>어디</b> (where), <b>언제</b> (when), <b>왜</b> (why) and <b>어떻게</b> (how). 뭐 is the everyday short form of 무엇.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "who or what"
+    ],
+    [
+     "x",
+     "Question word",
+     "where the answer goes"
+    ],
+    [
+     "v",
+     "Verb",
+     "stays last"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "지금 ",
+       ""
+      ],
+      [
+       "뭐",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "해요",
+       "v"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{x:What} are you {v:doing} now?"
+    },
+    {
+     "p": [
+      [
+       "저 사람은",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "누구",
+       "x"
+      ],
+      [
+       "예요?",
+       ""
+      ]
+     ],
+     "en": "{x:Who} is {w:that person}?"
+    },
+    {
+     "p": [
+      [
+       "언제",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "어디",
+       "x"
+      ],
+      [
+       "에서 ",
+       ""
+      ],
+      [
+       "만나요",
+       "v"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{x:When} and {x:where} shall we {v:meet}?"
+    },
+    {
+     "p": [
+      [
+       "학교에 ",
+       ""
+      ],
+      [
+       "어떻게",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "가요",
+       "v"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{x:How} do you {v:get} to school?"
+    },
+    {
+     "p": [
+      [
+       "왜",
+       "x"
+      ],
+      [
+       " 한국어를 ",
+       ""
+      ],
+      [
+       "배워요",
+       "v"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{x:Why} are you {v:learning} Korean?"
+    }
+   ],
+   "extra": {
+    "title": "몇, 얼마, 무슨, 어느",
+    "text": "몇 asks for a number you can count: 몇 시예요? (what time is it?), 몇 명이에요? (how many people?). 얼마 asks the price: 얼마예요? 무슨 and 어느 go before a noun: 무슨 음식 is 'what kind of food', 어느 나라 is 'which country'."
+   },
+   "watch": {
+    "no": [
+     "누구가 와요?"
+    ],
+    "yes": [
+     "누가 와요?"
+    ],
+    "why": "누구 and the subject particle 가 shrink to 누가. Use 누가 when 'who' is the one doing the action, and 누구 everywhere else: 누구예요? 누구를 만나요?"
+   },
+   "find": "(^| )(뭐|무엇|무슨|누구|누가|어디|언제|왜|어떻게|몇|얼마|어느)[^.!]*\\?"
+  },
+  {
+   "id": "t1-numbers-counters",
+   "title": "Two sets of numbers, and counters",
+   "tag": "Asking and wanting",
+   "rule": "Korean has two sets of numbers. The Korean set (<b>하나, 둘, 셋</b>) counts things, people, hours and age; the Chinese-origin set (<b>일, 이, 삼</b>) is for minutes, dates, money and phone numbers. To count, say the thing, then the number, then a counter word such as 개 (things) or 명 (people): 사과 두 개.",
+   "pattern": [
+    [
+     "w",
+     "Thing",
+     "what you count"
+    ],
+    [
+     "o",
+     "Number",
+     "한, 두, 세"
+    ],
+    [
+     "x",
+     "Counter",
+     "",
+     "개 / 명 / 살"
+    ]
+   ],
+   "table": {
+    "title": "One to ten, both sets",
+    "cols": [
+     "",
+     "Korean",
+     "With a counter",
+     "Chinese-origin"
+    ],
+    "rows": [
+     [
+      "1",
+      "하나",
+      "<b>한</b> 개",
+      "일"
+     ],
+     [
+      "2",
+      "둘",
+      "<b>두</b> 개",
+      "이"
+     ],
+     [
+      "3",
+      "셋",
+      "<b>세</b> 개",
+      "삼"
+     ],
+     [
+      "4",
+      "넷",
+      "<b>네</b> 개",
+      "사"
+     ],
+     [
+      "5",
+      "다섯",
+      "다섯 개",
+      "오"
+     ],
+     [
+      "6",
+      "여섯",
+      "여섯 개",
+      "육"
+     ],
+     [
+      "7",
+      "일곱",
+      "일곱 개",
+      "칠"
+     ],
+     [
+      "8",
+      "여덟",
+      "여덟 개",
+      "팔"
+     ],
+     [
+      "9",
+      "아홉",
+      "아홉 개",
+      "구"
+     ],
+     [
+      "10",
+      "열",
+      "열 개",
+      "십"
+     ]
+    ],
+    "note": "Only 하나, 둘, 셋, 넷 and 스물 (20) get shorter before a counter: 스무 살. From 100 up there is only the Chinese-origin set: 백, 천, 만."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "사과",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "세",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "개",
+       "x"
+      ],
+      [
+       " 주세요.",
+       ""
+      ]
+     ],
+     "en": "{o:Three} {w:apples}, please."
+    },
+    {
+     "p": [
+      [
+       "우리 가족은",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "네",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "명",
+       "x"
+      ],
+      [
+       "이에요.",
+       ""
+      ]
+     ],
+     "en": "There are {o:four} {x:people} in {w:my family}."
+    },
+    {
+     "p": [
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "스무",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "살",
+       "x"
+      ],
+      [
+       "이에요.",
+       ""
+      ]
+     ],
+     "en": "{w:I} am {o:twenty} {x:years old}."
+    },
+    {
+     "p": [
+      [
+       "지금 ",
+       ""
+      ],
+      [
+       "한",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "시",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "이십",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "분",
+       "x"
+      ],
+      [
+       "이에요.",
+       ""
+      ]
+     ],
+     "en": "It is {o:twenty} {x:minutes} past {o:one} now."
+    },
+    {
+     "p": [
+      [
+       "이 커피는",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "오천",
+       "o"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "원",
+       "x"
+      ],
+      [
+       "이에요.",
+       ""
+      ]
+     ],
+     "en": "{w:This coffee} is {o:five thousand} {x:won}."
+    }
+   ],
+   "extra": {
+    "title": "Telling the time",
+    "text": "Hours take a Korean number with 시, minutes a Chinese-origin number with 분: 세 시 십 분 is 3:10. With a Korean number, 분 is a different word, a polite counter for people: 두 분 is 'two guests'. To ask how many, put 몇 before the counter: 몇 개, 몇 명, 몇 시."
+   },
+   "watch": {
+    "no": [
+     "사과 이 개 주세요.",
+     "사과 둘 개 주세요."
+    ],
+    "yes": [
+     "사과 두 개 주세요."
+    ],
+    "why": "Things counted with 개 take the Korean set, not 일, 이, 삼. And before a counter 둘 shortens to 두, just as 하나 becomes 한."
+   },
+   "find": "(^| )(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열|스무|몇) (개|명|살|시|분)|[일이삼사오육칠팔구십백천만] (원|분)"
+  },
+  {
+   "id": "t1-go-sipda",
+   "title": "고 싶다: want to",
+   "tag": "Asking and wanting",
+   "rule": "To say you want to do something, add <b>고 싶어요</b> to the verb stem. The stem never changes: 가다 gives 가고 싶어요, 먹다 gives 먹고 싶어요. 'Do not want to' is <b>고 싶지 않아요</b>, and 'wanted to' is 고 싶었어요.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "I, or you if asking"
+    ],
+    [
+     "v",
+     "Verb stem",
+     "가, 먹"
+    ],
+    [
+     "x",
+     "Want to",
+     "",
+     "고 싶어요"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "집에 ",
+       ""
+      ],
+      [
+       "가",
+       "v"
+      ],
+      [
+       "고 싶어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {x:want to} {v:go} home."
+    },
+    {
+     "p": [
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " 불고기를 ",
+       ""
+      ],
+      [
+       "먹",
+       "v"
+      ],
+      [
+       "고 싶어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {x:want to} {v:eat} bulgogi."
+    },
+    {
+     "p": [
+      [
+       "주말에 뭐 ",
+       ""
+      ],
+      [
+       "하",
+       "v"
+      ],
+      [
+       "고 싶어요",
+       "x"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "What do you {x:want to} {v:do} this weekend?"
+    },
+    {
+     "p": [
+      [
+       "오늘은 ",
+       ""
+      ],
+      [
+       "공부하",
+       "v"
+      ],
+      [
+       "고 싶지 않아요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {x:do not want to} {v:study} today."
+    },
+    {
+     "p": [
+      [
+       "어제는 집에서 ",
+       ""
+      ],
+      [
+       "쉬",
+       "v"
+      ],
+      [
+       "고 싶었어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "Yesterday I {x:wanted to} {v:rest} at home."
+    }
+   ],
+   "extra": {
+    "title": "Someone else's wish",
+    "text": "고 싶어요 is for your own wish, or for asking the person in front of you. You cannot feel what a third person wants, so for him, her or them Korean says 고 싶어 해요: 동생은 집에 가고 싶어 해요. Level 2 comes back to this."
+   },
+   "watch": {
+    "no": [
+     "커피를 싶어요."
+    ],
+    "yes": [
+     "커피를 마시고 싶어요."
+    ],
+    "why": "고 싶어요 needs a verb. To want a thing, say what you want to do with it: drink it (마시고 싶어요), buy it (사고 싶어요) or have it (갖고 싶어요)."
+   },
+   "find": "고 싶"
+  },
+  {
+   "id": "t1-euseyo-ji-maseyo",
+   "title": "(으)세요, 지 마세요, 주세요: please do, please do not",
+   "tag": "Asking and wanting",
+   "rule": "To ask or tell someone politely to do something, add <b>(으)세요</b> to the verb stem: 세요 after a vowel, 으세요 after a consonant. For 'please do not', add <b>지 마세요</b> to the stem with no change. To ask for a thing, name it and say <b>주세요</b>.",
+   "pattern": [
+    [
+     "t",
+     "Where or when",
+     "여기, 내일"
+    ],
+    [
+     "v",
+     "Verb stem",
+     "앉, 가"
+    ],
+    [
+     "x",
+     "Please do",
+     "",
+     "(으)세요"
+    ]
+   ],
+   "table": {
+    "title": "How it changes",
+    "cols": [
+     "Dictionary",
+     "Stem ends in",
+     "Please do",
+     "Please do not"
+    ],
+    "rows": [
+     [
+      "가다",
+      "a vowel",
+      "가<b>세요</b>",
+      "가<b>지 마세요</b>"
+     ],
+     [
+      "하다",
+      "a vowel",
+      "하<b>세요</b>",
+      "하<b>지 마세요</b>"
+     ],
+     [
+      "앉다",
+      "a consonant",
+      "앉<b>으세요</b>",
+      "앉<b>지 마세요</b>"
+     ],
+     [
+      "읽다",
+      "a consonant",
+      "읽<b>으세요</b>",
+      "읽<b>지 마세요</b>"
+     ],
+     [
+      "만들다",
+      "ㄹ",
+      "만<b>드세요</b>",
+      "만들<b>지 마세요</b>"
+     ]
+    ],
+    "note": "A stem ending in ㄹ loses it before 세요 but keeps it before 지 마세요. 'Please do not' is never made with 안."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "여기",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "앉",
+       "v"
+      ],
+      [
+       "으세요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Please} {v:sit} {t:here}."
+    },
+    {
+     "p": [
+      [
+       "내일",
+       "t"
+      ],
+      [
+       " 일찍 ",
+       ""
+      ],
+      [
+       "오",
+       "v"
+      ],
+      [
+       "세요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Please} {v:come} early {t:tomorrow}."
+    },
+    {
+     "p": [
+      [
+       "걱정하",
+       "v"
+      ],
+      [
+       "지 마세요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Please do not} {v:worry}."
+    },
+    {
+     "p": [
+      [
+       "여기에서",
+       "t"
+      ],
+      [
+       " 사진을 ",
+       ""
+      ],
+      [
+       "찍",
+       "v"
+      ],
+      [
+       "지 마세요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Please do not} {v:take} photos {t:here}."
+    },
+    {
+     "p": [
+      [
+       "여기",
+       "t"
+      ],
+      [
+       " 물 좀 ",
+       ""
+      ],
+      [
+       "주세요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "Some water {t:here}, {x:please}."
+    }
+   ],
+   "extra": {
+    "title": "Hidden in greetings",
+    "text": "안녕하세요 is this same ending: it began as the question 'are you at peace?'. 안녕히 가세요 (go in peace) is said to the person leaving, 안녕히 계세요 (stay in peace) to the person staying, and 어서 오세요 (come right in) is the welcome you hear in every shop."
+   },
+   "watch": {
+    "no": [
+     "여기 앉세요.",
+     "김밥을 만들으세요."
+    ],
+    "yes": [
+     "여기 앉으세요.",
+     "김밥을 만드세요."
+    ],
+    "why": "A stem that ends in a consonant needs 으세요, so 앉다 gives 앉으세요. A stem ending in ㄹ is the one exception: the ㄹ drops and plain 세요 follows, so 만들다 gives 만드세요."
+   },
+   "find": "[가-힣]세요[.!]"
+  },
+  {
+   "id": "t1-eulkkayo-eupsida",
+   "title": "(으)ㄹ까요? and (으)ㅂ시다: shall we, let's",
+   "tag": "Asking and wanting",
+   "rule": "To suggest doing something together, or to offer to do it yourself, end the verb with <b>(으)ㄹ까요?</b>: 'shall we?', 'shall I?'. <b>(으)ㅂ시다</b> is a firm 'let's' for a group or for equals, never for someone above you. The safe everyday 'let's' is <b>같이</b> with the plain 아요 / 어요 form: 같이 가요.",
+   "pattern": [
+    [
+     "t",
+     "When or with",
+     "내일, 같이"
+    ],
+    [
+     "v",
+     "Verb stem",
+     "가, 먹"
+    ],
+    [
+     "x",
+     "Shall we?",
+     "",
+     "(으)ㄹ까요?",
+     "(eu)lkkayo"
+    ]
+   ],
+   "table": {
+    "title": "How it changes",
+    "cols": [
+     "Dictionary",
+     "Stem ends in",
+     "Shall we?",
+     "Let's"
+    ],
+    "rows": [
+     [
+      "가다",
+      "a vowel",
+      "<b>갈까요</b>?",
+      "<b>갑시다</b>"
+     ],
+     [
+      "먹다",
+      "a consonant",
+      "먹<b>을까요</b>?",
+      "먹<b>읍시다</b>"
+     ],
+     [
+      "만들다",
+      "ㄹ",
+      "만들<b>까요</b>?",
+      "만<b>듭시다</b>"
+     ]
+    ],
+    "note": "After a vowel, ㄹ or ㅂ slips under the last block. A stem that already ends in ㄹ just adds 까요, and drops its ㄹ before ㅂ시다."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "같이",
+       "t"
+      ],
+      [
+       " 점심 ",
+       ""
+      ],
+      [
+       "먹",
+       "v"
+      ],
+      [
+       "을까요",
+       "x"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{x:Shall we} {v:have} lunch {t:together}?"
+    },
+    {
+     "p": [
+      [
+       "내일",
+       "t"
+      ],
+      [
+       " 몇 시에 ",
+       ""
+      ],
+      [
+       "만날까요",
+       "x"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "What time {x:shall we meet} {t:tomorrow}?"
+    },
+    {
+     "p": [
+      [
+       "창문을 ",
+       ""
+      ],
+      [
+       "열",
+       "v"
+      ],
+      [
+       "까요",
+       "x"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{x:Shall I} {v:open} the window?"
+    },
+    {
+     "p": [
+      [
+       "여러분, ",
+       ""
+      ],
+      [
+       "이제",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "시작합시다",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "Everyone, {x:let us start} {t:now}."
+    },
+    {
+     "p": [
+      [
+       "주말에",
+       "t"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "같이",
+       "t"
+      ],
+      [
+       " 영화 ",
+       ""
+      ],
+      [
+       "봐요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Let us watch} a movie {t:together} {t:this weekend}."
+    }
+   ],
+   "extra": {
+    "title": "Who can hear (으)ㅂ시다",
+    "text": "(으)ㅂ시다 sounds like the person in charge talking: a teacher to a class, a manager to a team, a notice on a wall. Said to a teacher or an older person it is rude, so ask them with (으)ㄹ까요? instead. When someone asks you 갈까요?, a natural yes is 네, 좋아요 or 네, 같이 가요."
+   },
+   "watch": {
+    "no": [
+     "선생님, 같이 갑시다."
+    ],
+    "yes": [
+     "선생님, 같이 가요."
+    ],
+    "why": "The grammar of 갑시다 is fine, but it is not said to someone above you, such as a teacher, a boss or an older person. 같이 가요 or 같이 갈까요? is polite and safe with anyone."
+   },
+   "find": "[가-힣]까요\\?|[읍합갑봅옵납냅줍둡듭립칩웁쉽십삽탑씁]시다[.!]"
+  },
+  {
+   "id": "t1-su-itda",
+   "title": "(으)ㄹ 수 있다 / 없다: can, cannot",
+   "tag": "Asking and wanting",
+   "rule": "To say you can do something, add <b>(으)ㄹ 수 있어요</b> to the verb stem: ㄹ 수 있어요 after a vowel, 을 수 있어요 after a consonant. It covers both knowing how to and being able to this time. For 'cannot', swap 있어요 for 없어요: <b>(으)ㄹ 수 없어요</b>.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "who"
+    ],
+    [
+     "v",
+     "Verb stem",
+     "하, 먹"
+    ],
+    [
+     "x",
+     "Can",
+     "",
+     "(으)ㄹ 수 있어요",
+     "(eu)l su isseoyo"
+    ]
+   ],
+   "table": {
+    "title": "Which one",
+    "cols": [
+     "Stem ends in",
+     "Add",
+     "Example"
+    ],
+    "rows": [
+     [
+      "a vowel",
+      "ㄹ 수 있어요",
+      "<b>갈 수 있어요</b>"
+     ],
+     [
+      "a consonant",
+      "을 수 있어요",
+      "먹<b>을 수 있어요</b>"
+     ],
+     [
+      "ㄹ",
+      "수 있어요",
+      "만들 <b>수 있어요</b>"
+     ]
+    ],
+    "note": "After a vowel the ㄹ slips under the last block: 가 becomes 갈. 수 is a word of its own, so leave a space on both sides of it."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "저는",
+       "w"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "수영할",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "수 있어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:I} {x:can} {v:swim}."
+    },
+    {
+     "p": [
+      [
+       "제 친구는",
+       "w"
+      ],
+      [
+       " 김치를 ",
+       ""
+      ],
+      [
+       "만들",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "수 있어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{w:My friend} {x:can} {v:make} kimchi."
+    },
+    {
+     "p": [
+      [
+       "여기에서 사진을 ",
+       ""
+      ],
+      [
+       "찍",
+       "v"
+      ],
+      [
+       "을 수 있어요",
+       "x"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{x:Can} I {v:take} photos here?"
+    },
+    {
+     "p": [
+      [
+       "오늘은 ",
+       ""
+      ],
+      [
+       "만날",
+       "v"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "수 없어요",
+       "x"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {x:cannot} {v:meet} you today."
+    }
+   ],
+   "extra": {
+    "title": "수 없어요 or 못?",
+    "text": "못 from the Saying no section is the short way to say the same thing: 못 가요 and 갈 수 없어요 both mean 'I cannot go'. In everyday talk 못 is more common. 수 없어요 is a little longer and more formal, and you will see it often in writing."
+   },
+   "watch": {
+    "no": [
+     "갈 수 안 있어요."
+    ],
+    "yes": [
+     "갈 수 없어요."
+    ],
+    "why": "있어요 has its own opposite, 없어요, so 'cannot' is 수 없어요. 안 never goes in front of 있어요 here."
+   },
+   "find": "[가-힣] 수 (있|없)"
+  },
+  {
+   "id": "t1-go-jiman",
+   "title": "고 and 지만: and, but",
+   "tag": "Connecting",
+   "rule": "To join two sentences into one, put <b>고</b> (and) or <b>지만</b> (but) on the stem of the first verb or describing word. The stem never changes. 고 lists things or puts actions in order; 지만 sets the second half against the first.",
+   "pattern": [
+    [
+     "t",
+     "First stem",
+     "싸, 먹"
+    ],
+    [
+     "x",
+     "And / but",
+     "",
+     "고 / 지만"
+    ],
+    [
+     "o",
+     "Second half",
+     "ends the sentence"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "이 식당은 ",
+       ""
+      ],
+      [
+       "싸",
+       "t"
+      ],
+      [
+       "고",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "맛있어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "This restaurant is {t:cheap} {x:and} {o:tasty}."
+    },
+    {
+     "p": [
+      [
+       "저녁을 ",
+       ""
+      ],
+      [
+       "먹",
+       "t"
+      ],
+      [
+       "고",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "텔레비전을 봐요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {t:eat} dinner {x:and then} {o:watch television}."
+    },
+    {
+     "p": [
+      [
+       "한국어는 ",
+       ""
+      ],
+      [
+       "어렵",
+       "t"
+      ],
+      [
+       "지만",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "재미있어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "Korean is {t:difficult} {x:but} {o:fun}."
+    },
+    {
+     "p": [
+      [
+       "많이 ",
+       ""
+      ],
+      [
+       "먹었",
+       "t"
+      ],
+      [
+       "지만",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "배가 고파요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {t:ate} a lot, {x:but} {o:I am hungry}."
+    },
+    {
+     "p": [
+      [
+       "동생은 키가 ",
+       ""
+      ],
+      [
+       "크",
+       "t"
+      ],
+      [
+       "고",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "저는 키가 작아요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "My younger sibling is {t:tall} {x:and} {o:I am short}."
+    }
+   ],
+   "extra": {
+    "title": "Where the past tense goes",
+    "text": "With 지만 the first half shows its own time: 먹었지만 is 'I ate, but'. With 고 for actions in order, the past goes only on the last verb: 저녁을 먹고 텔레비전을 봤어요 is 'I ate dinner and then watched television'."
+   },
+   "watch": {
+    "no": [
+     "어려워지만 재미있어요."
+    ],
+    "yes": [
+     "어렵지만 재미있어요."
+    ],
+    "why": "고 and 지만 go straight on the dictionary stem: 어렵다 gives 어렵지만. Do not build them on the 요 form (어려워요), and do not leave 요 in the middle of the sentence."
+   },
+   "find": "(?<!(^| )(하|그렇))지만 |(먹|마시|보|읽|쓰|씻|입|만나|일어나|끝나|타|듣|배우|싸|크|작|좋|많|맛있|재미있|예쁘|넓|춥|덥)고 "
+  },
+  {
+   "id": "t1-aseo",
+   "title": "아서 / 어서: so, and then",
+   "tag": "Connecting",
+   "rule": "<b>아서 / 어서</b> joins two halves of a sentence: the first half is the reason for the second ('so'), or the first step that leads into it ('and then'). To make it, take the 아요 / 어요 form and put 서 where 요 was: 와요 gives 와서, 해요 gives 해서. After a noun, 'because it is' is <b>(이)라서</b>.",
+   "pattern": [
+    [
+     "t",
+     "First half",
+     "reason or first step"
+    ],
+    [
+     "x",
+     "So / and then",
+     "",
+     "아서 / 어서"
+    ],
+    [
+     "o",
+     "Second half",
+     "result or next step"
+    ]
+   ],
+   "table": {
+    "title": "How it changes",
+    "cols": [
+     "Word",
+     "Rule",
+     "With 서"
+    ],
+    "rows": [
+     [
+      "좋다",
+      "ㅏ or ㅗ: 아서",
+      "좋<b>아서</b>"
+     ],
+     [
+      "먹다",
+      "others: 어서",
+      "먹<b>어서</b>"
+     ],
+     [
+      "가다, 오다",
+      "squeezed",
+      "<b>가서</b>, <b>와서</b>"
+     ],
+     [
+      "하다",
+      "always",
+      "<b>해서</b>"
+     ],
+     [
+      "주말",
+      "noun, consonant",
+      "주말<b>이라서</b>"
+     ],
+     [
+      "친구",
+      "noun, vowel",
+      "친구<b>라서</b>"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "비가 ",
+       ""
+      ],
+      [
+       "와서",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "집에 있어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "It {x:is raining, so} {o:I am staying at home}."
+    },
+    {
+     "p": [
+      [
+       "배가 ",
+       ""
+      ],
+      [
+       "아파서",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "병원에 갔어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "My stomach {x:hurt, so} {o:I went to the hospital}."
+    },
+    {
+     "p": [
+      [
+       "시장에 ",
+       ""
+      ],
+      [
+       "가서",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "과일을 사요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "I {x:go} to the market and {o:buy fruit} there."
+    },
+    {
+     "p": [
+      [
+       "주말",
+       "t"
+      ],
+      [
+       "이라서",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "사람이 많아요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{x:Because it is} {t:the weekend}, {o:there are a lot of people}."
+    },
+    {
+     "p": [
+      [
+       "늦",
+       "t"
+      ],
+      [
+       "어서",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "죄송해요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{o:I am sorry} {x:that} {t:I am late}."
+    }
+   ],
+   "extra": {
+    "title": "Not before a request",
+    "text": "When 아서 / 어서 gives a reason, the second half cannot be a command or a suggestion. 'It is raining, so take an umbrella' needs a different ending, (으)니까, which comes at level 2. Two set phrases use the reason meaning: 만나서 반가워요 (nice to meet you) and 늦어서 죄송해요 (sorry I am late)."
+   },
+   "watch": {
+    "no": [
+     "아팠어서 못 갔어요."
+    ],
+    "yes": [
+     "아파서 못 갔어요."
+    ],
+    "why": "Never put the past tense before 서. The last verb shows the time for the whole sentence, so 아파서 못 갔어요 already means 'I was sick, so I could not go'."
+   },
+   "find": "[가-힣](아|어)서 |(해|와|워|여|라|가|나|봐|셔|파|빠|써|커|져|려|쳐|러)서 "
+  },
+  {
+   "id": "t1-linking-words",
+   "title": "그리고, 그래서, 그런데, 하지만, 그럼: linking words",
+   "tag": "Connecting",
+   "rule": "These words start a new sentence and show how it follows from the one before: <b>그리고</b> (and), <b>그래서</b> (so), <b>그런데</b> (but, or by the way), <b>하지만</b> (but) and <b>그럼</b> (then, in that case). In speech 그런데 is often 근데. 그렇지만 is a slightly heavier 하지만, and 그러면 is the full form of 그럼.",
+   "pattern": [
+    [
+     "t",
+     "First sentence",
+     "a finished sentence"
+    ],
+    [
+     "x",
+     "Linking word",
+     "",
+     "그리고 / 그래서"
+    ],
+    [
+     "o",
+     "Next sentence",
+     "what follows"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "저는 사과를 좋아해요",
+       "t"
+      ],
+      [
+       ". ",
+       ""
+      ],
+      [
+       "그리고",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "바나나도 좋아해요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:I like apples}. {x:And} {o:I like bananas too}."
+    },
+    {
+     "p": [
+      [
+       "오늘은 비가 와요",
+       "t"
+      ],
+      [
+       ". ",
+       ""
+      ],
+      [
+       "그래서",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "집에 있어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:It is raining today}. {x:So} {o:I am staying at home}."
+    },
+    {
+     "p": [
+      [
+       "이 가방은 예뻐요",
+       "t"
+      ],
+      [
+       ". ",
+       ""
+      ],
+      [
+       "하지만",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "너무 비싸요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:This bag is pretty}. {x:But} {o:it is too expensive}."
+    },
+    {
+     "p": [
+      [
+       "그런데",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "지금 몇 시예요",
+       "o"
+      ],
+      [
+       "?",
+       ""
+      ]
+     ],
+     "en": "{x:By the way}, {o:what time is it now}?"
+    },
+    {
+     "p": [
+      [
+       "배가 고파요",
+       "t"
+      ],
+      [
+       "? ",
+       ""
+      ],
+      [
+       "그럼",
+       "x"
+      ],
+      [
+       " ",
+       ""
+      ],
+      [
+       "같이 밥 먹어요",
+       "o"
+      ],
+      [
+       ".",
+       ""
+      ]
+     ],
+     "en": "{t:Are you hungry}? {x:Then} {o:let us eat together}."
+    }
+   ],
+   "extra": {
+    "title": "Each one has a twin ending",
+    "text": "Three of these do the same job as an ending you know, only across two sentences: 그리고 pairs with 고, 그래서 with 아서 / 어서, and 하지만 with 지만. 비가 와요. 그래서 안 가요 says the same as 비가 와서 안 가요. Two short sentences with a linking word are always a safe choice."
+   },
+   "watch": {
+    "no": [
+     "밥을 먹었어요. 그럼 잤어요."
+    ],
+    "yes": [
+     "밥을 먹었어요. 그리고 잤어요."
+    ],
+    "why": "그럼 is 'then' only in the sense of 'in that case', as a reply to what was just said. For 'and then, after that', use 그리고."
+   },
+   "find": "(^|[.?!] )(그리고|그래서|그런데|근데|하지만|그렇지만|그럼|그러면)[ ,]"
+  }
+ ]
+}
