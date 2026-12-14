@@ -660,7 +660,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
   display:flex;flex-direction:column;align-items:center;padding:8px 20px 12px}
 .hdx-pg>*{flex-shrink:0}
 /* the four steps instead of dots: a bar each, the page's name under it; the step you are on in red, the ones done paler */
-.hdx-steps{position:relative;flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:16px 20px 2px}
+.hdx-steps{position:relative;flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:16px 20px 2px}
 .hdx-steps button{padding:0 0 6px;text-align:left;font-size:11.5px;font-weight:700;color:var(--muted);transition:color .25s}
 .hdx-steps button::before{content:"";display:block;height:4px;border-radius:2px;background:var(--line);margin-bottom:6px;transition:background .25s,opacity .25s}
 .hdx-steps button.on{color:var(--seal)}.hdx-steps button.on::before{background:var(--seal)}
@@ -703,7 +703,6 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .hdx .hs-h{align-self:stretch;margin:2px 2px 14px;font-size:20px}
 .hdx .hs-tzg,.hdx .hs-tzg *{touch-action:pan-x pan-y}   /* the film box swipes like the rest; only the Write it box takes the finger for drawing */
 .hdx .hs-tzg{cursor:pointer}
-.hdx-pw .hs-cap{margin-top:12px}
 .hdx .hs-ctl{display:none}   /* 3.45.243: no play button; the film plays by itself, a tap on the box or a frame shows it again */
 .hdx .hs-strip{position:relative;align-self:stretch;margin:14px -20px 0;padding:4px 20px;gap:5px;justify-content:safe center}   /* the stroke order a frame per stroke; tap one to see it */
 .hdx .hs-fr{width:32px;height:32px;border-radius:4px;box-shadow:none}
@@ -5048,11 +5047,6 @@ html.kb-up .dc-kbon,html.kb-soon .dc-kbon{bottom:16px}
 .hdx-note b{font-family:var(--hanzi);color:var(--ink)}
 .hdx-p2 .hs-say-row{margin-top:18px}
 .hs-bub b{font-family:var(--hanzi)}
-.hdx-tyq{margin:4px 0 12px;font-size:22px;font-weight:700;text-align:center;color:var(--ink)}
-.hdx-tybox{margin:0 auto;min-height:68px}
-.hdx-pw .hs-say-row{margin-top:12px}
-.hdx-kb{align-self:stretch;margin:12px -18px 0;border-radius:16px 16px 0 0;overflow:hidden}
-.hdx-kb .hk-k{height:40px;font-size:19px}
 .hdx-sent mark.hz-me{background:none;color:var(--seal);font-weight:700}
 
 .ob2-han{position:absolute;inset:0;width:100%;height:100%;overflow:visible}   /* 0.1.3: 한 in Nanum Myeongjo, one svg per letter */
@@ -12491,10 +12485,10 @@ function paintFoil(ctx, w, h) {
   for (let x = -h; x < w; x += 5) { ctx.beginPath(); ctx.moveTo(x, h); ctx.lineTo(x + h, 0); ctx.stroke(); }
   ctx.restore();
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = `800 ${Math.round(w * .46)}px "Baloo 2",sans-serif`;
-  ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillText('?', w / 2 - 1, h * .44 - 1);   // embossed question mark
-  ctx.fillStyle = '#A86A0C'; ctx.fillText('?', w / 2 + 1, h * .44 + 1);
-  ctx.fillStyle = '#F4C14E'; ctx.fillText('?', w / 2, h * .44);
+  ctx.font = `800 ${Math.round(Math.min(w * .46, h * .46))}px "Baloo 2",sans-serif`;   // 0.1.27 (ilkem): sized by the height, so it sits in proportion on a wide tile
+  ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillText('?', w / 2 - 1, h * .43 - 1);   // embossed question mark
+  ctx.fillStyle = '#A86A0C'; ctx.fillText('?', w / 2 + 1, h * .43 + 1);
+  ctx.fillStyle = '#F4C14E'; ctx.fillText('?', w / 2, h * .43);
   ctx.font = `700 ${Math.round(w * .085)}px "Noto Sans KR",sans-serif`; ctx.fillStyle = '#A86A0C'; ctx.fillText('긁어 보세요', w / 2, h * .82);   // ShiHangul: "scratch it" in Korean
 }
 const hdRefs = H => Promise.all([...H.h].map(c => loadRef(zhT(c))));   // the stroke data of each character of today's word
@@ -12523,7 +12517,7 @@ function loadSentences() {   // dict/sentences.tsv: character, sentence, English
     return m;
   }).catch(e => { sentP = null; throw e; });
 }
-const HDX_PAGES = ['The word', 'Its letters', 'Type it', 'Use it'], HDX_STEPS = ['Meet', 'Letters', 'Type', 'Use'];
+const HDX_PAGES = ['The word', 'Its letters', 'Use it'], HDX_STEPS = ['Meet', 'Letters', 'Use'];   // 0.1.27 (ilkem): no Type it page
 const HdxNext = (pg, t, fresh) => `<div class="hdx-dock${fresh ? ' new' : ''}"><button class="btn wide hdx-next" data-pg="${pg}">${t}${I.chev}</button></div>`;
 function hotdMeanings(H) {   // the word list's meaning first, then the dictionary's other senses
   const mine = hotdMean(H).split(/\s*;\s*/), dict = String(H.e || '').split('; ').map(m => plainMeaning(m)).filter(Boolean);
@@ -12564,16 +12558,9 @@ function HdxHTML(H) {
         <div class="hdx-blks">${hdxBlocks(H)}</div>
         ${changed ? `<p class="hdx-note">Said together it sounds like <b lang="ko">[${esc(H.p)}]</b>: in Korean the letters next to each other change each other’s sound a little.</p>` : ''}
         <div class="hs-say-row"><div class="hs-shi">${shiFace('happy')}</div><div class="hs-bub">Say each block, then the whole word: <b lang="ko">${esc(H.h)}</b>.</div></div>
-        ${HdxNext(2, 'Type it yourself')}
+        ${HdxNext(2, 'See it in use')}
       </section>
-      <section class="hdx-pg hdx-pw" aria-label="${HDX_PAGES[2]}">
-        <div class="hdx-tyq">${esc(hotdMeanings(H)[0] || '')}</div>
-        <div class="ty-box hdx-tybox" id="hdxTy"><span class="ty-txt" lang="ko"></span><i class="ty-caret"></i><span class="ty-ph">Type ${esc(H.h)}</span></div>
-        <div class="hs-say-row"><div class="hs-shi" id="trShi">${shiFace('happy')}</div><div class="hs-bub" id="trBub">Use the letters from the last page.</div></div>
-        <div class="hdx-kb">${hkbHtml({ go: 'Check' })}</div>
-        ${HdxNext(3, 'See it in use')}
-      </section>
-      <section class="hdx-pg hdx-p3" aria-label="${HDX_PAGES[3]}">
+      <section class="hdx-pg hdx-p3" aria-label="${HDX_PAGES[2]}">
         <div class="hdx-lbl">In a sentence</div>
         <div class="hdx-sents" id="hdxSents"><p class="hdx-none">Loading sentences…</p></div>
         <p class="hdx-src">Sentences from Tatoeba (tatoeba.org)</p>
@@ -12731,7 +12718,7 @@ function hdxRuby(zh, h) {   // ShiHangul: a sentence with today's word in it mar
   return esc(zh);
 }
 function hdxPages(el, H) {   // the other pages fill in once the word is out
-  mountHotdSheet(el, H); hdxType(el, H);
+  mountHotdSheet(el, H);
   const box = el.querySelector('#hdxSents');
   loadSentences().then(m => {
     if (!el.isConnected) return;
@@ -12739,22 +12726,6 @@ function hdxPages(el, H) {   // the other pages fill in once the word is out
     box.innerHTML = L.length ? L.map(s => `<button class="hdx-sent" data-act="say" data-h="${esc(s.zh)}"><span class="hdx-zh" lang="ko">${hdxRuby(s.zh, H.h)}</span><span class="hdx-tr">${esc(s.en)}</span>${I.sound}</button>`).join('')
       : `<p class="hdx-none">No example sentences for ${esc(H.h)} yet.</p>`;
   }, () => { box.innerHTML = '<p class="hdx-none">The sentences need the internet. Try again when you are online.</p>'; });
-}
-/* the Type it page: the meaning, a box and the Hangul keyboard; Check says if it is right */
-function hdxType(el, H) {
-  const pg = el.querySelector('.hdx-pw'), box = pg.querySelector('#hdxTy'), bub = pg.querySelector('#trBub'), shi = pg.querySelector('#trShi');
-  let text = '', tries = 0;
-  const say = (t, mood) => { bub.innerHTML = t; bub.classList.remove('new'); void bub.offsetWidth; bub.classList.add('new');
-    if (mood) { shi.innerHTML = shiFace(mood); shi.classList.remove('hop'); void shi.offsetWidth; if (mood === 'cheer') shi.classList.add('hop'); } };
-  const paint = () => { box.classList.remove('right', 'wrong'); box.querySelector('.ty-txt').textContent = text; box.querySelector('.ty-ph').hidden = !!text; pg.querySelector('.hk-go').disabled = !text; };
-  hkbMount(pg, { get: () => text, set: x => { text = x; paint(); }, go: () => {
-    if (!text) return; tries++;
-    const ok = tyNorm(text) === tyNorm(H.h);
-    box.classList.add(ok ? 'right' : 'wrong'); LOG.add('hotd-type', { hz: H.h, typed: text, right: ok, tries });
-    if (ok) { chime(); haptic([22, 45, 34]); sayZh(H.h, H.p); say(`잘했어요! That’s <b lang="ko">${esc(H.h)}</b>.`, 'cheer'); }
-    else { buzz(); haptic([45, 40, 45]); say(tries > 1 ? `It is <b lang="ko">${esc(H.h)}</b>: ${[...H.h].map(c => isSyl(c) ? hgLetters(c) : esc(c)).join(' · ')}. Delete and try once more.` : 'Not quite. Look at the letters again and try once more.', 'happy'); }
-  } });
-  paint();
 }
 /* the word bank button */
 function mountHotdSheet(sh, H) {
@@ -18684,7 +18655,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.26';
+const APP_VERSION = '0.1.27';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
