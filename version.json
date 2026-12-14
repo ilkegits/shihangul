@@ -1,1 +1,1 @@
-{"version": "0.1.21", "notes": "The hard paywall from ShiHanzi: in the iPhone app the welcome pages end on the ShiHangul Plus pages with no way past them, and opening the app again without Plus brings the paywall back. On the website it stays a preview you can leave."}
+{"version": "0.1.22", "notes": "Share a deck by link: tap ··· on a deck, then Share deck. The link opens a page with the words for anyone, and Add to ShiHangul puts the deck in their app. In the app, + then Add a shared deck takes a pasted link."}
