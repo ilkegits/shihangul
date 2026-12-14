@@ -12764,7 +12764,10 @@ function mountHotdSheet(sh, H) {
     db.bank.unshift({ id: uid(), hanzi: H.h, pinyin: H.p, en: hotdMean(H), added: Date.now(), hsk: H.lv }); save();
     LOG.add('hotd-add', { hz: H.h }); bankBuzz();
     b.outerHTML = HdxAdd(true, true);
-    toast(`${H.h} is in your word bank now`);
+    /* ilkem (all three apps): once the word is in the bank the ticket closes, back to the home page, where the Word bank
+       card already shows it */
+    const pile = $('.wbp'); if (pile) { pile.outerHTML = BankPile(); inkFit($('.wbp').parentElement); }
+    setTimeout(() => { hdxClose(); toast(`${H.h} is in your word bank`); }, stillMotion() ? 0 : 380);
   };
 }
 /* the stroke order film (Word of the day, and the Dictionary card): #hsBox draws each stroke in red with the brush, in order;
@@ -18681,7 +18684,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.25';
+const APP_VERSION = '0.1.26';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });

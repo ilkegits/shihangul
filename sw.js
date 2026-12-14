@@ -1,7 +1,7 @@
 /* ShiHangul offline helper.
    - The app page itself: try the internet first (so updates arrive), fall back to the saved copy.
    - Fonts, libraries, icons, word lists: use the saved copy, fetch once if missing. */
-const CACHE = 'shihangul-v26';   // ShiHangul's own caches (never touches ShiHanzi's or ShiKanji's caches on the same site)
+const CACHE = 'shihangul-v27';   // ShiHangul's own caches (never touches ShiHanzi's or ShiKanji's caches on the same site)
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/logo.svg', './icons/seal.svg', './mascots/shi-shi.svg'];
 
 self.addEventListener('install', e => {

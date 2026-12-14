@@ -1,1 +1,1 @@
-{"version": "0.1.25", "notes": "Match the pairs no longer turns the matched pairs over again after a wrong pick. The Hangul page has a Chart | Lessons switch, as in ShiKanji. On Decks the Hangul row sits under Topic decks with a grey letter tile; for someone who cannot read Hangul yet the big course card stays first, with a small x that moves it down."}
+{"version": "0.1.26", "notes": "Adding the Word of the day to your word bank closes the ticket and takes you back home, where the Word bank card already shows the word."}
