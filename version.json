@@ -1,1 +1,1 @@
-{"version": "0.1.24", "notes": "A shared deck link only adds the deck in the app it came from: a ShiHanzi or ShiKanji deck can’t be added to ShiHangul any more, and the app says which app it belongs to."}
+{"version": "0.1.25", "notes": "Match the pairs no longer turns the matched pairs over again after a wrong pick. The Hangul page has a Chart | Lessons switch, as in ShiKanji. On Decks the Hangul row sits under Topic decks with a grey letter tile; for someone who cannot read Hangul yet the big course card stays first, with a small x that moves it down."}

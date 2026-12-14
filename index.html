@@ -5254,6 +5254,7 @@ html.kb-up .dc-kbon,html.kb-soon .dc-kbon{bottom:16px}
 .hgc-tq .tqs-opt b[lang]{font-size:30px}
 .hgc-tq .tqs-opt.hsel{box-shadow:0 0 0 2.5px var(--ink-2),0 3px 0 2.5px color-mix(in srgb,var(--ink-2) 40%,#E6DFF1)}
 .hgc-tq .tqs-opt.yes{animation:qbFlip .45s cubic-bezier(.2,.8,.3,1.15) both}
+.hgc-tq .hgc-mx .tqs-opt.yes{animation:none}   /* 0.1.22 (ilkem): match pairs are not cards, so nothing turns over (each repaint replayed the turn on every matched pair) */
 .hgc-tq .qb-card.hgc-built{width:min(176px,46vw);margin:22px auto 26px}
 .hgc-tq .qb-card.hgc-built.yes{animation:qbFlip .45s cubic-bezier(.2,.8,.3,1.15) both}
 .hgc-tq .qb-card.hgc-built.gone{opacity:.6;box-shadow:0 0 0 2px color-mix(in srgb,var(--seal) 40%,#E6DFF1)}
@@ -5277,6 +5278,20 @@ html.kb-up .dc-kbon,html.kb-soon .dc-kbon{bottom:16px}
 .hgc-cd-t b{font:800 18px/1.2 var(--display)}
 .hgc-cd-t small{font-size:13px;color:var(--muted)}
 .hgc-shelf{margin-top:10px}
+/* 0.1.22: the x on the big Decks card, the grey tile on the slim row, the Chart | Lessons page */
+.hgc-card-d{position:relative}
+.hgc-cd-x{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--muted)}
+.hgc-cd-x::after{content:"";position:absolute;inset:-4px}
+.hgc-cd-x svg{width:16px;height:16px}
+.hgc-cd-x:active{background:var(--fill)}
+.hgc-cd-t{padding-right:24px}
+.hgc-tile{display:inline-flex;align-items:center;padding:7px 8px;border-radius:15px;background:var(--paper-deep);flex:none}
+.hgc-tile b{font:700 21px/1 var(--hanzi)}
+.hgc-tile b.c{color:var(--hg-c)}.hgc-tile b.v{color:var(--hg-v)}.hgc-tile b.j{color:var(--hg-j)}
+.hgc-stop{display:grid;grid-template-columns:42px 1fr 42px;align-items:center;padding:6px 0 2px}
+.hgc-stop .rd-swt{padding:8px 0}
+.hgc-lead{margin:8px 2px 16px;color:var(--ink-2);font-size:15px;line-height:1.45}
+.hgc-chart .hgc-lead{margin-bottom:0}
 
 .story-line{column-gap:.26em}
 .rw.rpart{padding:0}
@@ -6055,7 +6070,7 @@ function render() {
 const TABS = [['decks', 'Decks', '#/'], ['read', 'Read', '#/read'], ['dict', 'Dictionary', '#/dict'], ['profile', 'Profile', '#/profile']];   // moka2: Map and Lessons are gone
 function renderTabs() {
   // picking words on an HSK level: its own bottom bar (Select all / Add) takes the tab bar's place, as in a select mode
-  const cur = S.view === 'hsk' && S.hskLevel ? null : S.view === 'home' || S.view === 'deck' || S.view === 'group' || S.view === 'bank' || S.view === 'hsk' || S.view === 'lib' ? 'decks' : S.view === 'course' ? S.cUnit ? null : 'learn' : S.view === 'gram' ? 'read' : S.view === 'hangul' ? (S.cPart && S.cPart !== 'chart' ? null : 'decks') : S.view;   // a unit's campaign is its own full page, without the tab bar
+  const cur = S.view === 'hsk' && S.hskLevel ? null : S.view === 'home' || S.view === 'deck' || S.view === 'group' || S.view === 'bank' || S.view === 'hsk' || S.view === 'lib' ? 'decks' : S.view === 'course' ? S.cUnit ? null : 'learn' : S.view === 'gram' ? 'read' : S.view === 'hangul' ? (S.cPart && S.cPart !== 'chart' && S.cPart !== 'lessons' ? null : 'decks') : S.view;   // a unit's campaign is its own full page, without the tab bar
   const i = TABS.findIndex(t => t[0] === cur), bar = $('#tabbar'), frame = $('#frame');
   paintSide(i);
   const wasShown = frame.classList.contains('tabs');
@@ -9623,22 +9638,41 @@ function hgcBoard(fresh = []) {
     return `<span class="hgc-bt ${hjRole(x)}${on ? ' on' : ''}${nw ? ' new' : ''}" lang="ko" aria-label="${x}${on ? '' : ', not yet'}">${hj(x, nw, 11)}</span>`; }).join('')}</div>`).join('')}</div>`;
 }
 
+/* 0.1.22 (ilkem: "when u click the hangul button, u again should have a split screen as u have in shikanji. one side should
+   be a hangul chart and the other should have the lessons"): #/hangul is one page with a Chart | Lessons switch (the Read
+   tab's switch, as ShiKanji's Hiragana | Katakana page). The side you were on stays (db.prefs.hgSide); #/hangul/chart and
+   #/hangul/lessons open on that side. Someone who can't read Hangul yet starts on Lessons */
+const hgcSide = () => S.cPart === 'chart' ? 'c' : S.cPart === 'lessons' ? 'l' : db.prefs.hgSide === 'c' || db.prefs.hgSide === 'l' ? db.prefs.hgSide : db.prefs.ob?.hangul && hgcNext() ? 'l' : 'c';
+const HgcSwitch = side => `<div class="rd-swt"><div class="rd-sw${side === 'l' ? ' g' : ''}" role="tablist" aria-label="Hangul"><span class="th"></span>`
+  + [['c', 'Chart'], ['l', 'Lessons']].map(([k, t]) => `<button role="tab" data-act="hgc-side" data-s="${k}" aria-selected="${side === k}"${side === k ? ' class="on"' : ''}>${t}</button>`).join('') + '</div></div>';
 function HangulView() {
-  if (S.cPart === 'chart') return HangulChart();
   const L = HGC.find(x => x.k === S.cPart);
   if (L) return HgcLesson(L);
-  const n = hgcN(), nx = hgcNext(), kn = hgcKnown().size;
+  const s = hgcSide();
   return `<div class="screen fade-in hgc">
-    <div class="topbar"><button class="icon-btn" data-act="hgc-home" aria-label="Back">${I.back}</button></div>
-    <section class="hgc-hero"><h1>Hangul</h1><p>Korean is written with 40 letters, packed into blocks of one sound each. Most people learn to read it in a few short sittings.</p></section>
+    <div class="hgc-stop"><button class="icon-btn" data-act="hgc-home" aria-label="Back">${I.back}</button>${HgcSwitch(s)}<span></span></div>
+    <div id="hgSide">${s === 'l' ? HgcLessons() : HangulChart()}</div>
+  </div>`;
+}
+function HgcLessons() {
+  const n = hgcN(), nx = hgcNext(), kn = hgcKnown().size;
+  return `<p class="hgc-lead">Korean is written with 40 letters, packed into blocks of one sound each. Most people learn to read it in a few short sittings.</p>
     <section class="hgc-bcard"><div class="hgc-bhead"><b>Your letters</b><span>${kn === 40 ? 'All 40' : kn ? `${40 - kn} to go` : '40 to learn'}</span></div>${hgcBoard()}
       ${nx ? `<button class="btn btn-seal wide" data-act="hgc-open" data-k="${nx.k}">${n ? 'Next lesson: ' + nx.t : 'Start with the vowels'}${I.chev}</button>` : ''}</section>
     <div class="group hgc-list">${HGC.map((x, i) => { const d = hgcDone()[x.k];
       return `<button class="row hgc-row${x === nx ? ' next' : ''}" data-act="hgc-open" data-k="${x.k}">${hgcGlyph(x, d)}
-        <span class="row-main"><span class="row-t">${i + 1}. ${x.t}</span><span class="row-s" lang="ko">${esc(x.s)}</span></span><span class="chev">${I.chev}</span></button>`; }).join('')}</div>
-    <div class="group hgc-list"><button class="row hgc-row" data-act="hgc-open" data-k="chart"><span class="hgc-g b" aria-hidden="true">가</span>
-      <span class="row-main"><span class="row-t">Hangul chart</span><span class="row-s">Every block. Tap one to hear it</span></span><span class="chev">${I.chev}</span></button></div>
-  </div>`;
+        <span class="row-main"><span class="row-t">${i + 1}. ${x.t}</span><span class="row-s" lang="ko">${esc(x.s)}</span></span><span class="chev">${I.chev}</span></button>`; }).join('')}</div>`;
+}
+/* the Chart | Lessons switch: the white thumb slides over and the side under it changes in place */
+function hgcSideSet(s) {
+  s = s === 'l' ? 'l' : 'c'; if (hgcSide() === s) return;
+  db.prefs.hgSide = s; S.cPart = null; save(); LOG.add('hangul-side', s); haptic(12);
+  const sw = $('.hgc .rd-sw'), box = $('#hgSide'); if (!sw || !box) { render(); return; }
+  sw.classList.toggle('g', s === 'l');
+  $$('button', sw).forEach(b => { const on = b.dataset.s === s; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  box.innerHTML = s === 'l' ? HgcLessons() : HangulChart();
+  box.classList.remove('rd-in'); box.offsetWidth; box.classList.add('rd-in');
+  if (location.hash !== '#/hangul') history.replaceState(history.state, '', '#/hangul');
 }
 
 /* ---- a lesson ---- */
@@ -9748,7 +9782,7 @@ function hgcEnd(L, G) {
 function mountHangul() {
   const G = S.hgc, L = G && HGC.find(x => x.k === S.cPart), q = G && hgcCur(G);
   if (L && !G.done && G.ans == null && !G.calm && q?.t === 'hear') setTimeout(() => sayZh(q.h), 250);   // once when the question opens, not after each guess
-  if (S.cPart === 'chart') $('#app').querySelector('.hgc-chart')?.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) sayZh(b.dataset.s); });
+  $('#hgSide')?.addEventListener('click', e => { const b = e.target.closest('.hgc-gc[data-s]'); if (b) sayZh(b.dataset.s); });
 }
 function hgcPaint() { $('#app').innerHTML = HangulView(); mountHangul(); window.scrollTo(0, 0); }
 function hgcAct(k, t) {
@@ -9785,28 +9819,27 @@ function HangulChart() {
   const C = [...'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'], C2 = [...'ㄲㄸㅃㅆㅉ'], V = [...'ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ'], V2 = [...'ㅐㅔㅒㅖㅘㅙㅚㅝㅞㅟㅢ'];
   const grid = (cs, vs) => `<div class="hgc-grid" style="--n:${vs.length}"><span class="hgc-gc"></span>${vs.map(v => `<span class="hgc-gc vh" lang="ko">${v}</span>`).join('')}
     ${cs.map(c => `<span class="hgc-gc ch" lang="ko">${c}</span>${vs.map(v => { const s = hCom(c, v); return `<button class="hgc-gc s" data-s="${s}" lang="ko"><b>${s}</b><small>${esc(romanize(s))}</small></button>`; }).join('')}`).join('')}</div>`;
-  return `<div class="screen fade-in hgc">
-    <div class="topbar"><button class="icon-btn" data-act="hgc-course" aria-label="Back">${I.back}</button></div>
-    <section class="hgc-chead"><h1>Hangul chart</h1><p>A consonant down the side, a vowel across the top. Tap any block to hear it.</p></section>
-    <div class="hgc-chart"><h2 class="hgc-h2">The basic letters</h2><div class="hgc-scroll">${grid(C, V)}</div>
+  return `<div class="hgc-chart"><p class="hgc-lead">A consonant down the side, a vowel across the top. Tap any block to hear it.</p>
+      <h2 class="hgc-h2">The basic letters</h2><div class="hgc-scroll">${grid(C, V)}</div>
       <h2 class="hgc-h2">Tense consonants</h2><div class="hgc-scroll">${grid(C2, V)}</div>
-      <h2 class="hgc-h2">More vowels</h2><div class="hgc-scroll">${grid(['ㅇ', 'ㄱ', 'ㅎ'], V2)}</div></div>
-  </div>`;
+      <h2 class="hgc-h2">More vowels</h2><div class="hgc-scroll">${grid(['ㅇ', 'ㄱ', 'ㅎ'], V2)}</div></div>`;
 }
 /* on Decks: the course as the first card for someone who can't read Hangul yet, else a slim row under Topic decks */
 function HangulCard() {
   const n = hgcN(), nx = hgcNext(); if (!nx) return '';
-  return `<section class="hgc-card-d"><div class="hgc-cd-top"><span class="hgc-word sm" lang="ko" aria-hidden="true"><b class="c">ㅎ</b><b class="v">ㅏ</b><b class="j">ㄴ</b><span>한</span></span>
+  return `<section class="hgc-card-d"><button class="hgc-cd-x" data-act="hgc-down" aria-label="Move the Hangul course under Topic decks">${I.close}</button><div class="hgc-cd-top"><span class="hgc-word sm" lang="ko" aria-hidden="true"><b class="c">ㅎ</b><b class="v">ㅏ</b><b class="j">ㄴ</b><span>한</span></span>
       <span class="hgc-cd-t"><span class="hd-lbl">Hangul course</span><b>${n ? 'Next: ' + esc(nx.t) : 'Learn to read Korean'}</b><small>${plural(HGC.length - n, 'lesson')} to go · about 5 minutes each</small></span></div>
     <span class="hgc-bar"><i style="width:${gBar(n / HGC.length)}%"></i></span>
     <button class="btn btn-seal wide" data-act="hgc-open" data-k="${nx.k}">${n ? 'Continue' : 'Start lesson 1'}${I.chev}</button></section>`;
 }
+/* 0.1.22 (ilkem): the slim row looks like ShiKanji's kana row, a grey letter tile, under Topic decks */
 function HangulRow() {
   const n = hgcN();
-  return `<button class="lib-shelf hgc-shelf" data-act="hgc-open" data-k=""><span class="hgc-word sm" lang="ko" aria-hidden="true"><b class="c">ㅎ</b><b class="v">ㅏ</b><b class="j">ㄴ</b><span>한</span></span>
-    <span class="lib-m"><span class="lib-t">Hangul course</span><span class="lib-s">${n === HGC.length ? 'All 9 lessons done · the chart' : n ? `${n} of ${HGC.length} lessons · the letters and the chart` : 'The letters, the blocks and the chart'}</span></span><span class="chev">${I.chev}</span></button>`;
+  return `<button class="lib-shelf hgc-shelf" data-act="hgc-open" data-k=""><span class="hgc-tile" lang="ko" aria-hidden="true"><b class="c">ㅎ</b><b class="v">ㅏ</b><b class="j">ㄴ</b></span>
+    <span class="lib-m"><span class="lib-t">Hangul</span><span class="lib-s">${n === HGC.length ? 'The chart · all 9 lessons done' : n ? `The chart and the lessons · ${n} of ${HGC.length} done` : 'The chart and the lessons'}</span></span><span class="chev">${I.chev}</span></button>`;
 }
-const hgcFirst = () => !!db.prefs.ob?.hangul && !!hgcNext();   // can't read Hangul yet: on Decks the course is the one thing to do until blocks make sense (lesson 3)
+/* can't read Hangul yet: on Decks the course is the big first card until it is done, or until its x moves it under Topic decks (db.prefs.hgcDown) */
+const hgcFirst = () => !!db.prefs.ob?.hangul && !!hgcNext() && !db.prefs.hgcDown;
 
 /* Basics: a slim row on Learn, above HSK 1. The four topics (tones, pinyin chart, radicals, stroke order). Routes: #/basics, #/basics/tones … */
 function BasicsView() {
@@ -18648,7 +18681,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.24';
+const APP_VERSION = '0.1.25';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
@@ -21107,7 +21140,8 @@ const A = {
   'open-hsk': () => nav('#/hsk'),
   'open-lib': () => nav('#/lib'),
   'hgc-open': t => { const k = t.dataset.k; if (k && k !== 'chart') S.hgc = null; nav('#/hangul' + (k ? '/' + k : '')); },
-  'hgc-course': () => nav('#/hangul'), 'hgc-home': () => goBack('#/'), 'hgc-decks': () => nav('#/'),
+  'hgc-course': () => { db.prefs.hgSide = 'l'; save(); nav('#/hangul'); }, 'hgc-home': () => goBack('#/'), 'hgc-decks': () => nav('#/'),
+  'hgc-side': t => hgcSideSet(t.dataset.s), 'hgc-down': () => { db.prefs.hgcDown = Date.now(); save(); LOG.add('hgc-down'); haptic(12); render(); },
   'hgc-quit': () => { S.hgc = null; goBack('#/hangul'); },
   'hgc-redraw': t => hgcAct('redraw', t), 'hgc-m': t => hgcAct('m', t), 'hgc-next': () => hgcAct('next'), 'hgc-play': () => hgcAct('play'), 'hgc-ans': t => hgcAct('ans', t), 'hgc-key': t => hgcAct('key', t), 'hgc-goon': () => hgcAct('goon'),
   'lib-lv': t => {   // 3.45.143: the tabs and the list change in place; a full render() faded the whole page in again, like a reload
