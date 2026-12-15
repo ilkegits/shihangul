@@ -892,7 +892,11 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tq-body .yes .rm{color:var(--jade-hi)}
 .tq-dock{width:100%;display:flex;flex-direction:column;align-items:center;padding:14px 0 calc(18px + env(safe-area-inset-bottom))}
 .tq-kb{width:calc(100% + 40px)}   /* 0.1.30: the typing question's keyboard */
-.tq-sp{margin-bottom:auto}   /* the question sits in the middle of the room above the keyboard */
+.tq-sp{margin-bottom:auto}   /* the room left goes under the answer, above the keyboard */
+.tqt-stage{margin:16px 0 4px}   /* 0.1.31: Shi Shi a little smaller, so the keyboard still fits under him */
+.tqt-stage .tqs-shi{width:min(128px,33vw)}
+.tqt-stage .tqs-shi svg{max-height:22dvh}
+.tq-body .tqt-box{margin-top:14px;max-width:none;justify-content:flex-start;min-height:70px;padding:10px 18px}
 .tq-body .ty-box{margin-top:18px}
 .tq-dock .btn[hidden]{display:inline-flex!important;visibility:hidden}
 /* 3.45.280 Shi Shi asks (testSay): him with a speech bubble, then three answer rows */
@@ -15492,7 +15496,7 @@ function mountType() {
   const paintBox = () => {
     const t = $('#tyBox .ty-txt'); if (!t) return;
     t.textContent = W.text;
-    const ph = $('#tyBox .ty-ph'); if (W.text && ph) ph.remove(); else if (!W.text && !ph) $('#tyBox').insertAdjacentHTML('beforeend', '<span class="ty-ph">Type it in Korean</span>');
+    const ph = $('#tyBox .ty-ph'); if (W.text && ph) ph.remove(); else if (!W.text && !ph) $('#tyBox').insertAdjacentHTML('beforeend', '<span class="ty-ph">Type in Korean</span>');
     const go = $('.hk-go'); if (go) go.disabled = !tyNorm(W.text);
   };
   const check = () => {
@@ -16592,35 +16596,46 @@ const HG = (() => {
     return S.map(P => P.map(([x, y]) => [z[0] + (x - a) * sx, z[1] + (y - b) * sy])); };
   // a vowel keeps its design box (so a short branch stays short), mapped onto the zone
   const fitV = (S, z, box) => fit(S, z, box);
+  // 0.1.31: ㅇ stays round (a final one a little wide, as fonts draw it) and ㅎ is never pulled flat: the zone is narrowed round its middle
+  const fitL = (j, z) => { const lim = j === 'ㅇ' ? [1.35, 1.15] : j === 'ㅎ' ? [1.5, 9] : null; if (!lim) return fit(letter(j), z);
+    const w = z[2] - z[0], h = z[3] - z[1], w2 = Math.min(w, h * lim[0]), h2 = Math.min(h, w2 * lim[1]), cx = (z[0] + z[2]) / 2, cy = (z[1] + z[3]) / 2;
+    return fit(letter(j), [cx - w2 / 2, cy - h2 / 2, cx + w2 / 2, cy + h2 / 2]); };
 
   function compose(ch) {
     const n = ch.codePointAt(0) - 0xAC00;
-    if (n < 0 || n > 11171) { return HJ[ch] ? fit(letter(ch), [14, 10, 86, 90]) : null; }   // a single letter: big in the box
+    if (n < 0 || n > 11171) { return HJ[ch] ? fitL(ch, [14, 10, 86, 90]) : null; }   // a single letter: big in the box
     const l = L[Math.floor(n / 588)], v = V[Math.floor(n % 588 / 28)], t = T[n % 28].trim();
     const fin = !!t, vert = VERT.includes(v), horz = HORZ.includes(v), two = 'ㅐㅒㅔㅖ'.includes(v);
     const S = [];
-    const finalStrokes = z => { if (PAIR[t]) { const [p, q] = PAIR[t], mid = (z[0] + z[2]) / 2; S.push(...fit(letter(p), [z[0], z[1], mid - 3, z[3]]), ...fit(letter(q), [mid + 3, z[1], z[2], z[3]])); }
-      else S.push(...fit(letter(t), z)); };
+    const finalStrokes = z => { if (PAIR[t]) { const [p, q] = PAIR[t], mid = (z[0] + z[2]) / 2; S.push(...fitL(p, [z[0], z[1], mid - 3, z[3]]), ...fitL(q, [mid + 3, z[1], z[2], z[3]])); }
+      else S.push(...fitL(t, z)); };
     if (vert) {
-      const ini = fin ? (two ? [6, 8, 44, 52] : [8, 8, 54, 52]) : (two ? [6, 16, 46, 84] : [8, 14, 58, 86]);
-      S.push(...fit(letter(l), ini));
-      // vowel: its design box (x from the left of its strokes to 100) laid over the right part
-      const vb = bbox(letter(v)), vz = fin ? [two ? 46 : 58, 4, 94, 62] : [two ? 48 : 60, 6, 94, 94];
-      S.push(...fitV(letter(v), vz, [vb[0] - (v === 'ㅓ' || v === 'ㅕ' || v === 'ㅔ' || v === 'ㅖ' ? 0 : 6), vb[1], vb[2], vb[3]]));
+      // 0.1.31 (ilkem: "a lil tighter ... as natives would rather write it"): the vowel keeps a short branch (BR) and the
+      // initial takes the room left of it, instead of the vowel being stretched over a fixed right part
+      const top = fin ? 4 : 6, bot = fin ? 62 : 94, mid = (top + bot) / 2, BR = 13, D = 17, E = 90;
+      const left = 'ㅓㅕㅔㅖ'.includes(v), dbl = 'ㅑㅒㅕㅖ'.includes(v), ys = dbl ? [mid - (fin ? 7 : 10), mid + (fin ? 7 : 10)] : [mid];
+      const gap = left ? 10 : 13;
+      const X = two ? E - D : E - (left ? 3 : v === 'ㅣ' ? 8 : BR), ln = (x1, y1, x2, y2) => [[x1, y1], [x2, y2]];
+      const bar = ln(X, top, X, bot), br = ys.map(y => left ? ln(X - BR, y, X, y) : ln(X, y, X + (two ? D - 8 : BR), y));
+      const vs = v === 'ㅣ' ? [bar] : left ? [...br, bar] : [bar, ...br];
+      if (two) vs.push(ln(X + D, top, X + D, bot));
+      const iniR = (left ? X - BR : X) - gap;
+      S.push(...fitL(l, fin ? [8, 8, iniR, 52] : [8, 14, iniR, 86]));
+      S.push(...vs);
       if (fin) finalStrokes([16, 66, 84, 94]);
     } else if (horz) {
       const down = 'ㅜㅠ'.includes(v);
       const ini = fin ? [20, 4, 80, down ? 30 : 34] : [18, 8, 82, down ? 46 : 54];
-      S.push(...fit(letter(l), ini));
+      S.push(...fitL(l, ini));
       const vz = fin ? (down ? [6, 34, 94, 60] : [6, 36, 94, 56]) : (down ? [6, 50, 94, 92] : [6, 56, 94, 82]);
-      S.push(...fit(letter(v), vz));
+      S.push(...fitL(v, vz));
       if (fin) finalStrokes([18, 66, 82, 95]);
     } else {   // compound vowel: the horizontal one under the initial, the vertical bar(s) on the right
       const [h, w] = MIX[v], two = w === 'ㅐ' || w === 'ㅔ', R = two ? 64 : 74, top = fin ? 4 : 6, bot = fin ? 62 : 94;
       const ini = fin ? [8, 4, R - 16, 28] : [8, 8, R - 16, 46];
-      S.push(...fit(letter(l), ini));
+      S.push(...fitL(l, ini));
       const hz = fin ? [4, h === 'ㅡ' ? 40 : 32, R - 8, h === 'ㅜ' ? 58 : 50] : [4, h === 'ㅡ' ? 62 : 52, R - 8, h === 'ㅜ' ? 88 : 76];
-      S.push(...fit(letter(h), hz));
+      S.push(...fitL(h, hz));
       const midY = h === 'ㅜ' ? (hz[1] + hz[3]) / 2 + 4 : (top + bot) / 2, ln = (x1, y1, x2, y2) => [[x1, y1], [x2, y2]];
       if (w === 'ㅓ' || w === 'ㅔ') S.push(ln(R - 11, midY, R, midY));      // ㅓ's short branch first
       S.push(ln(R, top, R, bot));
@@ -18406,11 +18421,12 @@ function testBody(d) {
    right turns the box green, wrong shows the word with the wrong letters marked, as the old Type round did. One try counts */
 function testTypeBody(d, c, n) {
   const T = S.test, st = T.ts, said = romanize(c.hanzi, c.pinyin, isVerbish(c.hanzi));
-  const box = st === 'ask' ? `<span class="ty-txt" lang="ko">${T.text ? esc(T.text) : ''}</span><i class="ty-caret"></i>${T.text ? '' : '<span class="ty-ph">Type it in Korean</span>'}`
+  const box = st === 'ask' ? `<span class="ty-txt" lang="ko">${T.text ? esc(T.text) : ''}</span><i class="ty-caret"></i>${T.text ? '' : '<span class="ty-ph">Type in Korean</span>'}`
     : st === 'right' ? `<span class="ty-txt" lang="ko">${esc(c.hanzi)}</span>` : `<span class="ty-txt ty-was" lang="ko">${esc(T.text) || '…'}</span>`;
   return `<p class="tq-count">${T.i + 1} / ${n}</p>
-    <div class="tq-ask"><p class="tq-hint tq-q">Type this in Korean</p><b>${esc(c.en)}</b></div>
-    <div class="ty-box ${st}" id="tyBox" aria-live="polite">${box}</div>
+    <p class="tq-hint tqs-hint">Type it in Korean</p>
+    <div class="tqs-stage tqt-stage"><span class="tqs-shi">${shiBody(st === 'right' ? 'happy' : 'focus')}</span><div class="tqs-say"><b>${esc(c.en)}</b></div></div>
+    <div class="ty-box tqt-box ${st}" id="tyBox" aria-live="polite">${box}</div>
     ${st === 'wrong' ? `<div class="ty-fix"><span class="ty-lab">The word is</span><button class="ty-right" lang="ko" data-act="say" data-h="${esc(c.hanzi)}" data-p="${esc(c.pinyin || '')}">${tyDiff(T.text, c.hanzi)}${I.sound}</button></div>` : ''}
     ${st !== 'ask' ? `<p class="ty-said">${esc(said)}</p>` : ''}<span class="tq-sp"></span>
     ${st === 'ask' ? `<div class="ty-dock tq-kb">${hkbHtml({ go: 'Check' })}</div>` : `<div class="tq-dock"><button class="btn wide tq-go btn-jade" data-act="tnext">Continue</button></div>`}`;
@@ -18419,7 +18435,7 @@ function testTypeMount() {
   const T = S.test, d = curDeck(); if (!T || T.done || !T.type || T.ts !== 'ask') return;
   const c = cardById(d, T.order[T.i]), body = $('#tqBody'); if (!c || !body) return;
   const paint = () => { const t = body.querySelector('#tyBox .ty-txt'); if (!t) return; t.textContent = T.text;
-    const ph = body.querySelector('#tyBox .ty-ph'); if (T.text && ph) ph.remove(); else if (!T.text && !ph) body.querySelector('#tyBox').insertAdjacentHTML('beforeend', '<span class="ty-ph">Type it in Korean</span>');
+    const ph = body.querySelector('#tyBox .ty-ph'); if (T.text && ph) ph.remove(); else if (!T.text && !ph) body.querySelector('#tyBox').insertAdjacentHTML('beforeend', '<span class="ty-ph">Type in Korean</span>');
     const go = body.querySelector('.hk-go'); if (go) go.disabled = !tyNorm(T.text); };
   T.typeGo = () => {
     if (T.ts !== 'ask' || !tyNorm(T.text)) return;
@@ -18895,7 +18911,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.30';
+const APP_VERSION = '0.1.31';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
@@ -20278,7 +20294,10 @@ function tryPage(el) {
    pen starts to an open arrowhead where it lifts (3.45.366: no start dot, smaller head, round ends). A right stroke moves it to the next stroke. It replaces the onboarding's
    red guide stroke (3.45.340-345), which only showed after a slip or a wait. Placed the way HanziWriter places the character
    (writerOpts' padding, the 1024 box, y flipped at 900). show(k): the arrow on stroke k; done(): gone */
-const skSmooth = P => {   // a smooth line through the stroke's centre points
+const skSmooth = P => {   // a smooth line through the stroke's centre points; 0.1.31: a sharp turn (ㄱ's corner) stays a sharp corner
+  const turn = i => { const a = Math.atan2(P[i][1] - P[i - 1][1], P[i][0] - P[i - 1][0]), b = Math.atan2(P[i + 1][1] - P[i][1], P[i + 1][0] - P[i][0]);
+    return Math.abs(((b - a + 3 * Math.PI) % (2 * Math.PI)) - Math.PI) > .7; };
+  for (let i = 1; i < P.length - 1; i++) if (turn(i)) return skSmooth(P.slice(0, i + 1)) + skSmooth(P.slice(i)).replace(/^M[^CL]*/, '');
   if (P.length < 3) return 'M' + P.map(q => q.join(' ')).join('L');
   let d = `M${P[0][0]} ${P[0][1]}`;
   for (let i = 0; i < P.length - 1; i++) {
