@@ -139,10 +139,11 @@ html{overscroll-behavior-y:none}
 .fs-card{margin:14px 0 24px;padding:16px 16px 14px;border-radius:20px;background:var(--card);box-shadow:0 0 0 1px rgba(92,72,132,.13),0 14px 26px -18px rgba(45,25,80,.35)}
 .fs-lbl{color:var(--seal);font-size:13.5px;font-weight:700}
 .fs-t{margin:4px 0 12px;font:600 22px/1.15 var(--display);color:var(--ink)}
-.fs-words{display:flex;gap:9px;margin-bottom:13px;padding-bottom:3px;overflow:hidden}   /* the padding keeps the tiles' bottom edge inside the clip */
+.fs-words{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:13px;padding-bottom:3px}   /* 0.1.36: tiles that don't fit go to a second row instead of being cut off at the card's edge */
 .fs-w,.fs-more{display:grid;place-items:center;flex:none;min-width:52px;height:48px;padding:0 9px;border-radius:9px;font:500 23px/1 var(--hanzi);color:var(--ink);
   background:#fff;box-shadow:inset 0 0 0 1px rgba(92,72,132,.18),0 3px 0 var(--line-2)}   /* 3.45.272 (ilkem picked B of six in HANZI/first-words-tiles-options): mini flashcards, white with the bottom edge of the cards you are about to flip */
 .fs-more{font:600 15px/1 var(--ui);color:var(--muted);background:var(--card-2)}
+@media (max-width:340px){.fs-words{gap:6px}.fs-w,.fs-more{min-width:44px;padding:0 7px;font-size:20px}.fs-more{font-size:14px}}   /* the smallest phones: three tiles and the +N fit in one row */
 .fs-go{width:100%;height:54px;font-size:17.5px}
 .fs-sub{margin:10px 0 0;text-align:center;font-size:13px;color:var(--muted)}
 .pg-head + .hd-stack{margin-top:0}
@@ -804,6 +805,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .wbp-pile .f.l4{font-size:12.5px;letter-spacing:-.03em}
 .wbp-pile .f.none{background:none;box-shadow:inset 0 0 0 1.5px var(--line-2)}
 .wbp.pl .wbp-w b{font-size:19px;color:var(--ink)}
+@media (max-width:340px){.wbp.pl .wbp-w b{font-size:16px}.wbp-w small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}   /* 0.1.36: the smallest phones: the Word bank card's text fits, its small line on two lines at most */
 .wbp-edge:nth-of-type(even){background:#EFE7D8}
 .wbp-edge:last-child{background:#E8DECC;box-shadow:0 0 0 1px rgba(92,72,132,.14),0 8px 12px -8px rgba(45,25,80,.35)}
 .dk-new{margin:-8px 0 30px}
@@ -899,6 +901,20 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tq-body .tqt-box{margin-top:14px;max-width:none;justify-content:flex-start;min-height:70px;padding:10px 18px}
 .tq-body .ty-box{margin-top:18px}
 .tq-dock .btn[hidden]{display:inline-flex!important;visibility:hidden}
+/* 0.1.36: short phones (568px to 640px tall): the Test's answers and spacing shrink a little, so Continue stays on the screen */
+@media (max-height:660px){
+  .tq-body .qb-card{height:min(196px,19.5dvh)}
+  .tq-body .tq-ask{padding-top:6px}
+  .tq-body .tq-ask b.zh{font-size:58px}
+  .tq-body .tq-hint{margin:6px 0 10px}
+  .tq-body .tq-hint:has(.tq-pyb){margin:8px 0 10px}
+  .tq-body .tq-dock{padding:10px 0 calc(12px + env(safe-area-inset-bottom))}
+  .tq-body .tqs-stage{margin:10px 0 12px}
+  .tq-body .tqs-shi{width:min(120px,32vw)}
+  .tq-body .tqs-shi svg{max-height:22dvh}
+  .tq-body .tqs-opts{gap:8px}
+  .tq-body .tqs-opt{min-height:0;padding:8px 16px;gap:4px}
+}
 /* 3.45.280 Shi Shi asks (testSay): him with a speech bubble, then three answer rows */
 .tqs-hint{align-self:stretch;justify-content:flex-start;text-align:left;margin:10px 2px 0;height:auto;font:700 24px/1.2 var(--ui);color:var(--ink);letter-spacing:-.015em}
 .tqs-stage{margin:26px 0 22px;width:100%;display:flex;align-items:center;gap:12px;padding:0 4px}
@@ -10495,7 +10511,7 @@ function LearnView() {
 /* ---------- this month's calendar ----------
    Every day you finished a story gets a red tile with a character from that story (tap it to read the story again),
    like a diary of your reading. The flame counts the days in a row you went through a deck (moka2: see practiceDays). */
-const ZH_MONTH = ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
+const ZH_MONTH = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'];   // 0.1.36: Korean month names, not Chinese numerals
 const dayKey = t => { const d = new Date(t); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; };
 /* moka2: a day counts for the streak when you went through a deck to its end (a flip round or a writing round, db.days[day].round).
    Days before the change (db.roundFrom) keep the old rule, so the streak you had lives on. */
@@ -12284,8 +12300,7 @@ document.addEventListener('click', e => {
    stays silent, the word is pieced together from the recorded syllables (the same set the pinyin page uses). */
 const AW_AUDIO = PY_AUDIO.replace('/syllabs/cmn-', '/hsk/cmn-');
 let awP = null, AWS = null, sayN = 0, saySrc = [], yueEl = null;   // yueEl: the online Cantonese voice playing (3.45.59)
-const loadAw = () => awP ||= fetch('dict/audio-words.txt').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-  .then(t => AWS = new Set(t.split('\n').map(s => s.trim()).filter(Boolean)), e => { awP = null; throw e; });
+const loadAw = () => awP ||= Promise.resolve(AWS = new Set());   // 0.1.36: ShiHangul has no recorded word list (ShiHanzi's dict/audio-words.txt is Mandarin); asking for it was a failed request on every start
 loadAw().catch(() => {});
 const acBuf = new Map();
 function acLoad(url) {
@@ -14951,7 +14966,7 @@ function DeckView(d) {
       : `<div class="empty"><div class="big">카</div><p>This deck is empty.<br>Put in your first word to start.</p></div>`}
     <div class="dock dk-dock">${ed ? '' : n
       ? `<button class="dk-add" data-act="add-card" aria-label="Add a card">${I.plus}</button>
-        <button class="btn btn-seal dk-flip" data-act="practise"><span class="dk-ft">Practise ${plural(n, 'card')}</span><small>Flip, type or test · ${sub[0].toLowerCase() + sub.slice(1)}</small></button>`   // 3.45.251 (ilkem picked C): one red button; Flip, Write and the new Test are in its sheet
+        <button class="btn btn-seal dk-flip" data-act="practise"><span class="dk-ft">Practise ${plural(n, 'card')}</span><small>Flip, write or test · ${sub[0].toLowerCase() + sub.slice(1)}</small></button>`   // 3.45.251 (ilkem picked C): one red button; Flip, Write and the new Test are in its sheet
       : `<button class="btn btn-seal wide" data-act="add-card">${I.plus}Add your first card</button>`}</div>
   </div>`;
 }
@@ -18330,7 +18345,7 @@ function BankView() {
       <p class="bk-none" id="bankNone" hidden></p>
       <p class="muted" style="font-size:11.5px;margin:18px 2px 0">Meanings from the Korean Learners’ Dictionary (National Institute of Korean Language, CC BY-SA 2.0 KR)</p>
       <div class="bk-fabgap"></div>`
-    : `<div class="empty bk-empty"><div class="big">말</div><h3>Your word bank is empty</h3><p>Words from the lessons you finish land here by themselves. Already know some? Tick them in an TOPIK level below, or tap + to add one.</p></div>${BankLadder()}`}
+    : `<div class="empty bk-empty"><div class="big">말</div><h3>Your word bank is empty</h3><p>Words you add from stories and the word of the day land here. Already know some? Tick them in a TOPIK level below, or tap + to add one.</p></div>${BankLadder()}`}
     <div class="dock${n ? ' bk-lone' : ''}"><button class="fab fab-ink" data-act="quick-add" aria-label="Add a word">${I.plus}</button>${n ? '' : `<button class="btn btn-seal wide" data-act="open-hsk">Tick words you know</button>`}</div>
   </div>`;
 }
@@ -18739,7 +18754,9 @@ function testCard(o, k, c) {
   const sz = [74, 74, 54, 40, 31, 26, 22, 19, 17][Math.min(8, [...o.h].length)] * (found ? .74 : 1);   // ShiHangul: Japanese words run longer (ありがとう, 食べ物), so the sizes go on past four
   /* ShiHangul: where ShiHanzi puts the pinyin over a word, the kana go over its kanji as furigana (Reveal furigana, the found
      card, Shi Shi's rows); with romaji on, the romaji sits under the word */
-  const hz = fu => `<b lang="ko"${fu ? ' class="fu"' : ''} style="font-size:${Math.round(sz)}px">${fu ? furi(o.h, o.p) : esc(o.h)}</b>${fu ? furiRm(o.h, o.p) : ''}`;
+  // 0.1.36: Reveal romanization shows the Latin letters for this question even when the Romanization switch is off
+  const rm = T.py && HANGUL.test(o.h || '') ? `<span class="rm">${esc(romanize(o.h, o.p, isVerbish(o.h)))}</span>` : furiRm(o.h, o.p);
+  const hz = fu => `<b lang="ko"${fu ? ' class="fu"' : ''} style="font-size:${Math.round(sz)}px">${fu ? furi(o.h, o.p) : esc(o.h)}</b>${fu ? rm : ''}`;
   const face = T.en ? (found ? `${hz(true)}<span class="qb-more">${esc(o.en)}</span>` : hz(!!T.py || furiOn()))
     : `<b class="en">${esc(o.en)}</b>` + (found ? `<span class="qb-more"><span lang="ko" class="fu">${furi(o.h, o.p)}</span></span>` : '');
   return `<button class="qb-card${cls}" data-act="tpick" data-k="${k}"${done || gone ? ' disabled' : ''}>${face}</button>`;
@@ -18781,7 +18798,7 @@ function testBody(d) {
   // over the English word and a grey Reveal pinyin button under it puts the pinyin over every card, for this question only
   if (T.en) return `<p class="tq-count">${T.i + 1} / ${n}</p>
     <div class="tq-ask"><p class="tq-hint tq-q">Which card means this?</p><b>${esc(c.en)}</b></div>
-    <p class="tq-hint"><button class="tq-pyb" data-act="tpy"${T.py || done || furiOn() ? ' hidden' : ''}>${I.bulb}Reveal furigana</button></p>
+    <p class="tq-hint"><button class="tq-pyb" data-act="tpy"${T.py || done || furiOn() ? ' hidden' : ''}>${I.bulb}Reveal romanization</button></p>
     <div class="qb-grid">${T.opts.map((o, k) => testCard(o, k, c)).join('')}</div>${dock}`;
   return `<p class="tq-count">${T.i + 1} / ${n}</p>
     <div class="tq-ask">${tqHear(c, `<b class="zh${furiOn() ? ' fu' : ''}" lang="ko">${furiOn() ? furi(c.hanzi, c.pinyin) : esc(c.hanzi)}</b>`)}</div>
@@ -19282,7 +19299,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.35';
+const APP_VERSION = '0.1.36';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
@@ -21562,7 +21579,7 @@ function plusPrices() {   // the shop's prices, or the buyer's country's list un
    notification drops in like a real one, each tick draws itself, the "7 days free" tag pops. */
 /* ShiHanzi 3.45.350 and 3.45.354 (ilkem: unlimited decks, unlimited reading, and grammar up to the top level): what Plus gives that Free doesn't */
 const PF_BENS = [['Unlimited decks', 'Make as many as you like, plus 64 ready-made topic decks'], ['Unlimited reading', 'A new story any time, made from your words'],
-  ['Grammar, TOPIK 1 to 6', '149 short lessons with examples you can hear'], ['No daily limits', 'Cards and typing practice, as much as you like']];
+  ['Grammar, TOPIK 1 to 6', '149 short lessons with examples you can hear'], ['No daily limits', 'Cards and writing practice, as much as you like']];
 const PF_CK = '<svg class="pf-ck" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg>';
 const pfIn = i => `ob2-in" style="--i:${i}`;
 const pfTop = (left, rest) => { const st = store();
