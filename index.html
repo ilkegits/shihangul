@@ -5931,7 +5931,14 @@ function route() {
 }
 function nav(h) { const d = (history.state?.d || 0) + 1; history.pushState({ d }, '', h); route(); window.scrollTo(0, 0); $('#app').scrollTop = 0; }
 function goBack(fallback) { if ((history.state?.d || 0) > 0) history.back(); else { history.replaceState({ d: 0 }, '', fallback); route(); } }
-addEventListener('popstate', route);
+/* 0.1.42 (ilkem: "when you click X, no matter what, it should go to the chart"): quitTo steps back one page and, when that page is
+   not the one asked for (the lesson you finished before Next lesson, or wherever the lesson was opened from), swaps it for that
+   page before anything is drawn. navSwap opens a page in place of this one: Next lesson takes the finished lesson's place */
+let quitGoal = null;
+function quitTo(h, ok) { if ((history.state?.d || 0) > 0) { quitGoal = { h, ok }; history.back(); } else { history.replaceState({ d: 0 }, '', h); route(); } }
+function navSwap(h) { history.replaceState({ d: history.state?.d || 0 }, '', h); route(); window.scrollTo(0, 0); $('#app').scrollTop = 0; }
+addEventListener('popstate', () => { const q = quitGoal; quitGoal = null; if (q && !q.ok(location.hash)) history.replaceState(history.state, '', q.h); route(); });
+const hangulHome = h => /^#\/hangul(\/(chart|lessons))?$/.test(h);   // the Hangul page, Chart or Lessons
 
 /* ---------- activity log ----------
    Off unless switched on in the side menu (tap the menu button on Decks). While on, it notes what you do (pages, taps, swipes, flips,
@@ -10190,7 +10197,7 @@ function hgcEnd(L, G) {
     <h2>${esc(L.t)}: done</h2><p class="hgc-score">${G.right} of ${G.Q.filter(q => !q.again).length} right · <span class="xp-amt">${xpSvg()}+10 XP</span></p>
     <div class="hgc-bcard end"><div class="hgc-bhead"><b>${fresh.length ? `${plural(fresh.length, 'new letter')}` : 'Your letters'}</b><span>${kn === 40 ? 'All 40' : `${40 - kn} to go`}</span></div>${hgcBoard(fresh)}</div>
     <p class="hgc-how">${nx ? `Next: ${esc(nx.t)}.` : 'You can read Hangul. Every word in the app is open to you now.'}</p></div>
-    <div class="hgc-dock">${nx ? `<button class="btn btn-seal wide" data-act="hgc-open" data-k="${nx.k}">Next lesson${I.chev}</button>` : `<button class="btn btn-seal wide" data-act="hgc-decks">Go to your decks</button>`}
+    <div class="hgc-dock">${nx ? `<button class="btn btn-seal wide" data-act="hgc-open" data-k="${nx.k}" data-swap="1">Next lesson${I.chev}</button>` : `<button class="btn btn-seal wide" data-act="hgc-decks">Go to your decks</button>`}
       <button class="ob-link" data-act="hgc-course">Back to the course</button></div>`;
 }
 /* 0.1.41 (ilkem, as in ShiKanji 0.4.50: "some sound effect when he finishes it. Shi Shi can move a bit ... like in the others"): the
@@ -19318,7 +19325,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.41';
+const APP_VERSION = '0.1.42';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
@@ -21822,10 +21829,10 @@ const A = {
   'fb-quit': () => goBack('#/map'),
   'open-hsk': () => nav('#/hsk'),
   'open-lib': () => nav('#/lib'),
-  'hgc-open': t => { const k = t.dataset.k; if (k && k !== 'chart') S.hgc = null; nav('#/hangul' + (k ? '/' + k : '')); },
-  'hgc-course': () => { db.prefs.hgSide = 'l'; save(); nav('#/hangul'); }, 'hgc-home': () => goBack('#/'), 'hgc-decks': () => nav('#/'),
+  'hgc-open': t => { const k = t.dataset.k; if (k && k !== 'chart') S.hgc = null; (t.dataset.swap ? navSwap : nav)('#/hangul' + (k ? '/' + k : '')); },
+  'hgc-course': () => { db.prefs.hgSide = 'l'; save(); quitTo('#/hangul', h => h === '#/hangul' || h === '#/hangul/lessons'); }, 'hgc-home': () => goBack('#/'), 'hgc-decks': () => nav('#/'),
   'hgc-side': t => hgcSideSet(t.dataset.s), 'hgc-down': () => { db.prefs.hgcDown = Date.now(); save(); LOG.add('hgc-down'); haptic(12); render(); },
-  'hgc-quit': () => { S.hgc = null; goBack('#/hangul'); },
+  'hgc-quit': () => { S.hgc = null; quitTo('#/hangul', hangulHome); },
   'hgc-redraw': t => hgcAct('redraw', t), 'hgc-m': t => hgcAct('m', t), 'hgc-next': () => hgcAct('next'), 'hgc-play': () => hgcAct('play'), 'hgc-ans': t => hgcAct('ans', t), 'hgc-key': t => hgcAct('key', t), 'hgc-goon': () => hgcAct('goon'), 'hgc-showme': () => hgcAct('showme'), 'hgc-fcheck': () => hgcAct('fcheck'), 'hgc-fshow': () => hgcAct('fshow'), 'hgc-fundo': () => hgcAct('fundo'), 'hgc-fclear': () => hgcAct('fclear'), 'hgc-mute': () => hgcAct('mute'),
   'lib-lv': t => {   // 3.45.143: the tabs and the list change in place; a full render() faded the whole page in again, like a reload
     db.prefs.libLv = +t.dataset.b || 0; save(); LOG.add('lib-level', { b: db.prefs.libLv });
