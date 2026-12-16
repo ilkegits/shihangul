@@ -10292,8 +10292,8 @@ function hgcAct(k, t) {
   if (k === 'm') { const M = G.m, s = t.dataset.s, h = t.dataset.h; M.bad = null; M.hop = null; G.calm = true;
     if (s === 'L') sayZh(h);
     if (!M.sel || M.sel.s === s) { M.sel = { s, h }; haptic(10); return hgcPaint(); }
-    if (M.sel.h === h) { M.ok[h] = 1; M.hop = h; M.sel = null; pairBuzz();   // 0.1.43: a right pair buzzes and hops
-      if (Object.keys(M.ok).length === q.opts.length) { G.ans = M.miss ? 'slip' : 'match'; if (!M.miss && G.qi >= 0) G.right++; chime(); }
+    if (M.sel.h === h) { M.ok[h] = 1; M.hop = h; M.sel = null; pairBuzz(); chime();   // 0.1.43: a right pair buzzes and hops; 0.1.49 (ilkem): and chimes, each pair, not only at the end
+      if (Object.keys(M.ok).length === q.opts.length) { G.ans = M.miss ? 'slip' : 'match'; if (!M.miss && G.qi >= 0) G.right++; }   // the last pair's own chime is the end one
     } else { M.miss++; M.bad = s === 'L' ? [h, M.sel.h] : [M.sel.h, h]; M.sel = null; buzz(); haptic([45, 40, 45]);
       setTimeout(() => { if (S.hgc === G && G.m === M && M.bad) { M.bad = null; hgcPaint(); } }, 650); }
     return hgcPaint(); }
@@ -19418,7 +19418,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.48';
+const APP_VERSION = '0.1.49';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
