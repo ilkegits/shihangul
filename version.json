@@ -1,1 +1,1 @@
-{"version": "0.1.51", "notes": "Writing: a thumb that runs a little past the end of the last stroke no longer loses the letter, and the green triangle that flashed when a letter was finished is gone."}
+{"version": "0.1.52", "notes": "Writing letters are cut again from the rounded font's smooth outline: no pixel steps on the edges, and every place two strokes meet is a straight cut (ㄷ, ㄹ, ㅁ, ㅂ corners, the ㅏ tick, ㅗ and ㅜ under their bar)."}
