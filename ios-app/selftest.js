@@ -1,4 +1,4 @@
-/* Runs only in the simulator check (SHI_SELFTEST=1). Prints "SELFTEST {...}" lines, and "SHOT name" when a page is
+/* Runs only in the simulator and emulator checks (SHI_SELFTEST=1). Prints "SELFTEST {...}" lines, and "SHOT name" when a page is
    ready for its screenshot. tools: .github/workflows/ios.yml and android.yml read both from the app's console. On Android
    it also prints "ADB back", "ADB link" and "ADB tap x y scale": android.sh then presses Back, opens the sign-in return
    address, or taps the page there; and "ADB widget-add", "ADB home name", "ADB home-record name seconds", "ADB widget-scratch" and "ADB widget-tap" (with a widget's name,
@@ -16,7 +16,7 @@
 
   await check('native', () => must(NAT && isInstalled(), 'no native part'));
   await check('systemPlugin', () => must(Capacitor.isPluginAvailable('System'), 'not registered'));
-  if (!AND) await check('store', async () => {   // StoreKit answers (an empty list until Plus is on sale in App Store Connect)
+  if (NAT.products) await check('store', async () => {   // StoreKit answers; only once Plus is sold on iPhone (native.js, PLUS)
     const list = await within(NAT.products(PLUS_IDS), 40000, 'no answer'), ids = await within(NAT.owned(), 40000, 'no answer');
     return must(Array.isArray(list) && Array.isArray(ids), 'not lists') && { products: list.map(p => `${p.id} ${p.price} trial ${p.trial}`), owned: ids };
   });
@@ -37,13 +37,19 @@
   await check('loadedFromInternet', () => [...new Set(performance.getEntriesByType('resource').map(e => new URL(e.name)).filter(u => u.protocol.startsWith('http')).map(u => u.host))]);
 
   await shot('1-first-run');
+  // the welcome pages' widget page: Android's button asks the home screen to add the widget; an iPhone app can't, so its
+  // button says how to add one, and its streak widget is drawn as the square it is there
+  await shot('1b-widget-page', async () => { obGo('widget'); await wait(5500); await check('widgetPage', async () => { const b = document.querySelector('#ob .ob-dock .btn-seal'), s = document.querySelector('#wgSs'), im = s?.querySelector('img');
+    for (let i = 0; i < 30 && !im?.naturalWidth; i++) await wait(500);   // the picture is drawn with the app's fonts: a slow emulator needs a moment
+    return must(OB_STEPS[S.ob.i] === 'widget' && b?.dataset.ob === (AND ? 'widget-add' : 'widget-how') && im?.naturalWidth > 0 && s.classList.contains('sq') === !AND && (im.naturalWidth === im.naturalHeight) === !AND,
+      'the widget page is wrong: button ' + b?.dataset.ob + ', streak picture ' + im?.naturalWidth + 'x' + im?.naturalHeight); }); });
   // no accounts in ShiHangul yet (ACCOUNTS = false): past the welcome pages as a learner who has finished them
   await shot('3-home', async () => {
     db.prefs.ob = { done: Date.now(), level: 2 }; db.prefs.ob2Seen = 1; S.ob = null; document.querySelector('#ob')?.remove();
     await loadHsk(); save(); render(); await wait(1200);
     await check('home', () => must(!document.querySelector('#ob') && !document.querySelector('#app').inert && location.hash.startsWith('#/'), 'the welcome pages are still up'));
   });
-  await shot('4-menu', async () => { settingsSheet(); await wait(600); await check('menu', () => must(!document.querySelector('#sDev,#sLog,#sUpd,#sInst') && !!document.getElementById('sRest') === !AND && ['sHelp', 'sRep', 'sPriv'].every(id => document.getElementById(id)) && !document.getElementById('sDel'), 'wrong rows')); });
+  await shot('4-menu', async () => { settingsSheet(); await wait(600); await check('menu', () => must(!document.querySelector('#sDev,#sLog,#sUpd,#sInst') && !!document.getElementById('sRest') === !!NAT.restore && ['sHelp', 'sRep', 'sPriv'].every(id => document.getElementById(id)) && !document.getElementById('sDel'), 'wrong rows')); });
   await shot('4b-delete', async () => { closeSheet(); await wait(700); deleteSheet(); });
   await shot('4c-report', async () => { closeSheet(); await wait(700); reportSheet(); });
   await shot('4d-story', async () => { closeSheet(); await wait(700); nav('#/read'); await wait(1500); document.querySelector('[data-act="read-start"]')?.click(); });
@@ -135,6 +141,72 @@
     });
     await shot('7-web-page', async () => { await check('safari', () => { webPage('privacy.html'); return true; }); });   // last: it covers the app
   } else {
+    // the home-screen widgets on iPhone (ios/App/ShiWidgets). The simulator's home screen can't be given a widget by a
+    // script, so the widgets' own views draw what the home screen would show, from what the app handed over
+    // (WidgetPlugin.render, in test builds only), for today and for tomorrow; simulator.sh checks the system knows them
+    closeSheet(); await wait(700);
+    const W = Capacitor.Plugins.Widget, tomorrow = dayStart(Date.now(), 1) + 3600e3;
+    const word = { day: dayKey(Date.now()), h: '친구', p: '친구', e: 'friend', lv: 1, py: '', en: ['friend'] };
+    const ahead = { day: dayKey(dayStart(Date.now(), 1)), h: '물', p: '물', e: 'water', lv: 1, py: '', en: ['water'] };
+    const drawn = [], draw = async (label, which, at) => { const r = await W.render({ which, at: at || Date.now() }); drawn.push([label, r.png]); return r; };
+    const board = name => shot(name, async () => {   // the pictures drawn so far, side by side, for the screenshot
+      document.getElementById('wTest')?.remove();
+      const b = document.createElement('div'); b.id = 'wTest';
+      b.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#7d8b99;display:flex;flex-wrap:wrap;align-content:flex-start;gap:14px;padding:70px 14px;overflow:auto';
+      b.innerHTML = drawn.map(([l, png]) => `<figure style="margin:0;color:#fff;font:600 12px system-ui"><img src="data:image/png;base64,${png}" style="display:block;height:110px">${l}</figure>`).join('');
+      document.body.append(b); drawn.length = 0;
+    });
+    await check('widget', async () => {
+      must(Capacitor.isPluginAvailable('Widget') && NAT.widget && NAT.streakWidget && NAT.streakArt && !NAT.pinWidget, 'no widget part, or an Add-widget question that iPhone has not got');
+      nav('#/read'); await wait(1200);   // away from Decks, which would hand over the app's own word of the day
+      const n = await NAT.widget([{ ...word, rev: false }, { ...ahead }]);
+      must(n === 0, n + ' widgets on a new simulator’s home screen');
+      const a = await draw('gold, 친구 under it', 'word');
+      must(a.day === word.day && a.have && !a.open, 'today: ' + JSON.stringify({ day: a.day, have: a.have, open: a.open }));
+      return true;
+    });
+    await check('widgetReveal', async () => {   // a tap on the gold (RevealWord): uncovered on the widget, and the app hears it
+      await W.reveal();
+      const s = await W.seen(); must(s.h === word.h && s.day === word.day, 'not uncovered: ' + JSON.stringify(s));
+      document.dispatchEvent(new Event('visibilitychange')); for (let i = 0; i < 20 && NAT.widgetSeen?.h !== word.h; i++) await wait(250);
+      must(NAT.widgetSeen?.h === word.h, 'the app did not hear it: ' + JSON.stringify(NAT.widgetSeen));
+      const a = await draw('tapped: 친구', 'word'); must(a.open, 'still gold');
+      return true;
+    });
+    await check('widgetTomorrow', async () => {   // after midnight the next day's word is under gold again
+      const a = await draw('tomorrow: gold, 물 under it', 'word', tomorrow);
+      return must(a.day === ahead.day && a.have && !a.open, 'tomorrow: ' + JSON.stringify({ day: a.day, have: a.have, open: a.open }));
+    });
+    const t = dayStart(), week = () => [0, 1, 2, 3, 4, 5, 6].map(add => streakLook(streakAhead(add)));
+    await check('streakWidget', async () => {
+      let a = await draw('streak, nothing sent', 'streakSmall'); must(!a.own, 'a picture before any was sent');
+      db.roundFrom = 1; for (const back of [0, 1, 2]) db.days[dayKey(dayStart(t, -back))] = { decks: {}, round: 1 };   // practised today and the two days before
+      const days = week();
+      must(days[0].n === 3 && days[0].mode === 'done' && days[1].mode === 'wait' && days.length === 7, 'the week ahead is wrong: ' + days.map(d => d.n + d.mode));
+      const n = await NAT.streakWidget(days);
+      must(n === 0, n + ' streak widgets on a new simulator’s home screen');
+      a = await draw('3 days, practised', 'streakSmall'); must(a.own, 'today’s small picture missing');
+      a = await draw('3 days, practised', 'streakMedium'); must(a.own, 'today’s medium picture missing');
+      a = await draw('tomorrow: waiting', 'streakMedium', tomorrow); must(a.own && a.day === ahead.day, 'tomorrow’s picture missing');
+      return true;
+    });
+    await board('widget-1-drawn');
+    document.getElementById('wTest')?.remove();
+    await check('widgetTap', async () => {   // what a tap on the word widget does: the app opens on today's word
+      nav('#/read'); await wait(1200);
+      console.log('SIM openurl shihangul-widget://word');
+      for (let i = 0; i < 50 && !document.querySelector('.hdx'); i++) await wait(500);
+      return must(document.querySelector('.hdx') && location.hash === '#/', 'today’s word did not open, on ' + location.hash);
+    });
+    await shot('widget-2-tapped');
+    hdxClose(true); await wait(700);
+    await check('streakTap', async () => {
+      nav('#/read'); await wait(1200);
+      console.log('SIM openurl shihangul-widget://streak');
+      for (let i = 0; i < 50 && location.hash !== '#/streak'; i++) await wait(500);
+      return must(location.hash === '#/streak' && document.querySelector('.st-page'), 'the Streak page did not open, on ' + location.hash);
+    });
+    nav('#/'); await wait(700);
     await shot('6-reminder', async () => { closeSheet(); await wait(700); remindSheet(); });
     await shot('7-safari', async () => { closeSheet(); await wait(700); await check('safari', () => { webPage('privacy.html'); return true; }); });   // last but one: it covers the app
     await shot('8-notification-question', () => { remindSet(true, 19); });   // the phone's own question comes up
