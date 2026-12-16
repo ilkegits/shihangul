@@ -23,6 +23,8 @@
   await check('fonts', async () => { for (const f of ['500 20px Satoshi', '600 20px Chillax', '800 20px "Baloo 2"', '400 20px "Noto Sans KR"'])
       must((await document.fonts.load(f, f.includes('Noto') ? '한' : 'a')).length, f + ' missing'); return true; });
   await check('dictionary', async () => must((await (await fetch('dict/ko-en.tsv')).text()).length > 1e6, 'too short'));
+  // handwriting (0.1.30): the library and the stroke files are inside the app
+  await check('strokes', async () => { const n = (await (await fetch('hangul/' + '한'.codePointAt(0).toString(16) + '.json')).json()).strokes.length; return must(window.HanziWriter && n >= 5, 'no HanziWriter, or 한 has ' + n + ' strokes'); });
   await check('accountsLibrary', async () => must(typeof (await import('./vendor/supabase.js')).createClient === 'function', 'no createClient'));
   await check('vibrate', () => AND ? must(typeof navigator.vibrate === 'function', 'no') : must(navigator.vibrate([10, 20, 10]) === true, 'no'));   // Android's own: it only buzzes after a first tap
   if (AND) await check('voice', async () => {   // native.js's stand-in for speechSynthesis; whether the emulator has a Korean voice is only reported
