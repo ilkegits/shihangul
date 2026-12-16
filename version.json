@@ -1,1 +1,1 @@
-{"version": "0.1.50", "notes": "Building a block: the right or wrong answer now gives its own buzz, not just the light tap tick."}
+{"version": "0.1.51", "notes": "Writing: a thumb that runs a little past the end of the last stroke no longer loses the letter, and the green triangle that flashed when a letter was finished is gone."}

@@ -5374,7 +5374,8 @@ html.kb-up .dc-kbon,html.kb-soon .dc-kbon{bottom:16px}
 .kw-ans{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hanzi);color:var(--jade);line-height:1}
 /* 0.1.44 (ilkem, after ShiKanji 0.4.55 turned Guided kana green: "Yes, hangul too"): a letter or block finished in Guided in the Hangul
    lessons turns jade and stays, as a right Trace does (judged-ok) */
-.kw-box.lw-done .quiz svg path,.kw-box.lw-done .sk-fill *{fill:var(--jade)!important;stroke:var(--jade)!important;transition:fill .4s,stroke .4s}
+/* 0.1.51: only the letter's own strokes (they carry clip-path) turn jade; your unseen finger line must stay unseen, or it filled in as a green triangle */
+.kw-box.lw-done .quiz svg path[clip-path],.kw-box.lw-done .sk-fill .skf-ink{stroke:var(--jade)!important;transition:stroke .4s}.kw-box.lw-done .sk-fill .skf-done{fill:var(--jade)!important;transition:fill .4s}
 .kw-cap{margin:16px 0 0;text-align:center;font-size:15px;font-weight:700;color:var(--ink-2)}
 .kw-show{display:flex;align-items:center;gap:6px;margin:4px auto 0;padding:8px 12px;font-size:14.5px;font-weight:700;color:var(--kc)}
 .kw-show svg{width:17px;height:17px}
@@ -19418,7 +19419,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.50';
+const APP_VERSION = '0.1.51';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
@@ -20878,6 +20879,17 @@ function strokeFill(box, hz, s, color) {
   const fade = () => { ink.style.transition = 'opacity .2s'; ink.style.opacity = 0; const k = F.k; F.lift = setTimeout(() => { if (F.k === k && F.pid == null) setK(k); }, 220); };
   on('pointerdown', e => { if (!F.pts || F.pid != null) return; setK(F.k); F.pid = e.pointerId; follow(e, true); });
   on('pointermove', e => { if (e.pointerId === F.pid) follow(e); }, window);
+  // 0.1.51 (ilkem: "you're too sensitive when the last stroke ... goes a little bit beyond what your thumb should go to"): HanziWriter refuses
+  // a stroke that ends more than 250 units (about 6 mm on a phone) from the stroke's end, so a thumb that kept going after the tip lost a
+  // stroke that already looked filled. Once the fill has reached the end, movement farther than OVER from that end never reaches
+  // HanziWriter (it reads touchmove and mousemove on its own box; pointermove, which the fill follows, comes first)
+  const OVER = 70, past = e => {
+    if (F.pid == null || !F.pts || F.at < F.L) return;
+    const t = e.touches ? e.touches[0] : e, r = svg.getBoundingClientRect(), m = F.ref?.medians?.[F.k]; if (!t || !r.width || !m) return;
+    const [ex, ey] = m[m.length - 1], cx = ((t.clientX - r.left) * s / r.width - p) / sc, cy = 900 - ((t.clientY - r.top) * s / r.width - p) / sc;
+    if (Math.hypot(cx - ex, cy - ey) > OVER) { e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault(); }
+  };
+  ['touchmove', 'mousemove'].forEach(t => window.addEventListener(t, past, { capture: true, passive: false, signal: ac.signal }));
   const up = e => { if (e.pointerId !== F.pid) return; F.pid = null; const k = F.k; F.lift = setTimeout(() => { if (F.k === k) fade(); }, 150); };   // no verdict: it fades
   on('pointerup', up, window); on('pointercancel', up, window);
   F.show = k => { doneG.innerHTML = ''; setK(k); };
