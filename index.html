@@ -3800,7 +3800,7 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
    and fly into your coin count */
 .lxo{position:fixed;inset:0;z-index:62;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
 .lxo.out{opacity:0;transition:opacity .3s}
-.lxo-bg{position:absolute;inset:0;background:radial-gradient(120% 75% at 50% var(--cy),#3A5BB5,#1F3272 52%,#0E1634);opacity:0;transition:opacity .4s}
+.lxo-bg{position:absolute;inset:0;background:radial-gradient(120% 75% at 50% var(--cy),#8C5CEB,#4A2399 52%,#1E0E45);opacity:0;transition:opacity .4s}
 .lxo.on .lxo-bg{opacity:1}
 .lxo-fly{position:absolute;left:50%;top:var(--cy);width:0;height:0}
 .lxo-fly>.lx3p{position:absolute;left:calc(var(--W)/-2);top:calc(var(--W)*-5/7);width:var(--W);height:calc(var(--W)*10/7);perspective:1000px}
@@ -3829,7 +3829,7 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .lxo.lit .lxo-sum{opacity:1;transition:opacity .4s .3s}
 .lxo-dock{position:absolute;left:20px;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));opacity:0;transform:translateY(16px);pointer-events:none}
 .lxo.done .lxo-dock{opacity:1;transform:none;pointer-events:auto;transition:opacity .35s,transform .4s ease-out}
-.lxo-dock .btn{width:100%;height:54px;font-size:17px;background:linear-gradient(#FFE79A,#FFD15C 55%);color:#7E1D19;text-shadow:none;--edge:rgba(150,90,10,.55);--drop:rgba(60,8,4,.7)}
+.lxo-dock .btn{width:100%;height:54px;font-size:17px;background:#E255A8;color:#fff;text-shadow:none;--edge:rgba(130,28,88,.6);--drop:rgba(20,6,40,.6)}   /* ShiHangul: pink, the 복 seal's pink on the purple veil (the Chinese 利是 had gold) */
 /* moka2: the mahjong tiles from the real app (v4.15-v4.30), used by the end of a deck round */
 /* 3.45.47 carved ink (ilkem picked design 6 of 8, on the normal paper): no sunburst, stone tiles with the characters cut in, dark ink-green sides */
 .lt-row{display:flex;gap:18px;justify-content:center;margin:40px 0 0}
@@ -11918,7 +11918,7 @@ function ReadCard() {
       <div class="rc-head"><h2>Reading card</h2><span class="rc-no">No. ${no}</span></div>
       <div class="rc-tear"></div>
       <div class="rc-body">
-        <div class="rc-row">${spots}<button class="rc-prize${hot ? ' hot' : ''}" data-act="rc-open" aria-label="${ready ? 'Open your reward envelope' : `Reward envelope, ${RC_XP} XP. ${plural(left, 'more story').replace('storys', 'stories')} to open it`}">${lxFlat('noshi')}${hot ? `<span class="rc-bub">${ready ? 'Open!' : '1 more!'}</span>` : ''}</button></div>
+        <div class="rc-row">${spots}<button class="rc-prize${hot ? ' hot' : ''}" data-act="rc-open" aria-label="${ready ? 'Open your reward envelope' : `Reward envelope, ${RC_XP} XP. ${plural(left, 'more story').replace('storys', 'stories')} to open it`}">${lxFlat('bok')}${hot ? `<span class="rc-bub">${ready ? 'Open!' : '1 more!'}</span>` : ''}</button></div>
         <div class="rc-foot"><span>${say}</span><span class="rc-left">${ready ? '' : `${left} to go`}</span></div>
       </div>
     </section>
@@ -11930,7 +11930,7 @@ function rcOpen(then) {
   (db.rc.open ||= {})[st.no] = { t: Date.now(), xp: RC_XP };   // moka2: XP, not coins
   save(); LOG.add('lixi', { card: st.no, xp: RC_XP, total: xpTotal(), from: 'reading-card' });
   const el = $('.rc-prize svg'), r = el?.getBoundingClientRect(), seen = r && r.bottom > 0 && r.top < innerHeight;
-  lxShow('fu', RC_XP, seen ? el : null, () => { render(); then?.(); }, true);
+  lxShow('bok', RC_XP, seen ? el : null, () => { render(); then?.(); }, true);
 }
 /* every story you finished, newest first, once each; tap one to read it again (or to pick which time, when you read it more often) */
 function storiesSheet() {
@@ -15447,9 +15447,9 @@ function finishFlip() {
    looking to the side... I like the plum, jade and golden cloud version"; the looks are drawn in lixi-samples.html). Each unit
    takes the next look in turn. The faces are drawn in a 240 x 300 space: the front runs x 50..190, y 70..270, and the flap
    hangs from its top edge (y 70) */
-const LX_LOOKS = ['noshi'];   // ShiHangul: one look, the Japanese gift envelope (ilkem: "the red envelope ... we can also have new ideas for that")   // v4.35: Classic Fu is back as the fourth (ilkem: "u can also add the fu one in there")
+const LX_LOOKS = ['bok'];   // ShiHangul: one look, the Korean 복 envelope with a 색동 band (ilkem: Japanese and Korean versions, not the Chinese one) (ilkem: "the red envelope ... we can also have new ideas for that")   // v4.35: Classic Fu is back as the fourth (ilkem: "u can also add the fu one in there")
 const lxLook = un => LX_LOOKS[(un - 1) % LX_LOOKS.length];
-const LX_EDGE = { noshi: ['#C9CFDA', '#FFFFFF', 0, '#EEF1F6', .8], plum: ['#C42A33', '#E85A50', 0, '#A0202A', .75], clouds: ['#6E1018', '#8A1820', 1, '#5E0C12', 1.46], jade: ['#8E1218', '#A8161E', 1, '#7A0F14', 1.3], fu: ['#9A1A16', '#D23026', 0, '#8E1612', .8] };   // paper edge, gold line on it, inside colour, flap height (x the width)
+const LX_EDGE = { bok: ['#E7C3D8', '#FFF6FA', 0, '#F7E3EE', .8], noshi: ['#C9CFDA', '#FFFFFF', 0, '#EEF1F6', .8], plum: ['#C42A33', '#E85A50', 0, '#A0202A', .75], clouds: ['#6E1018', '#8A1820', 1, '#5E0C12', 1.46], jade: ['#8E1218', '#A8161E', 1, '#7A0F14', 1.3], fu: ['#9A1A16', '#D23026', 0, '#8E1612', .8] };   // paper edge, gold line on it, inside colour, flap height (x the width)
 let lxId = 0;
 function lxArt(look) {   // { defs, body, flap, inner (the flap's inside, as a path) } for one look, its gradient ids its own
   const id = 'lx' + (++lxId), X0 = 50, X1 = 190, Y0 = 70, Y1 = 270, CX = 120, R = 10, G = '#F6C445', GD = '#B9800F', GL = '#FFE9A3';
@@ -15474,6 +15474,19 @@ function lxArt(look) {   // { defs, body, flap, inner (the flap's inside, as a p
         + `<circle cx="${CX}" cy="148" r="24" fill="${RED}" stroke="#A8241C" stroke-width="2.5"/>`
         + `<text x="${CX}" y="149" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="800" fill="#fff" style="font-family:var(--mincho)">祝</text>`
         + `<path d="M103 134a20 20 0 0 1 9-8" stroke="#FF9A8E" stroke-width="3" fill="none" stroke-linecap="round"/>` };
+  }
+  if (look === 'bok') {   // ShiHangul: a soft pink paper envelope, a 색동 band (the rainbow stripes of a hanbok sleeve), a pink 복 seal on the flap and 선물 (present) below
+    const PK = '#E255A8', PKD = '#A8357A', LINE = '#D9A6C4';
+    const band = ['#E8453C', '#F6C445', '#3BAA6E', '#E255A8', '#3F6FD8'].map((c, i) => `<rect x="${X0 + 1.5}" y="${198 + i * 5.6}" width="${X1 - X0 - 3}" height="4" fill="${c}"/>`).join('');   // 색동 order, a white gap between the colours like the sleeve's sewn bands
+    return { defs: lin('b', '#FFF7FB', '#FBE4EF') + lin('f', '#FFFFFF', '#FCEEF5'), inner: vFlap(150),
+      body: body('b', LINE) + band
+        + `<path d="M${X0 + 1.5} 195H${X1 - 1.5}M${X0 + 1.5} 225.4H${X1 - 1.5}" stroke="${PKD}" stroke-width="1.2" opacity=".35"/>`
+        + `<text x="${CX}" y="256" text-anchor="middle" font-size="20" font-weight="800" fill="#3A2350" letter-spacing="3" style="font-family:var(--hanzi)">선물</text>`,
+      flap: `<path d="${vFlap(150)}" fill="url(#${id}f)" stroke="${LINE}" stroke-width="3" stroke-linejoin="round"/>`
+        + `<path d="M${X0 + 10} ${Y0 + 20}Q${CX} 172 ${X1 - 10} ${Y0 + 20}" fill="none" stroke="#F1D3E3" stroke-width="2"/>`
+        + `<circle cx="${CX}" cy="148" r="24" fill="${PK}" stroke="${PKD}" stroke-width="2.5"/><circle cx="${CX}" cy="148" r="18.5" fill="none" stroke="#FFC6E4" stroke-width="1.4"/>`
+        + `<text x="${CX}" y="149" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="800" fill="#fff" style="font-family:var(--hanzi)">복</text>`
+        + `<path d="M103 134a20 20 0 0 1 9-8" stroke="#FFB3DA" stroke-width="3" fill="none" stroke-linecap="round"/>` };
   }
   if (look === 'plum') {
     const bloom = (x, y, s, c = '#FFD6DF') => `<g transform="translate(${x} ${y}) scale(${s})">${[0, 72, 144, 216, 288].map(a => `<circle cx="${(Math.cos((a - 90) * Math.PI / 180) * 7).toFixed(2)}" cy="${(Math.sin((a - 90) * Math.PI / 180) * 7).toFixed(2)}" r="6.5" fill="${c}" stroke="#C2405E" stroke-width="1.6"/>`).join('')}<circle r="3.8" fill="${G}" stroke="${GD}" stroke-width="1.2"/></g>`;
@@ -15624,7 +15637,7 @@ function lxShow(look, n, from, done, xp) {   // moka2: xp = the envelope gives X
   const fr = $('#frame') || document.body, still = stillMotion(), fh = fr.clientHeight || innerHeight, fw = fr.clientWidth || innerWidth, f0 = fr.getBoundingClientRect();
   const W = Math.round(Math.min(140, fh * .19, fw * .34)), H = W * 10 / 7, cy = Math.round(fh * .44), top = Math.round(cy - H / 2), cz = Math.round(W * .21), th = cz * .2;
   const real = $(xp ? '.hm-xp' : '.uc-coins'), shown = !xp && real && real.offsetParent ? parseInt((real.querySelector('b')?.textContent || '').replace(/\D/g, '')) : NaN, bal0 = isFinite(shown) ? shown : xp ? Math.max(0, xpTotal() - n) : coinBal();
-  const o = document.createElement('div'); o.className = 'lxo'; o.tabIndex = -1; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', `Red envelope, ${n} ${xp ? 'XP' : 'coins'}`);
+  const o = document.createElement('div'); o.className = 'lxo'; o.tabIndex = -1; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', `Reward envelope, ${n} ${xp ? 'XP' : 'coins'}`);
   o.style.cssText = `--W:${W}px;--cy:${cy}px;--top:${top}px;--cz:${cz}px`;
   o.innerHTML = `<div class="lxo-bg"></div><div class="lxo-fly">${lx3(look)}</div><div class="lxo-flash"></div>
     <p class="lxo-tap" aria-live="polite"></p>
@@ -19402,7 +19415,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.46';
+const APP_VERSION = '0.1.47';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
@@ -19514,7 +19527,7 @@ function devSheet() {
     sh.querySelector('#devFree').onclick = () => {   // 3.45.249: switching it on starts with nothing bought and nothing used today
       db.prefs.payTest = !db.prefs.payTest; if (db.prefs.payTest) { [FAKE_KEY, FAKE_KEY + 'T', PLUS_KEY].forEach(k => localStorage.removeItem(k)); plusOwned = []; db.free = {}; }
       save(); LOG.add('dev', 'free version ' + (db.prefs.payTest ? 'on' : 'off')); closeSheet(); toast(db.prefs.payTest ? 'Free version on' : 'Free version off'); render(); };
-    sh.querySelector('#devLixi').onclick = play(function redEnvelope() { lxShow('fu', RC_XP, null, () => render(), true); });   // 3.45.59
+    sh.querySelector('#devLixi').onclick = play(function redEnvelope() { lxShow('bok', RC_XP, null, () => render(), true); });   // 3.45.59
     sh.querySelector('#devWr').onclick = play(function wrapped() { wrOpen({ y: wrSeason() || new Date().getFullYear() }); });   // 3.45.170
     sh.querySelector('#devWrDemo').onclick = play(function wrappedSample() { wrOpen({ demo: 1 }); });
     const back = () => { const X = db.hotd; delete X.off; delete X.storyOff; delete X.done; delete X.top; delete X.deck; delete X.revSunk; };
