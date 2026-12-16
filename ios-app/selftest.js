@@ -41,8 +41,9 @@
   await shot('1-first-run');
   // the welcome pages' widget page: Android's button asks the home screen to add the widget; an iPhone app can't, so its
   // button says how to add one, and its streak widget is drawn as the square it is there
-  await shot('1b-widget-page', async () => { obGo('widget'); await wait(5500); await check('widgetPage', async () => { const b = document.querySelector('#ob .ob-dock .btn-seal'), s = document.querySelector('#wgSs'), im = s?.querySelector('img');
-    for (let i = 0; i < 30 && !im?.naturalWidth; i++) await wait(500);   // the picture is drawn with the app's fonts: a slow emulator needs a moment
+  await shot('1b-widget-page', async () => { obGo('widget'); await wait(5500); await check('widgetPage', async () => { const q = s => document.querySelector(s);
+    for (let i = 0; i < 80 && !q('#wgSs img')?.naturalWidth; i++) await wait(500);   // drawn with the app's fonts: a slow simulator needs a while, and the page may be drawn again meanwhile
+    const b = q('#ob .ob-dock .btn-seal'), s = q('#wgSs'), im = s?.querySelector('img');
     return must(OB_STEPS[S.ob.i] === 'widget' && b?.dataset.ob === (AND ? 'widget-add' : 'widget-how') && im?.naturalWidth > 0 && s.classList.contains('sq') === !AND && (im.naturalWidth === im.naturalHeight) === !AND,
       'the widget page is wrong: button ' + b?.dataset.ob + ', streak picture ' + im?.naturalWidth + 'x' + im?.naturalHeight); }); });
   // no accounts in ShiHangul yet (ACCOUNTS = false): past the welcome pages as a learner who has finished them
@@ -180,6 +181,7 @@
       return must(a.day === ahead.day && a.have && !a.open, 'tomorrow: ' + JSON.stringify({ day: a.day, have: a.have, open: a.open }));
     });
     const t = dayStart(), week = () => [0, 1, 2, 3, 4, 5, 6].map(add => streakLook(streakAhead(add)));
+    const daysWas = JSON.stringify(db.days), fromWas = db.roundFrom;
     await check('streakWidget', async () => {
       await wait(1500); await NAT.streakWidget([]);   // the app sent its own week when it opened (streakWidgetSync): none, as after signing out
       let a = await draw('streak, nothing sent', 'streakSmall'); must(!a.own, 'a picture is left after none were sent');
@@ -209,6 +211,8 @@
       for (let i = 0; i < 50 && location.hash !== '#/streak'; i++) await wait(500);
       return must(location.hash === '#/streak' && document.querySelector('.st-page'), 'the Streak page did not open, on ' + location.hash);
     });
+    db.days = JSON.parse(daysWas); db.roundFrom = fromWas;   // the pretended streak goes again, and its "3 day streak!" page with it
+    document.querySelector('[data-act="mo-close"]')?.click(); await wait(700);
     nav('#/'); await wait(700);
     await shot('6-reminder', async () => { closeSheet(); await wait(700); remindSheet(); });
     await shot('7-safari', async () => { closeSheet(); await wait(700); await check('safari', () => { webPage('privacy.html'); return true; }); });   // last but one: it covers the app
