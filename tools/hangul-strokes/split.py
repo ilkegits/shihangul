@@ -6,11 +6,11 @@ from PIL import Image, ImageDraw, ImageFont
 from skimage.morphology import skeletonize
 from collections import deque
 
-FONT = 'C:/Users/ilkem/.shicards/noto-kr/NotoSansKR-500.ttf'
+FONT = 'C:/Users/ilkem/.shicards/nanum-sq-round/NanumSquareRoundB.ttf'
 R = 0.5                      # pixels per grid unit
 N = int(1024 * R)
-K = 0.98                     # font units -> grid units
-CX, CY = 465, 374            # the font's Hangul centre (font units) -> grid centre (512, 388)
+K = 0.965                    # font units -> grid units
+CX, CY = 461, 317            # the font's Hangul centre (font units) -> grid centre (512, 388)
 font = ImageFont.truetype(FONT, size=1000 * R * K)
 
 def ink(ch):
