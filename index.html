@@ -10297,7 +10297,7 @@ function hgcAct(k, t) {
     } else { M.miss++; M.bad = s === 'L' ? [h, M.sel.h] : [M.sel.h, h]; M.sel = null; buzz(); haptic([45, 40, 45]);
       setTimeout(() => { if (S.hgc === G && G.m === M && M.bad) { M.bad = null; hgcPaint(); } }, 650); }
     return hgcPaint(); }
-  if (k === 'key') { if (G.ans != null || G.bno) return; const B = G.b; B[t.dataset.w] = t.dataset.x; haptic(10); G.calm = true;
+  if (k === 'key') { if (G.ans != null || G.bno) return; const B = G.b; B[t.dataset.w] = t.dataset.x; if (!(B.c && B.v)) haptic(10); G.calm = true;   // 0.1.50: only one buzz per tap, so the tap tick must not use up the right/wrong buzz
     if (B.c && B.v) { const h = hCom(B.c, B.v); sayZh(h);
       if (h === q.h) { G.ans = h; if (!G.bmiss && G.qi >= 0) G.right++; chime(); haptic([22, 45, 34]); }
       else { G.bmiss = (G.bmiss || 0) + 1; G.bno = h; buzz(); haptic([45, 40, 45]);   // shakes, then the card clears for another try
@@ -19418,7 +19418,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.49';
+const APP_VERSION = '0.1.50';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
