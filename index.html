@@ -5452,8 +5452,9 @@ html.kb-up .dc-kbon,html.kb-soon .dc-kbon{bottom:16px}
 .hgc-mx .tqs-opts{margin-top:0}
 .hgc-tq .tqs-opt b[lang]{font-size:30px}
 .hgc-tq .tqs-opt.hsel{box-shadow:0 0 0 2.5px var(--ink-2),0 3px 0 2.5px color-mix(in srgb,var(--ink-2) 40%,#E6DFF1)}
-.hgc-tq .tqs-opt.yes{animation:qbFlip .45s cubic-bezier(.2,.8,.3,1.15) both}
-.hgc-tq .hgc-mx .tqs-opt.yes{animation:none}   /* 0.1.22 (ilkem): match pairs are not cards, so nothing turns over (each repaint replayed the turn on every matched pair) */
+/* 0.1.39 (ilkem: "if there's nothing behind ... there should not be a spinning option"): the rows (How do you say it?, match
+   pairs) show nothing new once found, so the right one only turns jade. Only cards whose back holds more turn over: the
+   listening cards and the built block, with their romaji */
 .hgc-tq .qb-card.hgc-built{width:min(176px,46vw);margin:22px auto 26px}
 .hgc-tq .qb-card.hgc-built.yes{animation:qbFlip .45s cubic-bezier(.2,.8,.3,1.15) both}
 .hgc-tq .qb-card.hgc-built.gone{opacity:.6;box-shadow:0 0 0 2px color-mix(in srgb,var(--seal) 40%,#E6DFF1)}
@@ -5463,7 +5464,7 @@ html.kb-up .dc-kbon,html.kb-soon .dc-kbon{bottom:16px}
 .hgc-tq .hgc-keys .tqs-opt.c b{color:var(--hg-c)}.hgc-tq .hgc-keys .tqs-opt.v b{color:var(--hg-v)}
 .hgc-tq .hgc-keys .tqs-opt.hsel{background:var(--paper)}
 .hgc-tq .tq-body>.hgc-keys:last-child{margin-bottom:auto}
-@media (prefers-reduced-motion:reduce){.hgc-tq .tqs-opt.yes,.hgc-tq .qb-card.hgc-built.yes{animation:none}}
+@media (prefers-reduced-motion:reduce){.hgc-tq .qb-card.hgc-built.yes{animation:none}}
 .hgc-score .xp-amt{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
 .hgc-score .xp-amt svg{width:16px;height:16px}
 .hgc-gc.vh{height:34px;color:var(--hg-v)}.hgc-gc.ch{color:var(--hg-c)}
@@ -19289,7 +19290,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.38';
+const APP_VERSION = '0.1.39';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
