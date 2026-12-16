@@ -1584,6 +1584,9 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tzg.morphing canvas{opacity:1}
 .tzg.dim{opacity:.45;transform:scale(.96)}
 .tzg.done-ok{box-shadow:0 0 0 2px var(--jade), var(--shadow-sm)}
+.tzg.w-pulse{animation:wGreen .6s cubic-bezier(.3,.7,.4,1) both}
+@keyframes wGreen{0%{transform:scale(1)}40%{transform:scale(1.035)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.tzg.w-pulse{animation:none}}
 .tzg.judged-ok{box-shadow:0 0 0 calc(4px / var(--z,1)) var(--jade), var(--shadow-sm)}   /* 3.45.165 (ilkem picked G of 8, HANZI/correct-box-options): a thicker ring in the same old jade (3.45.115), and the character turns jade */
 .tzg .ans svg path{transition:fill .5s ease-out, stroke .5s ease-out}   /* 3.45.169 (ilkem: "make the detection to wrong/correct animation on write smoother"): the character fades to green or red */
 .tzg.judged-ok .ans svg path{fill:var(--jade)!important;stroke:var(--jade)!important}
@@ -9792,14 +9795,14 @@ const HJ = {
   'ㄱ': ['M22 26 H74 V82'], 'ㄴ': ['M28 20 V74 H80'], 'ㄷ': ['M26 24 H76', 'M26 24 V76 H78'],
   'ㄹ': ['M24 18 H74 V48', 'M24 48 H74', 'M24 48 V82 H78'], 'ㅁ': ['M26 22 V80', 'M26 22 H74 V80', 'M26 80 H74'],
   'ㅂ': ['M28 18 V82', 'M72 18 V82', 'M28 48 H72', 'M28 82 H72'], 'ㅅ': ['M50 18 Q46 58 18 84', 'M49 46 Q60 68 82 84'],
-  'ㅇ': [hjO(50, 52, 28)], 'ㅈ': ['M24 24 H72 Q58 58 20 84', 'M53 52 Q63 70 82 84'],
-  'ㅊ': ['M50 6 V18', 'M24 30 H72 Q58 62 20 88', 'M53 58 Q63 74 82 88'], 'ㅋ': ['M22 24 H74 V84', 'M24 53 H72'],
+  'ㅇ': [hjO(50, 52, 28)], 'ㅈ': ['M22 24 H78', 'M50 24 Q48 58 20 84', 'M49 50 Q60 70 82 84'],
+  'ㅊ': ['M50 6 V18', 'M22 30 H78', 'M50 30 Q48 62 20 88', 'M49 56 Q60 74 82 88'], 'ㅋ': ['M22 24 H74 V84', 'M24 53 H72'],
   'ㅌ': ['M26 22 H76', 'M26 50 H74', 'M26 22 V80 H78'], 'ㅍ': ['M20 22 H80', 'M38 22 V76', 'M62 22 V76', 'M18 78 H82'],
   'ㅎ': ['M50 4 V16', 'M24 26 H76', hjO(50, 64, 19)],
   'ㄲ': ['M10 26 H42 V82', 'M56 26 H88 V82'], 'ㄸ': ['M12 24 H44', 'M12 24 V78 H46', 'M56 24 H88', 'M56 24 V78 H90'],
   'ㅃ': ['M12 18 V82', 'M42 18 V82', 'M12 48 H42', 'M12 82 H42', 'M58 18 V82', 'M88 18 V82', 'M58 48 H88', 'M58 82 H88'],
   'ㅆ': ['M30 20 Q28 58 10 84', 'M29 48 Q37 68 47 84', 'M71 20 Q69 58 52 84', 'M70 48 Q78 68 90 84'],
-  'ㅉ': ['M8 26 H44 Q38 58 8 84', 'M30 54 Q37 72 47 84', 'M54 26 H90 Q84 58 54 84', 'M76 54 Q83 72 93 84'],
+  'ㅉ': ['M8 26 H44', 'M40 26 Q36 58 8 84', 'M30 54 Q37 72 47 84', 'M54 26 H90', 'M76 26 Q72 58 54 84', 'M76 54 Q83 72 93 84'],
   'ㅣ': ['M50 12 V88'], 'ㅏ': ['M42 10 V90', 'M42 50 H70'], 'ㅓ': ['M30 50 H58', 'M58 10 V90'],
   'ㅗ': ['M50 34 V62', 'M12 64 H88'], 'ㅜ': ['M12 40 H88', 'M50 40 V72'], 'ㅡ': ['M10 50 H90'],
   'ㅑ': ['M42 10 V90', 'M42 38 H70', 'M42 62 H70'], 'ㅕ': ['M28 38 H56', 'M28 62 H56', 'M56 10 V90'],
@@ -17048,14 +17051,14 @@ const HG = (() => {
     'ㄱ': ['M22 26 H74 V82'], 'ㄴ': ['M28 20 V74 H80'], 'ㄷ': ['M26 24 H76', 'M26 24 V76 H78'],
     'ㄹ': ['M24 18 H74 V48', 'M24 48 H74', 'M24 48 V82 H78'], 'ㅁ': ['M26 22 V80', 'M26 22 H74 V80', 'M26 80 H74'],
     'ㅂ': ['M28 18 V82', 'M72 18 V82', 'M28 48 H72', 'M28 82 H72'], 'ㅅ': ['M50 18 Q46 58 18 84', 'M49 46 Q60 68 82 84'],
-    'ㅇ': [hjO(50, 52, 28)], 'ㅈ': ['M24 24 H72 Q58 58 20 84', 'M53 52 Q63 70 82 84'],
-    'ㅊ': ['M50 6 V18', 'M24 30 H72 Q58 62 20 88', 'M53 58 Q63 74 82 88'], 'ㅋ': ['M22 24 H74 V84', 'M24 53 H72'],
+    'ㅇ': [hjO(50, 52, 28)], 'ㅈ': ['M22 24 H78', 'M50 24 Q48 58 20 84', 'M49 50 Q60 70 82 84'],
+    'ㅊ': ['M50 6 V18', 'M22 30 H78', 'M50 30 Q48 62 20 88', 'M49 56 Q60 74 82 88'], 'ㅋ': ['M22 24 H74 V84', 'M24 53 H72'],
     'ㅌ': ['M26 22 H76', 'M26 50 H74', 'M26 22 V80 H78'], 'ㅍ': ['M20 22 H80', 'M38 22 V76', 'M62 22 V76', 'M18 78 H82'],
     'ㅎ': ['M50 4 V16', 'M24 26 H76', hjO(50, 64, 19)],
     'ㄲ': ['M10 26 H42 V82', 'M56 26 H88 V82'], 'ㄸ': ['M12 24 H44', 'M12 24 V78 H46', 'M56 24 H88', 'M56 24 V78 H90'],
     'ㅃ': ['M12 18 V82', 'M42 18 V82', 'M12 48 H42', 'M12 82 H42', 'M58 18 V82', 'M88 18 V82', 'M58 48 H88', 'M58 82 H88'],
     'ㅆ': ['M30 20 Q28 58 10 84', 'M29 48 Q37 68 47 84', 'M71 20 Q69 58 52 84', 'M70 48 Q78 68 90 84'],
-    'ㅉ': ['M8 26 H44 Q38 58 8 84', 'M30 54 Q37 72 47 84', 'M54 26 H90 Q84 58 54 84', 'M76 54 Q83 72 93 84'],
+    'ㅉ': ['M8 26 H44', 'M40 26 Q36 58 8 84', 'M30 54 Q37 72 47 84', 'M54 26 H90', 'M76 26 Q72 58 54 84', 'M76 54 Q83 72 93 84'],
     'ㅣ': ['M50 12 V88'], 'ㅏ': ['M42 10 V90', 'M42 50 H70'], 'ㅓ': ['M30 50 H58', 'M58 10 V90'],
     'ㅗ': ['M50 34 V62', 'M12 64 H88'], 'ㅜ': ['M12 40 H88', 'M50 40 V72'], 'ㅡ': ['M10 50 H90'],
     'ㅑ': ['M42 10 V90', 'M42 38 H70', 'M42 62 H70'], 'ㅕ': ['M28 38 H56', 'M28 62 H56', 'M56 10 V90'],
@@ -17172,7 +17175,12 @@ const HG = (() => {
    the files are cut from NanumSquare Round Bold instead of Noto Sans KR. 예 and 혹 are laid out by hand (ㅖ's ticks touch the ㅇ);
    쟀 and 톄 did not cut cleanly and keep HG's drawing, as 녜 뎨 셸 do */
 const HGK = new Set('ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎㅏㅐㅑㅒㅓㅔㅕㅖㅗㅛㅜㅠㅡㅣ가각간갇갈갉갊감갑값갓갔강갖갗같갚갛개객갠갤갬갭갯갰갱갸갹갼걀걋걍걔걘걜거걱건걷걸걺검겁것겄겅겆겉겊겋게겐겔겜겝겟겠겡겨격겪견겯결겸겹겻겼경곁계곈곌곕곗고곡곤곧골곪곬곯곰곱곳공곶과곽관괄괆괌괍괏광괘괜괠괩괬괭괴괵괸괼굄굅굇굉교굔굘굡굣구국군굳굴굵굶굻굼굽굿궁궂궈궉권궐궜궝궤궷귀귁귄귈귐귑귓규균귤그극근귿글긁금급긋긍긔기긱긴긷길긺김깁깃깅깆깊까깍깎깐깔깖깜깝깟깠깡깥깨깩깬깰깸깹깻깼깽꺄꺅꺌꺼꺽꺾껀껄껌껍껏껐껑께껙껜껨껫껭껴껸껼꼇꼈꼍꼐꼬꼭꼰꼲꼴꼼꼽꼿꽁꽂꽃꽈꽉꽐꽜꽝꽤꽥꽹꾀꾄꾈꾐꾑꾕꾜꾸꾹꾼꿀꿇꿈꿉꿋꿍꿎꿔꿜꿨꿩꿰꿱꿴꿸뀀뀁뀄뀌뀐뀔뀜뀝뀨끄끅끈끊끌끎끓끔끕끗끙끝끼끽낀낄낌낍낏낑나낙낚난낟날낡낢남납낫났낭낮낯낱낳내낵낸낼냄냅냇냈냉냐냑냔냘냠냥너넉넋넌널넒넓넘넙넛넜넝넣네넥넨넬넴넵넷넸넹녀녁년녈념녑녔녕녘녠노녹논놀놂놈놉놋농높놓놔놘놜놨뇌뇐뇔뇜뇝뇟뇨뇩뇬뇰뇹뇻뇽누눅눈눋눌눔눕눗눙눠눴눼뉘뉜뉠뉨뉩뉴뉵뉼늄늅늉느늑는늘늙늚늠늡늣능늦늪늬늰늴니닉닌닐닒님닙닛닝닢다닥닦단닫달닭닮닯닳담답닷닸당닺닻닿대댁댄댈댐댑댓댔댕댜더덕덖던덛덜덞덟덤덥덧덩덫덮데덱덴델뎀뎁뎃뎄뎅뎌뎐뎔뎠뎡뎬도독돈돋돌돎돐돔돕돗동돛돝돠돤돨돼됐되된될됨됩됫됴두둑둔둘둠둡둣둥둬뒀뒈뒝뒤뒨뒬뒵뒷뒹듀듄듈듐듕드득든듣들듦듬듭듯등듸디딕딘딛딜딤딥딧딨딩딪따딱딴딸땀땁땃땄땅땋때땍땐땔땜땝땟땠땡떠떡떤떨떪떫떰떱떳떴떵떻떼떽뗀뗄뗌뗍뗏뗐뗑뗘뗬또똑똔똘똥똬똴뙈뙤뙨뚜뚝뚠뚤뚫뚬뚱뛔뛰뛴뛸뜀뜁뜅뜨뜩뜬뜯뜰뜸뜹뜻띄띈띌띔띕띠띤띨띰띱띳띵라락란랄람랍랏랐랑랒랖랗래랙랜랠램랩랫랬랭랴략랸럇량러럭런럴럼럽럿렀렁렇레렉렌렐렘렙렛렝려력련렬렴렵렷렸령례롄롑롓로록론롤롬롭롯롱롸롼뢍뢨뢰뢴뢸룀룁룃룅료룐룔룝룟룡루룩룬룰룸룹룻룽뤄뤘뤠뤼뤽륀륄륌륏륑류륙륜률륨륩륫륭르륵른를름릅릇릉릊릍릎리릭린릴림립릿링마막만많맏말맑맒맘맙맛망맞맡맣매맥맨맬맴맵맷맸맹맺먀먁먈먕머먹먼멀멂멈멉멋멍멎멓메멕멘멜멤멥멧멨멩며멱면멸몃몄명몇몌모목몫몬몰몲몸몹못몽뫄뫈뫘뫙뫼묀묄묍묏묑묘묜묠묩묫무묵묶문묻물묽묾뭄뭅뭇뭉뭍뭏뭐뭔뭘뭡뭣뭬뮈뮌뮐뮤뮨뮬뮴뮷므믄믈믐믓미믹민믿밀밂밈밉밋밌밍및밑바박밖밗반받발밝밞밟밤밥밧방밭배백밴밸뱀뱁뱃뱄뱅뱉뱌뱍뱐뱝버벅번벋벌벎범법벗벙벚베벡벤벧벨벰벱벳벴벵벼벽변별볍볏볐병볕볘볜보복볶본볼봄봅봇봉봐봔봤봬뵀뵈뵉뵌뵐뵘뵙뵤뵨부북분붇불붉붊붐붑붓붕붙붚붜붤붰붸뷔뷕뷘뷜뷩뷰뷴뷸븀븃븅브븍븐블븜븝븟비빅빈빌빎빔빕빗빙빚빛빠빡빤빨빪빰빱빳빴빵빻빼빽뺀뺄뺌뺍뺏뺐뺑뺘뺙뺨뻐뻑뻔뻗뻘뻠뻣뻤뻥뻬뼁뼈뼉뼘뼙뼛뼜뼝뽀뽁뽄뽈뽐뽑뽕뾔뾰뿅뿌뿍뿐뿔뿜뿟뿡쀼쁑쁘쁜쁠쁨쁩삐삑삔삘삠삡삣삥사삭삯산삳살삵삶삼삽삿샀상샅새색샌샐샘샙샛샜생샤샥샨샬샴샵샷샹섀섄섈섐섕서석섞섟선섣설섦섧섬섭섯섰성섶세섹센셀셈셉셋셌셍셔셕션셜셤셥셧셨셩셰셴솅소속솎손솔솖솜솝솟송솥솨솩솬솰솽쇄쇈쇌쇔쇗쇘쇠쇤쇨쇰쇱쇳쇼쇽숀숄숌숍숏숑수숙순숟술숨숩숫숭숯숱숲숴쉈쉐쉑쉔쉘쉠쉥쉬쉭쉰쉴쉼쉽쉿슁슈슉슐슘슛슝스슥슨슬슭슴습슷승시식신싣실싫심십싯싱싶싸싹싻싼쌀쌈쌉쌌쌍쌓쌔쌕쌘쌜쌤쌥쌨쌩썅써썩썬썰썲썸썹썼썽쎄쎈쎌쏀쏘쏙쏜쏟쏠쏢쏨쏩쏭쏴쏵쏸쐈쐐쐤쐬쐰쐴쐼쐽쑈쑤쑥쑨쑬쑴쑵쑹쒀쒔쒜쒸쒼쓩쓰쓱쓴쓸쓺쓿씀씁씌씐씔씜씨씩씬씰씸씹씻씽아악안앉않알앍앎앓암압앗았앙앝앞애액앤앨앰앱앳앴앵야약얀얄얇얌얍얏양얕얗얘얜얠얩어억언얹얻얼얽얾엄업없엇었엉엊엌엎에엑엔엘엠엡엣엥여역엮연열엶엷염엽엾엿였영옅옆옇예옌옐옘옙옛옜오옥온올옭옮옰옳옴옵옷옹옻와왁완왈왐왑왓왔왕왜왝왠왬왯왱외왹왼욀욈욉욋욍요욕욘욜욤욥욧용우욱운울욹욺움웁웃웅워웍원월웜웝웠웡웨웩웬웰웸웹웽위윅윈윌윔윕윗윙유육윤율윰윱윳융윷으윽은을읊음읍읏응읒읓읔읕읖읗의읜읠읨읫이익인일읽읾잃임입잇있잉잊잎자작잔잖잗잘잚잠잡잣잤장잦재잭잰잴잼잽잿쟁쟈쟉쟌쟎쟐쟘쟝쟤쟨쟬저적전절젊점접젓정젖제젝젠젤젬젭젯젱져젼졀졈졉졌졍졔조족존졸졺좀좁좃종좆좇좋좌좍좔좝좟좡좨좼좽죄죈죌죔죕죗죙죠죡죤죵주죽준줄줅줆줌줍줏중줘줬줴쥐쥑쥔쥘쥠쥡쥣쥬쥰쥴쥼즈즉즌즐즘즙즛증지직진짇질짊짐집짓징짖짙짚짜짝짠짢짤짧짬짭짯짰짱째짹짼쨀쨈쨉쨋쨌쨍쨔쨘쨩쩌쩍쩐쩔쩜쩝쩟쩠쩡쩨쩽쪄쪘쪼쪽쫀쫄쫌쫍쫏쫑쫓쫘쫙쫠쫬쫴쬈쬐쬔쬘쬠쬡쭁쭈쭉쭌쭐쭘쭙쭝쭤쭸쭹쮜쮸쯔쯤쯧쯩찌찍찐찔찜찝찡찢찧차착찬찮찰참찹찻찼창찾채책챈챌챔챕챗챘챙챠챤챦챨챰챵처척천철첨첩첫첬청체첵첸첼쳄쳅쳇쳉쳐쳔쳤쳬쳰촁초촉촌촐촘촙촛총촤촨촬촹최쵠쵤쵬쵭쵯쵱쵸춈추축춘출춤춥춧충춰췄췌췐취췬췰췸췹췻췽츄츈츌츔츙츠측츤츨츰츱츳층치칙친칟칠칡침칩칫칭카칵칸칼캄캅캇캉캐캑캔캘캠캡캣캤캥캬캭컁커컥컨컫컬컴컵컷컸컹케켁켄켈켐켑켓켕켜켠켤켬켭켯켰켱켸코콕콘콜콤콥콧콩콰콱콴콸쾀쾅쾌쾡쾨쾰쿄쿠쿡쿤쿨쿰쿱쿳쿵쿼퀀퀄퀑퀘퀭퀴퀵퀸퀼큄큅큇큉큐큔큘큠크큭큰클큼큽킁키킥킨킬킴킵킷킹타탁탄탈탉탐탑탓탔탕태택탠탤탬탭탯탰탱탸턍터턱턴털턺텀텁텃텄텅테텍텐텔템텝텟텡텨텬텼톈토톡톤톨톰톱톳통톺톼퇀퇘퇴퇸툇툉툐투툭툰툴툼툽툿퉁퉈퉜퉤튀튁튄튈튐튑튕튜튠튤튬튱트특튼튿틀틂틈틉틋틔틘틜틤틥티틱틴틸팀팁팃팅파팍팎판팔팖팜팝팟팠팡팥패팩팬팰팸팹팻팼팽퍄퍅퍼퍽펀펄펌펍펏펐펑페펙펜펠펨펩펫펭펴편펼폄폅폈평폐폘폡폣포폭폰폴폼폽폿퐁퐈퐝푀푄표푠푤푭푯푸푹푼푿풀풂품풉풋풍풔풩퓌퓐퓔퓜퓟퓨퓬퓰퓸퓻퓽프픈플픔픕픗피픽핀필핌핍핏핑하학한할핥함합핫항해핵핸핼햄햅햇했행햐향허헉헌헐헒험헙헛헝헤헥헨헬헴헵헷헹혀혁현혈혐협혓혔형혜혠혤혭호혹혼홀홅홈홉홋홍홑화확환활홧황홰홱홴횃횅회획횐횔횝횟횡효횬횰횹횻후훅훈훌훑훔훗훙훠훤훨훰훵훼훽휀휄휑휘휙휜휠휨휩휫휭휴휵휸휼흄흇흉흐흑흔흖흗흘흙흠흡흣흥흩희흰흴흼흽힁히힉힌힐힘힙힛힝');
-const loadRef = ch => { if (HG.isHangul(ch)) { if (HGK.has(ch)) { if (!refCache.has(ch)) refCache.set(ch, fetch(`hangul/${ch.codePointAt(0).toString(16)}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => HG.ref(ch))); return refCache.get(ch); } const r = HG.ref(ch); if (r) return Promise.resolve(r); } if (!refCache.has(ch)) refCache.set(ch, fetch(strokeUrl(ch)).then(r => { if (!r.ok) throw new Error('no strokes for ' + ch); return r.json(); }).catch(e => { refCache.delete(ch); throw e; })); return refCache.get(ch); };
+/* 0.1.53: a centre point at least every 60 units. HanziWriter measures your stroke against a stroke's points, not the line between them,
+   so a long bar kept as its two ends (ㅜ's and ㅡ's bar, a long ㅣ) refused a perfect stroke: from the middle, both ends are far away */
+const medDense = r => !r?.medians ? r : { ...r, medians: r.medians.map(m => { if (m.length > 4 && Math.hypot(m[0][0] - m[m.length - 1][0], m[0][1] - m[m.length - 1][1]) < 2) return m;
+  const o = [m[0]]; for (let i = 1; i < m.length; i++) { const [ax, ay] = m[i - 1], [bx, by] = m[i], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 60));
+    for (let j = 1; j <= n; j++) o.push([Math.round(ax + (bx - ax) * j / n), Math.round(ay + (by - ay) * j / n)]); } return o; }) };
+const loadRef = ch => { if (HG.isHangul(ch)) { if (HGK.has(ch)) { if (!refCache.has(ch)) refCache.set(ch, fetch(`hangul/${ch.codePointAt(0).toString(16)}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => HG.ref(ch)).then(medDense)); return refCache.get(ch); } const r = medDense(HG.ref(ch)); if (r) return Promise.resolve(r); } if (!refCache.has(ch)) refCache.set(ch, fetch(strokeUrl(ch)).then(r => { if (!r.ok) throw new Error('no strokes for ' + ch); return r.json(); }).catch(e => { refCache.delete(ch); throw e; })); return refCache.get(ch); };
 async function judgeChar(ch, strokes, s, read = null, until = Infinity) {   // read: the box's reading (readBox), until: Check's deadline
   if (!strokes.length) return { ok: false, empty: true, shape: null, rank: -1, cands: [] };
   const [ref0, cands0] = await Promise.all([
@@ -17395,11 +17403,14 @@ function initGuided(boxes, chars, s) {
     // 3.45.203 (ilkem: "make it even more opaque ... i dont wanna see my own brush"): a darker trace, and your pen line stays invisible; each right stroke still fills in
     // 3.45.232 (ilkem: "make it even more opaque" = more see-through): the trace is lighter, #C2B092 to #DDD3C1; 3.45.233 ("even more opaque") #E8E1D4
     strokeColor: css('--ink'), outlineColor: '#E9E3F3', drawingColor: 'rgba(0,0,0,0)', highlightColor: css('--seal'),
-    drawingWidth: freeInkW(s), showHintAfterMisses: 3, highlightOnComplete: true, highlightCompleteColor: css('--jade'),
+    drawingWidth: freeInkW(s), showHintAfterMisses: 3, highlightOnComplete: false,   // 0.1.53: no jade flash per box; the whole word turns jade together (finishGuided)
     onLoadCharDataError: () => { box.querySelector('.quiz').innerHTML = `<span class="ans-fallback">${chars[i]}</span>`; },
   })));
   boxes.forEach((b, j) => b.classList.toggle('dim', j > 0));
   W.gChars = chars; W.gS = s;
+  if (W.guidedDone && !W.gaveUp) {   // drawn again after the word was written: it stays jade
+    W.writers.forEach(w => { w.updateColor('strokeColor', css('--jade'), { duration: 0 }); w.showCharacter({ duration: 0 }); w.hideOutline({ duration: 0 }); });
+    boxes.forEach(b => { b.classList.remove('dim'); b.classList.add('done-ok', 'w-green'); }); return; }
   startQuiz(0);
 }
 function startQuiz(i) {
@@ -17421,8 +17432,12 @@ function startQuiz(i) {
 }
 function finishGuided(gaveUp) {
   const W = S.write, d = curDeck(), c = cardById(d, W.order[W.i]);
-  W.guidedDone = true; W.gaveUp = !!gaveUp; pgAll(); pgDots(); W.arrow?.done(); if (gaveUp) { W.fill?.done(); W.fill = null; }
-  if (!gaveUp) { W.sounded = true; chime(); }
+  W.guidedDone = true; W.gaveUp = !!gaveUp; pgAll(); pgDots(); W.arrow?.done(); W.fill?.done(); W.fill = null;
+  if (!gaveUp) { W.sounded = true; chime();
+    // 0.1.53 (ilkem: "I want all the characters which have been involved to blink green. And not once, it should stay green, because you
+    // wrote it correctly"): every box's letter turns jade at once, with one soft pulse, and stays jade
+    W.writers.forEach(w => w.updateColor('strokeColor', css('--jade'), { duration: 350 }));
+    $$('#grid .tzg').forEach(b => { b.classList.add('w-green'); b.classList.remove('w-pulse'); void b.offsetWidth; b.classList.add('w-pulse'); }); }
   LOG.add('write-guided', { hz: c.hanzi, mistakes: W.mistakes, gave_up: gaveUp ? true : undefined, took: Math.round((Date.now() - W.shownAt) / 1000) + 's' });
   $$('#grid .tzg').forEach(b => b.classList.remove('dim'));
   $('#wprompt').innerHTML = promptHtml(c);
@@ -19419,7 +19434,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.52';
+const APP_VERSION = '0.1.53';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
@@ -20813,6 +20828,14 @@ const skSmooth = P => {   // a smooth line through the stroke's centre points; 0
   }
   return d;
 };
+/* a closed stroke (ㅇ's ring, ㅎ's ring): its centre line ends where it starts */
+const skRing = m => !!m && m.length > 4 && Math.hypot(m[0][0] - m[m.length - 1][0], m[0][1] - m[m.length - 1][1]) < 2;
+/* every writer remembers its box (strokeFill reads its quiz to accept a ring) */
+if (window.HanziWriter && !HanziWriter.create._box) {
+  const c0 = HanziWriter.create;
+  HanziWriter.create = function (el, ...a) { const w = c0.call(this, el, ...a); if (el && typeof el === 'object') el._hw = w; return w; };
+  HanziWriter.create._box = 1;
+}
 function strokeArrow(box, hz, s) {
   box.querySelector(':scope > .sk-arrow')?.remove();
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
@@ -20824,6 +20847,11 @@ function strokeArrow(box, hz, s) {
     const m = A.on && svg.isConnected && A.ref?.medians[A.k]; if (!m) return;
     const p = Math.round(s * .09), sc = (s - 2 * p) / 1024, f = v => v.toFixed(1);
     const path = document.createElementNS(NS, 'path'); path.setAttribute('d', skSmooth(m.map(([x, y]) => [p + x * sc, p + (900 - y) * sc]))); svg.appendChild(path);
+    if (skRing(m)) {   // 0.1.53 (ilkem: "for the circles ... don't have a starting point, because anywhere could be a starting point"): ㅇ's ring is a closed dashed loop, no head
+      const L = path.getTotalLength(), pts = [];
+      for (let t = 0; t <= L; t += 1.5) { const q = path.getPointAtLength(t); pts.push(`${f(q.x)} ${f(q.y)}`); }
+      svg.innerHTML = `<path class="sk-line" d="M${pts.join('L')}Z"/>`; return;
+    }
     const L = path.getTotalLength(), head = Math.max(5, s * .03), t0 = Math.min(L * .08, s * .02), pts = [];
     for (let t = t0; t <= L - head * .4; t += 1.5) { const q = path.getPointAtLength(t); pts.push(`${f(q.x)} ${f(q.y)}`); }
     const e = path.getPointAtLength(L), b = path.getPointAtLength(Math.max(0, L - head)), ang = Math.atan2(e.y - b.y, e.x - b.x);
@@ -20858,7 +20886,14 @@ function strokeFill(box, hz, s, color) {
   const paint = () => ink.setAttribute('stroke-dashoffset', F.at < 0 ? F.L + 1 : Math.max(0, F.L - F.at));
   const setK = k => {
     F.k = k; F.at = -1; F.pid = null; clearTimeout(F.lift); ink.style.transition = 'none'; ink.style.opacity = 1;
-    const m = k >= 0 && F.ref?.medians?.[k]; F.pts = null; if (!m) { ink.removeAttribute('d'); return; }
+    const m = k >= 0 && F.ref?.medians?.[k]; F.pts = null; F.ring = null; if (!m) { ink.removeAttribute('d'); return; }
+    if (skRing(m)) {   // a ring: no start of its own; the fill starts where the finger goes down and runs the way it goes
+      const R = [], RA = []; let t = 0;
+      for (let i = 0; i < m.length - 1; i++) { const [ax, ay] = m[i], [bx, by] = m[i + 1], d = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.ceil(d / 8));
+        for (let j = 0; j < n; j++) { R.push([ax + (bx - ax) * j / n, ay + (by - ay) * j / n]); RA.push(t + d * j / n); } t += d; }
+      F.ring = { R, RA, C: t, s0: 0, last: 0, acc: 0, dir: 0, ok: false }; F.pts = R; F.arc = RA; F.L = t;
+      clip.setAttribute('d', F.ref.strokes[k]); ink.removeAttribute('d'); paint(); return;
+    }
     const a = m[0], b = m[Math.min(1, m.length - 1)], y = m[m.length - 1], z = m[Math.max(0, m.length - 2)];
     const u = (q, r) => { const l = Math.hypot(q[0] - r[0], q[1] - r[1]) || 1; return [(q[0] - r[0]) / l, (q[1] - r[1]) / l]; };
     const ua = u(a, b), uz = u(y, z), line = [[a[0] + ua[0] * RUN, a[1] + ua[1] * RUN], ...m, [y[0] + uz[0] * RUN, y[1] + uz[1] * RUN]];
@@ -20872,9 +20907,35 @@ function strokeFill(box, hz, s, color) {
   const follow = (e, first) => {   // the point of the stroke nearest the finger, looking only a little behind and ahead, so a loop never jumps
     if (!F.pts) return; const r = svg.getBoundingClientRect(); if (!r.width) return;
     const cx = ((e.clientX - r.left) * s / r.width - p) / sc, cy = 900 - ((e.clientY - r.top) * s / r.width - p) / sc;
+    if (F.ring) return ringFollow(cx, cy, first);
     const lo = first ? 0 : F.at - 200, hi = first ? RUN + 260 : F.at + 260; let best = -1, bd = 280 * 280;
     for (let i = 0; i < F.pts.length; i++) { if (F.arc[i] < lo || F.arc[i] > hi) continue; const dx = F.pts[i][0] - cx, dy = F.pts[i][1] - cy, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } }
     if (best < 0) return; F.at = F.arc[best] >= F.L - RUN - 12 ? F.L : F.arc[best]; paint();
+  };
+  // 0.1.53 (ilkem: "for the circles ... don't have a starting point, because anywhere could be a starting point. As soon as you complete
+  // the circle to like 95%, it should already tick it"): on a ring the fill starts at the point nearest where the finger went down, runs
+  // the way the finger first goes (either way round), and at 95% of the ring the stroke counts as written, before the finger lifts
+  const ringFollow = (cx, cy, first) => {
+    const G = F.ring, { R, RA, C } = G, wd = (a, b) => ((a - b) % C + 1.5 * C) % C - C / 2;
+    const start = first || G.wait; let best = -1, bd = 280 * 280;
+    for (let i = 0; i < R.length; i++) { if (!start && Math.abs(wd(RA[i], G.last)) > 260) continue; const dx = R[i][0] - cx, dy = R[i][1] - cy, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } }
+    if (best < 0) { if (first) G.wait = true; return; }
+    const a = RA[best];
+    if (start) { Object.assign(G, { s0: a, last: a, acc: 0, dir: 0, ok: false, wait: false }); F.at = -1; paint(); return; }
+    const dl = wd(a, G.last); G.last = a;
+    if (!G.dir) {
+      G.acc += dl; if (Math.abs(G.acc) < 30) return;
+      G.dir = Math.sign(G.acc); F.at = Math.abs(G.acc);
+      const pos = u => { u = ((u % C) + C) % C; let i = 0; while (i < RA.length - 1 && RA[i + 1] <= u) i++;
+        const q = R[i], w = R[(i + 1) % R.length], e = (i + 1 < RA.length ? RA[i + 1] : C) - RA[i], f = e ? (u - RA[i]) / e : 0; return [q[0] + (w[0] - q[0]) * f, q[1] + (w[1] - q[1]) * f]; };
+      const pts = []; for (let t = 0; t <= C; t += 8) pts.push(pos(G.s0 + G.dir * t)); pts.push(pos(G.s0 + G.dir * C));
+      ink.setAttribute('d', 'M' + pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L')); ink.setAttribute('stroke-dasharray', `${C} ${C + 10}`);
+    } else F.at = Math.max(0, Math.min(C, F.at + G.dir * dl));
+    if (F.at < .95 * C) return paint();
+    F.at = F.L; paint();
+    if (G.ok) return; G.ok = true;
+    const q = box.querySelector('.quiz')?._hw?._quiz;   // HanziWriter's own quiz takes it as a right stroke (it would judge the ring by its one start)
+    if (q && q._userStroke && q._currentStrokeIndex === F.k && q._handleSuccess) { q._handleSuccess({ isStrokeBackwards: false }); q._userStroke = undefined; }
   };
   const fade = () => { ink.style.transition = 'opacity .2s'; ink.style.opacity = 0; const k = F.k; F.lift = setTimeout(() => { if (F.k === k && F.pid == null) setK(k); }, 220); };
   on('pointerdown', e => { if (!F.pts || F.pid != null) return; setK(F.k); F.pid = e.pointerId; follow(e, true); });

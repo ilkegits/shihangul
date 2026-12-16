@@ -380,6 +380,55 @@ def outlines1(G, meds, h):
                     Z = disk.intersection(half); U = unary_union([fin[a], fin[b]])
                     fin[a] = ST.area_only(unary_union([fin[a].difference(disk), U.intersection(Z)]))
                     fin[b] = ST.area_only(unary_union([fin[b].difference(disk), U.intersection(disk).difference(Z)]))
+    # 0.1.53, branches (ilkem: ㅅ's first stroke "kinda merges into the second ... I want it to be clearer to be part of the
+    # first stroke"): where a stroke starts or ends on another stroke's body (ㅅ's right leg on its left one, ㅈ's legs under the
+    # bar, ㅏ's tick), the stroke running through keeps its whole pen shape (the font's even line round its centre line) and the
+    # branch starts at its edge. The fillet in the crotch goes with the branch.
+    for b in range(n):
+        Pb, cb, (fsb, feb) = raw_meds[b]
+        if cb or len(Pb) < 2: continue
+        for side, (E, free) in enumerate(((Pb[0], fsb), (Pb[-1], feb))):
+            if free or fin[b].is_empty: continue
+            Ept = Point(*E); best = None
+            for a in range(n):
+                if a == b or fin[a].is_empty: continue
+                Pa, ca, _ = raw_meds[a]
+                if len(Pa) < 2: continue
+                la = LineString(Pa)
+                if la.distance(Ept) > 0.6 * h: continue
+                if not ca and min(np.hypot(*(np.asarray(Pa[0]) - E)), np.hypot(*(np.asarray(Pa[-1]) - E))) < 1.2 * h: continue   # at a's end: a corner, not a branch
+                d = la.distance(Ept)
+                if best is None or d < best[0]: best = (d, a)
+            if best is None: continue
+            a = best[1]; la = LineString(meds[a][0])   # the smoothed line: the raw one dips toward a T-joint
+            R = float(np.percentile([G.boundary.distance(la.interpolate(f, normalized=True)) for f in np.linspace(.05, .95, 19)], 30))   # the pen's half width (h is a little wide)
+            pen = la.buffer(R + .8)
+            # one straight cut across the branch, where both its edges are clear of a's pen (ilkem, 0.1.52: "It should just be a straight
+            # line"). Near the joint the branch keeps only its own leg past the cut; the joint and the font's rounded fill on either
+            # side of it are a's, so a looks like one whole stroke of the pen
+            Q = np.asarray(meds[b][0], float); Q = Q if side == 0 else Q[::-1]; Lq = LineString(Q); inner = la.buffer(R + .9); cutp = None
+            for t in np.arange(0, min(Lq.length, 5 * h), 2.0):
+                c0 = np.array(Lq.interpolate(t).coords[0]); dv = np.array(Lq.interpolate(min(Lq.length, t + 6)).coords[0]) - np.array(Lq.interpolate(max(0., t - 6)).coords[0])
+                dv = dv / max(1e-6, np.hypot(*dv)); nv = np.array([-dv[1], dv[0]])
+                if not LineString([c0 - nv * (R + 1), c0 + nv * (R + 1)]).intersects(inner): cutp = (c0, dv, nv); break
+            if cutp is None: continue
+            c0, dv, nv = cutp
+            # a branch at about a right angle (ㅈ's legs under the bar, ㅏ's tick): the cut runs along a's edge instead, so it is level with it
+            sE = la.project(Ept); ta = np.array(la.interpolate(min(la.length, sE + 6)).coords[0]) - np.array(la.interpolate(max(0., sE - 6)).coords[0])
+            u0 = np.array(Lq.interpolate(min(Lq.length, 1.5 * h)).coords[0]) - E
+            if np.hypot(*ta) > 1 and np.hypot(*u0) > 1:
+                ta = ta / np.hypot(*ta); u0 = u0 / np.hypot(*u0)
+                if abs(np.dot(ta, u0)) < np.cos(np.radians(60)):
+                    na = np.array([-ta[1], ta[0]]); na = na if np.dot(na, u0) > 0 else -na
+                    c0 = np.array(la.interpolate(sE).coords[0]) + na * (R + .8); dv, nv = na, ta
+            D = ST.area_only(unary_union([fin[a], fin[b]]).intersection(Ept.buffer(np.hypot(*(c0 - E)) + 3 * h)))
+            beyond = Polygon([c0 + nv * 1e4, c0 - nv * 1e4, c0 + dv * 1e4 - nv * 1e4, c0 + dv * 1e4 + nv * 1e4])
+            bl = ST.area_only(D.intersection(beyond).difference(pen))
+            bl = min(ST.polys(bl), key=lambda q: q.distance(Point(*c0)) - q.area * 1e-9) if not bl.is_empty else bl   # the piece at the cut: the branch's leg
+            al = ST.area_only(D.difference(bl))
+            fin[b] = ST.area_only(unary_union([fin[b].difference(D), bl])); fin[a] = ST.area_only(unary_union([fin[a].difference(D), al]))
+            ps = sorted(ST.polys(fin[b]), key=lambda q: -q.area); fin[b] = ps[0] if ps else Polygon()
+            for c in ps[1:]: fin[a] = ST.area_only(unary_union([fin[a], c]))
     strokes = []
     for k in range(n):
         if fin[k].is_empty: return None
