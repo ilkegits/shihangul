@@ -971,6 +971,11 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
   box-shadow:0 0 0 2px color-mix(in srgb,var(--seal) 40%,#E6DFF1)}
 .tq-body .gone b,.tq-body .gone b.en,.tq-body .gone .py{color:color-mix(in srgb,var(--seal) 75%,var(--muted))}
 .tq-body .gone.no{animation:tqNo .4s}
+/* 0.1.43 (ilkem: "once you have it correct, should slightly just jump ... a few millimeters high ... like in Duolingo"): a matched
+   pair hops up and lands, both rows at once */
+.tq-body .tqs-opt.hop{animation:mtHop .42s cubic-bezier(.3,.7,.4,1)}
+@keyframes mtHop{0%,100%{translate:0}35%{translate:0 -11px}70%{translate:0 0}85%{translate:0 -2px}}
+@media (prefers-reduced-motion:reduce){.tq-body .tqs-opt.hop{animation:none}}
 @keyframes tqNo{0%,100%{translate:0}20%{translate:-8px}40%{translate:7px}60%{translate:-4px}80%{translate:3px}}
 .tq-body.calm .tqs-shi,.tq-body.calm .tqs-say{animation:none}   /* 3.45.291: a guess redraws the answers only, not Shi Shi coming in */
 .tq-go.off{background:var(--fill);color:var(--muted);box-shadow:none;opacity:1}
@@ -6851,6 +6856,11 @@ const haptic = (() => {
 })();
 /* 3.45.351 (ilkem): Menu > Vibration can turn every buzz off. All of them go through navigator.vibrate or haptic(), so both ask here */
 if (navigator.vibrate) { const vib = navigator.vibrate.bind(navigator); navigator.vibrate = p => db.prefs.noBuzz ? false : vib(p); }
+/* ShiKanji 0.4.55 / ShiHangul 0.1.43 (ilkem: a right pair in Match the pairs "does nothing basically ... I want the haptic feedback"): a
+   right pair gives a short double buzz on Android and two quick ticks on iPhone, so it feels different from a plain tap */
+function pairBuzz() {
+  try { if (navigator.vibrate) { navigator.vibrate([20, 40, 28]); return; } haptic(); setTimeout(() => haptic(), 80); } catch (_) {}
+}
 /* the streak flame catching (3 right in a row) and growing: a big excited shake that builds, stronger for each step up
    (Android). iPhone has only the one small tick, so it gets a quick run of ticks */
 function fireBuzz(tier = 2) {
@@ -10070,7 +10080,7 @@ function hgcQ(L, q, G) {
       <div class="tqs-opts">${q.opts.map(h => `<button class="tqs-opt${st(h)}" data-act="hgc-ans" data-h="${esc(h)}"${dis(h)}><b>${esc(hgcRo(h))}</b></button>`).join('')}</div>`;
   } else if (q.t === 'match') {   // Test's rows in two columns: tap a Korean one, then what it means or how it sounds
     const M = G.m ||= { R: shuffle(q.opts.slice()), sel: null, ok: {}, miss: 0, bad: null };
-    const cls = (s, h) => M.ok[h] ? ' yes' : M.bad && M.bad[s === 'L' ? 0 : 1] === h ? ' gone no' : M.sel?.s === s && M.sel.h === h ? ' hsel' : '';
+    const cls = (s, h) => M.ok[h] ? ' yes' + (M.hop === h ? ' hop' : '') : M.bad && M.bad[s === 'L' ? 0 : 1] === h ? ' gone no' : M.sel?.s === s && M.sel.h === h ? ' hsel' : '';
     body = `${cnt}<p class="tq-hint tqs-hint">Match the pairs</p>
       <div class="hgc-mx"><div class="tqs-opts">${q.opts.map(h => `<button class="tqs-opt${cls('L', h)}" data-act="hgc-m" data-s="L" data-h="${esc(h)}"${M.ok[h] || done ? ' disabled' : ''}><b lang="ko">${esc(h)}</b></button>`).join('')}</div>
       <div class="tqs-opts">${M.R.map(h => `<button class="tqs-opt${cls('R', h)}" data-act="hgc-m" data-s="R" data-h="${esc(h)}"${M.ok[h] || done ? ' disabled' : ''}><b>${esc(q.lab[h])}</b></button>`).join('')}</div></div>`;
@@ -10249,10 +10259,10 @@ function hgcAct(k, t) {
     if (h === q.h) { G.ans = h; if (!W.size && G.qi >= 0) G.right++; chime(); haptic([22, 45, 34]); }   // only the first try counts, as in Test
     else { W.add(h); G.lastWrong = h; buzz(); haptic([45, 40, 45]); }
     return hgcPaint(); }
-  if (k === 'm') { const M = G.m, s = t.dataset.s, h = t.dataset.h; M.bad = null; G.calm = true;
+  if (k === 'm') { const M = G.m, s = t.dataset.s, h = t.dataset.h; M.bad = null; M.hop = null; G.calm = true;
     if (s === 'L') sayZh(h);
     if (!M.sel || M.sel.s === s) { M.sel = { s, h }; haptic(10); return hgcPaint(); }
-    if (M.sel.h === h) { M.ok[h] = 1; M.sel = null; haptic([18, 30, 18]);
+    if (M.sel.h === h) { M.ok[h] = 1; M.hop = h; M.sel = null; pairBuzz();   // 0.1.43: a right pair buzzes and hops
       if (Object.keys(M.ok).length === q.opts.length) { G.ans = M.miss ? 'slip' : 'match'; if (!M.miss && G.qi >= 0) G.right++; chime(); }
     } else { M.miss++; M.bad = s === 'L' ? [h, M.sel.h] : [M.sel.h, h]; M.sel = null; buzz(); haptic([45, 40, 45]);
       setTimeout(() => { if (S.hgc === G && G.m === M && M.bad) { M.bad = null; hgcPaint(); } }, 650); }
@@ -19325,7 +19335,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.42';
+const APP_VERSION = '0.1.43';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });

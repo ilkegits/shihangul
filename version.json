@@ -1,1 +1,1 @@
-{"version": "0.1.42", "notes": "Closing a Hangul lesson with X always takes you back to the Hangul page, also after Next lesson. Before, it went back to the lesson you had just finished."}
+{"version": "0.1.43", "notes": "A right pair in Match the pairs hops up and buzzes."}
