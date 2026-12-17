@@ -4467,7 +4467,7 @@ button.scene-tile:active svg{opacity:.92}
 .obsr-pop.show{opacity:1;transform:none}
 .obsr-pop::before{content:"";position:absolute;left:79px;top:-7px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:3px 0 0 0;box-shadow:-1px -1px 0 rgba(92,72,132,.12)}
 .obsr-pop b{font:600 26px/1 var(--hanzi);color:var(--ink)}
-.obsr-pop i{margin-left:6px;font:500 14px var(--ui);font-style:normal;color:var(--seal)}
+.obsr-pop i{display:block;margin-top:5px;font:500 14px var(--ui);font-style:normal;color:var(--seal)}   /* 0.1.60: the romanization on its own line, under the Korean word */
 .obsr-pop span{display:block;margin-top:6px;font:500 15px/1.2 var(--ui);color:var(--ink-2)}
 @media (prefers-reduced-motion:reduce){.obsr-pop,.obsr u{transition:none}}
 .ob-hello h2 em{font-style:normal}
@@ -19436,7 +19436,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.59';
+const APP_VERSION = '0.1.60';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
@@ -20479,18 +20479,19 @@ function obLowWords(lv) {   // every word of the levels below yours, each once
    Each column is three screens, tilted; the page's own colour covers it from the bottom up, under the words and buttons */
 const OB_WALL = [['hotd', 'write', 'story'], ['study', 'hotd', 'write'], ['story', 'write', 'study'], ['write', 'study', 'hotd'], ['hotd', 'story', 'study'], ['study', 'write', 'story']];
 /* 3.45.204: the story behind the light sign-in page (the wall stays on the Developer's black onboarding). Each word with its pinyin and meaning */
-const OB_STORY_D = { 金曜日: ['きんようび', 'Friday'], シシ: ['シシ', 'Shi Shi, the lion'], 友達: ['ともだち', 'friend'], 一緒に: ['いっしょに', 'together'], 図書館: ['としょかん', 'library'],
-  二人: ['ふたり', 'the two of them'], 緑茶: ['りょくちゃ', 'green tea'], 話しました: ['はなしました', 'talked'], 楽しい: ['たのしい', 'fun'], 今年: ['ことし', 'this year'], 初めて: ['はじめて', 'for the first time'],
-  京都: ['きょうと', 'Kyoto'], 写真: ['しゃしん', 'photo'], 撮りました: ['とりました', 'took (a photo)'], 綺麗: ['きれい', 'beautiful'], 来年: ['らいねん', 'next year'], 行きたい: ['いきたい', 'want to go'] };
-const OB_STORY = ['金曜日|、|シシ|は|友達|と', '一緒に|図書館|へ行きました。', '帰りに、|二人|は|緑茶|を', '飲みながら、|話しました|。', '「とても|楽しい|です」', '今年|、|シシ|は|初めて', '京都|へ行きました。', '写真|をたくさん|撮りました|。', '「|綺麗|ですね。|来年|も', '行きたい|です」'];
+/* ShiHangul 0.1.60 (ilkem: the sign-in page showed ShiKanji's Japanese story): a Korean story, each word with its romanization and meaning */
+const OB_STORY_D = { 금요일: ['geumyoil', 'Friday'], 시시: ['sisi', 'Shi Shi, the lion'], 친구: ['chingu', 'friend'], 같이: ['gachi', 'together'], 도서관: ['doseogwan', 'library'],
+  '두 사람': ['du saram', 'the two of them'], 녹차: ['nokcha', 'green tea'], 이야기: ['iyagi', 'talk, story'], 재미: ['jaemi', 'fun'], 올해: ['olhae', 'this year'], 처음: ['cheoeum', 'the first time'],
+  부산: ['Busan', 'Busan'], 사진: ['sajin', 'photo'], 예뻐요: ['yeppeoyo', 'it is pretty'], 내년: ['naenyeon', 'next year'], 싶어요: ['sipeoyo', 'want to'] };
+const OB_STORY = ['금요일|에 |시시|는 |친구|와', '같이| |도서관|에 갔어요.', '돌아오는 길에 |두 사람|은', '녹차|를 마시면서', '이야기|했어요.', '“정말 |재미|있어요.”', '올해| |시시|는 |처음|으로', '부산|에 갔어요.', '사진|을 많이 찍었어요.', '“|예뻐요|. |내년|에도', '가고 |싶어요|.”'];
 function obStory() {   // written twice, so scrolling by one copy loops without a seam
-  const copy = `<div class="obsr-copy"><div class="obsr-title">一緒に出かける<small>Going out together</small></div>${OB_STORY.map(l => `<p>${l.split('|').map(w => OB_STORY_D[w] ? `<u data-w="${w}">${w}</u>` : w).join('')}</p>`).join('')}</div>`;
+  const copy = `<div class="obsr-copy"><div class="obsr-title" lang="ko">같이 나가요<small>Going out together</small></div>${OB_STORY.map(l => `<p>${l.split('|').map(w => OB_STORY_D[w] ? `<u data-w="${w}">${w}</u>` : w).join('')}</p>`).join('')}</div>`;
   return `<div class="ob-bg" aria-hidden="true"><div class="obsr"><div class="obsr-reel">${copy}${copy}</div></div></div>`;
 }
 function obStoryRun(el) {
   const reel = el.querySelector('.obsr-reel'), bg = el.querySelector('.ob-bg'); if (!reel) return;
   const open = u => { const [p, e] = OB_STORY_D[u.dataset.w]; u.classList.add('on'); u.insertAdjacentHTML('beforeend', `<span class="obsr-pop"><b>${u.dataset.w}</b><i>${p}</i><span>${e}</span></span>`); return u.lastElementChild; };
-  if (stillMotion()) { const u = reel.querySelector('u[data-w="友達"]'); if (u) open(u).classList.add('show'); return; }   // reduced motion: still, one word open
+  if (stillMotion()) { const u = reel.querySelector('u[data-w="친구"]'); if (u) open(u).classList.add('show'); return; }   // reduced motion: still, one word open
   const H = reel.firstElementChild.offsetHeight;
   reel.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-H}px)` }], { duration: H / 9 * 1000, iterations: Infinity });   // about 9 px a second
   let on = null, last = '';
