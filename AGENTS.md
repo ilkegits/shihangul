@@ -63,7 +63,7 @@ Purple to pink: `--seal` #7A3FE0, `--seal-pink` #E255A8, the big buttons in `--s
 `--hg-v` (pink), bottom consonant `--hg-j` (deep purple). Shi Shi's mane is purple (#B592FF, line #5E35C2); the app
 icon is Shi Shi peeking up on light pink (#FFDDEA), redrawn by `tools/icons/make_icons.py`. Korean in Noto Sans KR,
 letters in Satoshi. Titles in English only. Calm and grown-up, XP only, no badges. ilkem's design rules from
-ShiHanzi apply. No handwriting anywhere: Korean is typed.
+ShiHanzi apply. Write mode is handwriting (since 0.1.30, checked by Google's handwriting reader); Test and the Dictionary are typed.
 
 ## Ship without asking
 
