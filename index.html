@@ -18309,12 +18309,23 @@ function dictEntry(r) {
     ${forms.length ? `<div class="kd-h">Its forms</div><div class="kd-forms">${forms.map(([t, f]) => `<button class="kd-form" data-act="say" data-h="${esc(f)}"><small>${t}</small><b lang="ko">${esc(f)}</b></button>`).join('')}</div>` : ''}
     <div id="dcSentWrap"></div></div>`, sh => {
     const wrap = sh.querySelector('#dcAddWrap');
-    const paint = () => { wrap.innerHTML = has() ? `<p class="dc-in">${I.check}In your word bank</p>` : '<button class="btn btn-seal wide" id="dcAdd">Add to word bank</button>'; };
+    /* (ilkem: "the button should say add to, the way it is with the topic decks. Word bank by default but also able to add to decks"):
+       Add to opens the deck picker, Word bank ticked to start, every deck below it. Once the word is in the word bank and in every deck, the card says so */
+    const inDecks = () => new Set(db.decks.filter(d => d.cards.some(c => c.hanzi === hz)).map(d => d.id));
+    const paint = () => { wrap.innerHTML = has() && inDecks().size === db.decks.length ? `<p class="dc-in">${I.check}In your word bank</p>` : '<button class="btn btn-seal wide" id="dcAdd">Add to</button>'; };
     paint();
     wrap.onclick = e => {
-      if (!e.target.closest('#dcAdd') || has()) return;
-      db.bank.unshift({ id: uid(), hanzi: hz, pinyin: r.p, en: shortMeaning(r.e), added: Date.now(), hsk: lv || 0 }); save();
-      LOG.add('dict-add', { hz }); bankBuzz(); toast(`Added ${hz} to your word bank`); paint();
+      if (!e.target.closest('#dcAdd')) return;
+      const inBank = has(), sel = new Set(inBank ? [] : ['bank']);
+      deckPicker(sel, () => {
+        const w = { hanzi: hz, pinyin: r.p, en: shortMeaning(r.e) }, nb = sel.has('bank') && !has();
+        if (nb) db.bank.unshift({ id: uid(), ...w, added: Date.now(), hsk: lv || 0 });
+        const into = [...sel].filter(id => id !== 'bank').map(deckById).filter(d => d && addCardTo(d, w));
+        if (!nb && !into.length) return;
+        save(); LOG.add('dict-add', { hz: hz, bank: nb ? 1 : 0, decks: into.length || undefined }); bankBuzz();
+        const names = [...(nb ? ['your word bank'] : []), ...into.map(d => d.name)];
+        toast(`Added ${hz} to ${names.length <= 2 ? names.join(' and ') : `${names[0]} and ${plural(names.length - 1, 'deck')}`}`); paint();
+      }, inDecks(), false, inBank ? 'has' : 'pick', 'Add');
     };
     sh.querySelector('#dcSay').onclick = () => sayZh(hz, r.p);
     loadMore(r).then(M => {   // the explanations and phrases come in under each meaning
@@ -19436,7 +19447,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.60';
+const APP_VERSION = '0.1.61';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
