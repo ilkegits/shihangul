@@ -11002,9 +11002,9 @@ function wrStats(y) {
 /* a made-up year (Developer), to see every page whatever is on this phone */
 const wrDemo = y => ({ y, days: 214, months: [9, 12, 17, 15, 20, 18, 14, 19, 22, 26, 23, 19], bestMonth: 9, bestWd: 0, first: new Date(y, 0, 4), min: 3180, xp: 18640, cards: 6420,
   decks: [{ name: 'Word bank', n: 2980 }, { name: 'Food and drink', n: 1240 }, { name: 'Travel', n: 860 }], streak: { n: 47, from: new Date(y, 8, 14), to: new Date(y, 9, 30) },
-  words: 642, chars: 511, proven: 388, sample: ['朋友', '咖啡', '火车', '漂亮', '已经', '便宜', '认识', '旅游'], stories: 31,
-  storyList: [{ zh: '狮狮去市场', en: 'Shi Shi goes to the market' }, { zh: '下雨天', en: 'A rainy day' }, { zh: '新朋友', en: 'A new friend' }],
-  tough: { hanzi: '尴尬', pinyin: 'gān gà', en: 'awkward', n: 14 }, lv: 3, name: (db.prefs.name || '').trim(), type: 'marathon' });
+  words: 642, chars: 511, proven: 388, sample: ['친구', '커피', '기차', '예쁘다', '벌써', '싸다', '알다', '여행'], stories: 31,
+  storyList: [{ zh: '시장에 간 시시', en: 'Shi Shi goes to the market' }, { zh: '비 오는 날', en: 'A rainy day' }, { zh: '새 친구', en: 'A new friend' }],
+  tough: { hanzi: '어색하다', pinyin: '어새카다', en: 'awkward', n: 14 }, lv: 3, name: (db.prefs.name || '').trim(), type: 'marathon' });
 const WR_MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const WR_WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const wrNum = n => `<div class="wr-n${n >= 10000 ? ' l5' : ''}" data-to="${n}">${n.toLocaleString('en')}</div>`;
@@ -11021,7 +11021,7 @@ function wrSlides(st) {
       <p class="wr-t">${h >= 2 ? `That’s <b>${Math.round(h)} hours</b> of Korean. ` : ''}About <b>${plural(per, 'minute')}</b> on each day you studied.${h < 2 ? ' Small steps count.' : ''}</p>`); }
   if (st.words) add('words', `<p class="wr-k">Your word bank grew</p>${wrNum(st.words)}<h2 class="wr-h">new ${st.words === 1 ? 'word' : 'words'}</h2><p class="wr-zh">새 단어 ${st.words}개</p>
     ${st.sample.length ? `<div class="wr-tiles" aria-hidden="true">${st.sample.map((h, i) => `<span style="--r:${[-4, 3, -2, 5, -3, 2, 4, -5][i % 8]}deg;--k:${i}">${esc(h)}</span>`).join('')}</div>` : ''}
-    <p class="wr-t">${st.chars ? `<b>${plural(st.chars, 'different character')}</b> in them.` : ''}${st.proven ? ` You proved <b>${plural(st.proven, 'word')}</b> in practice.` : ''}</p>`, 7500);
+    <p class="wr-t">${st.chars ? `<b>${plural(st.chars, 'different syllable')}</b> in them.` : ''}${st.proven ? ` You proved <b>${plural(st.proven, 'word')}</b> in practice.` : ''}</p>`, 7500);
   if (st.decks.length && st.cards >= 10) add('decks', `<p class="wr-k">Your top ${st.decks.length === 1 ? 'deck' : 'decks'}</p>
     <ol class="wr-rank">${st.decks.map((d, i) => `<li style="--k:${i}"><b>${i + 1}</b><span>${esc(d.name)}</span><small>${plural(d.n, 'card')}</small></li>`).join('')}</ol>
     <p class="wr-t">You went through <b>${st.cards.toLocaleString('en')} cards</b> this year.</p><p class="wr-zh">카드 ${st.cards}장</p>`, 7000);
@@ -11481,7 +11481,7 @@ function openDrawer() {
         <div class="dr-sep"></div>
         ${settingsRows(true)}
       </nav>
-      <div class="dr-foot">Decks are stored only in this browser. Typing in romaji needs internet.<br>ShiHangul ${APP_VERSION}</div>
+      <div class="dr-foot">Decks are stored only in this browser. Checking handwriting needs internet.<br>ShiHangul ${APP_VERSION}</div>
     </aside>`;
   root.offsetHeight; root.classList.add('open');
   LOG.add('drawer', 'open');
@@ -12110,7 +12110,7 @@ function ReadView() {
   const s = readStory();
   if (S.readId) return `<div class="screen fade-in">
     ${s ? StoryBar('read-back') : `<header class="bar"><button class="icon-btn" data-act="read-back" aria-label="Back">${I.back}</button><div class="bar-title">Finished story</div><div style="width:42px"></div></header>`}
-    ${s ? `${StoryCard(s, `<div class="story-stamp" aria-label="Finished, ${s.hsk ? HSK_NAME(s.hsk) : 'not on the TOPIK lists'}"><b>読了</b><span>${s.hsk ? HSK_NAME(s.hsk) : 'TOPIK —'}</span></div>
+    ${s ? `${StoryCard(s, `<div class="story-stamp" aria-label="Finished, ${s.hsk ? HSK_NAME(s.hsk) : 'not on the TOPIK lists'}"><b>완독</b><span>${s.hsk ? HSK_NAME(s.hsk) : 'TOPIK —'}</span></div>
         <div class="rd-foot"><p class="story-meta">Finished ${shortDate(s.done)}${s.learned?.length ? ` · added ${s.learned.map(esc).join('、')} to your word bank` : ''}</p><button class="rd-flag" data-act="report-story" aria-label="Report a problem with this story" title="Report a problem">${I.flag}</button></div>`)}`
       : '<div class="empty"><p>This story is no longer saved.</p></div>'}
   </div>`;
@@ -13655,7 +13655,7 @@ function wordMileMoment(then, demo) {   // shows the newest milestone not yet ce
   if (!demo) { db.wordMile = m; save(); LOG.add('moment', { what: 'words', n: m, proven: pv }); }
   const i = WORD_MILES.indexOf(m), from = i > 0 ? WORD_MILES[i - 1] : 0, next = WORD_MILES[i + 1];
   const mine = db.bank.filter(w => w.pf?.at).sort((a, b) => b.pf.at - a.pf.at).map(w => w.hanzi);
-  const hz = [...new Set([...mine, '你好', '谢谢', '中国', '学', '爱'])].slice(0, 5);
+  const hz = [...new Set([...mine, '안녕', '고마워', '한국', '공부', '사랑'])].slice(0, 5);
   const fit = h => [...h].length > 2 ? 17 : [...h].length > 1 ? 23 : 30;
   const cards = [hz[3], hz[1], hz[0], hz[2], hz[4]].map((h, k) => `<span class="wm-card" style="--a:${(k - 2) * 21}deg;--i:${k};--f:${fit(h)}px"><b lang="ko">${esc(h)}</b></span>`).join('');
   const star = 'M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z';
@@ -15020,7 +15020,7 @@ function coinIntro() {   // once, the first time the Map opens with coins: what 
   const bal = coinBal(), own = trailOpened(trailStates()), P = bal ? { n: bal, bal } : null;
   LOG.add('moment', { what: 'coins-intro', coins: bal, own });
   layer(`<div class="ob-top"></div><div class="mo-hero"><div class="cp-big">${bagShi('cheer')}</div></div>
-    <p class="mo-kicker">New on the Map</p><h2 class="mo-title">铜钱 Coins</h2>
+    <p class="mo-kicker">New on the Map</p><h2 class="mo-title">Coins</h2>
     <p class="mo-text">Monuments are now bought with coins, in any order you like. Every word you prove puts ${PAY.word} coins in Shi Shi's bag, and every lesson and story ${PAY.les}.${own ? ` The ${own === 1 ? 'monument' : `${own} monuments`} you unlocked ${own === 1 ? 'is' : 'are'} still yours.` : ''}</p>
     ${P ? payLine(P) : ''}
     ${moDock('Open the shop', 'coin-intro-shop', '<button class="ob-link" data-act="mo-close">Later</button>')}`, 'mo');
@@ -15235,7 +15235,7 @@ function deckGroupSheet(d) {   // pick the group this deck is in; tapping one mo
     <span class="row-main"><span class="row-t">${t}</span>${sub ? `<span class="row-s">${sub}</span>` : ''}</span><span class="tick">${I.check}</span></button>`;
   openSheet(`<h3>Add to group</h3><div class="group" id="dgList" style="margin-bottom:8px">
     ${gs.map(g => row(g.id, esc(g.name), plural(groupDecks(g).length, 'deck'), '모')).join('')}
-    ${d.group ? row('', 'No group', 'Back to Your decks', '卡') : ''}
+    ${d.group ? row('', 'No group', 'Back to Your decks', '카') : ''}
     <button class="row" data-new style="--sep:52px"><span class="icon-sq">${I.plus}</span><span class="row-main"><span class="row-t">New group</span></span></button></div>`, sh => {
     sh.querySelector('#dgList').onclick = e => {
       if (e.target.closest('[data-new]')) { S.onSheetClose = null; closeSheet(); setTimeout(() => nameDialog('group', null, d), 220); return; }
@@ -17658,7 +17658,7 @@ function cardSheet(cardId) {
   let d = curDeck(); const c = cardId ? cardById(d, cardId) : null;
   const E = { hanzi: c?.hanzi || '', py: c?.pinyin || '', reading: 0, enDirty: !!c, pyDirty: !!c, autoEn: false, seq: 0, D: null, added: [], into: new Set(), ex: acExPick() };
   const exZh = () => `e.g. ${AC_EX[E.ex][0]} or ${AC_EX[E.ex][1]}`, exEn = () => `e.g. ${AC_EX[E.ex][2]}`;
-  openSheet(`<div class="ac-head"><button type="button" class="sheet-x" data-act="close-sheet" aria-label="Close">${I.close}</button><h3>${c ? 'Edit card' : 'Add card'}</h3>${c ? `<button type="button" class="ac-add ac-write" id="cwrite" aria-label="Write this card"><span class="dk-tz" aria-hidden="true">書</span>Write</button>` : `<button class="ac-add" id="csave">Add</button>`}</div>
+  openSheet(`<div class="ac-head"><button type="button" class="sheet-x" data-act="close-sheet" aria-label="Close">${I.close}</button><h3>${c ? 'Edit card' : 'Add card'}</h3>${c ? `<button type="button" class="ac-add ac-write" id="cwrite" aria-label="Write this card"><span class="dk-tz" aria-hidden="true">쓰</span>Write</button>` : `<button class="ac-add" id="csave">Add</button>`}</div>
     <div class="ac-sides" id="acSides">
     <div class="field ac-fz"><span class="lbl"><span><span class="ac-side">Front</span><span id="hzcount"></span></span></span>
       <div class="ac-box" id="fbox"><div class="ac-word" id="fword" hidden><span class="hz" id="fhz"></span><span class="py" id="fpyout"></span></div>
@@ -19447,7 +19447,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.61';
+const APP_VERSION = '0.1.62';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
@@ -19527,7 +19527,7 @@ function devSheet() {
       ${p('devWords', 'Play: words milestone', 'The celebration at 25, 50, 75, 100, 150 proven words and on')}
       ${p('devCard', 'Play: 7-day streak card', 'The one-week celebration, then the streak card you can share')}
       ${p('devBack', 'Play: welcome back', 'After 3 or more days away, with the win-back offer')}
-      ${p('devPlus', 'Play: ShiHangul Plus pages', 'Just the three pages a new learner sees before the sign-in: the offer (好 writes itself, word cards float in), the reminder, the plans. Buying here is pretend')}
+      ${p('devPlus', 'Play: ShiHangul Plus pages', 'Just the three pages a new learner sees before the sign-in: the offer (한 writes itself, word cards float in), the reminder, the plans. Buying here is pretend')}
       ${p('devLimit', 'Show: daily limit page', `The Plus page as a free limit opens it, with the limit as the red line on top. Next: ${esc(PW_WHY[DEV_LIMITS[devLimitN % DEV_LIMITS.length]][0])}`)}
       ${p('devPay', 'Show: Plus page from Settings', 'The ShiHangul Plus page with no limit reached')}
       ${p('devFree', db.prefs.payTest ? 'Test: free version · on' : 'Test: free version · off', db.prefs.payTest ? `Free limits on, with a pretend App Store (nothing is charged). ${isPlus() ? 'Pretend Plus is bought.' : 'Plus not bought.'} Tap to switch off` : 'Turns on the free limits and the paywall, with a pretend App Store, as on the iPhone')}
@@ -20239,7 +20239,7 @@ function bindSettings(sh, dr) {
 }
 function settingsSheet() {
   openSheet(`<h3>Menu</h3><div class="list-group">${settingsRows(false)}</div>
-    <p class="muted" style="font-size:12.5px;margin:8px 16px 0">${!ACCOUNTS ? `Your decks and words are stored ${NAT ? 'on this device' : 'in this browser'}. Export a backup now and then.` : CLOUD.user ? 'Your progress is saved online and on this device.' : `Decks are stored only ${NAT ? 'on this device' : 'in this browser'} until you sign in.`} Typing Korean in romaji uses Google Input Tools, so it needs internet.</p>`,
+    <p class="muted" style="font-size:12.5px;margin:8px 16px 0">${!ACCOUNTS ? `Your decks and words are stored ${NAT ? 'on this device' : 'in this browser'}. Export a backup now and then.` : CLOUD.user ? 'Your progress is saved online and on this device.' : `Decks are stored only ${NAT ? 'on this device' : 'in this browser'} until you sign in.`} Checking your handwriting uses Google’s handwriting reader, so it needs internet.</p>`,
     sh => bindSettings(sh, false));
 }
 
@@ -20739,7 +20739,7 @@ function obTeach() {   // the words the how-it-works pages show: one you know, o
   const hardPool = short.filter(r => [...r.h].length === 2 && !known.includes(r.h) && r.h !== easy.h);
   const hard = (hardPool.length && pick(hardPool)) || by?.get('애매하다') || { h: '애매하다', p: '', e: 'vague; unclear' };
   const wall = shuffle(short.map(r => r.h).filter(h => h !== easy.h && h !== hard.h)).slice(0, 13);
-  for (const h of ['旅行', '世話', '番組', '必要', '季節', '猫', '変える', '趣味', '自由', '山', '進む', '空', '海']) { if (wall.length >= 13) break; if (!wall.includes(h)) wall.push(h); }
+  for (const h of ['여행', '친구', '방송', '필요', '계절', '고양이', '바꾸다', '취미', '자유', '산', '하늘', '바다', '꽃']) { if (wall.length >= 13) break; if (!wall.includes(h)) wall.push(h); }
   return O.tw = { easy, hard, wall, hits: [easy.h, hard.h, wall[4]] };
 }
 /* ---------- 3.45.249: the first lesson, played in the onboarding (ilkem: "not a rundown, the user actually plays ... one
