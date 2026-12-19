@@ -15,7 +15,7 @@ const SCHEME = 'com.shihangul.app';
 /* iPhone, until they are set up: PLUS: ShiHangul Plus is sold (its two subscriptions exist in App Store Connect); APPLE: Sign in
    with Apple is switched on for app.shihangul.ios in Supabase. While off, the app has no Plus pages, Restore row or Apple button,
    as on Android, and everything in it is open */
-const PLUS = false, APPLE = false;
+const PLUS = true, APPLE = false;   // PLUS on since 0.1.66: ShiHangul Plus is set up in App Store Connect (app 6849604484)
 const cancelled = e => { if (e?.code === 'CANCELLED') return null; throw e; };   // closed by the person: not an error
 
 /* ---------- vibration: iPhone web pages have none, so navigator.vibrate plays the phone's own taps. Android's web view

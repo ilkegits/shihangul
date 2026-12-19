@@ -2,7 +2,7 @@
 
 The website (`../index.html`) inside a real Android app, made from ShiHanzi's phone project (moka2 `ios-app`,
 2026-12-12) so the three apps work the same way. App ID `com.shihangul.app` on Android (version 1.0, Android 8 and later; not on Google Play) and `app.shihangul.ios` on iPhone
-(iOS 16 and later, widgets from iOS 17; built and checked in the simulator only, nothing is registered with Apple yet).
+(iOS 16 and later, widgets from iOS 17). App Store Connect app "ShiHangul: Write Korean" (id 6849604484), app IDs app.shihangul.ios (+ .widgets) registered 2026-12-19. Builds go to TestFlight with `gh workflow run testflight.yml -R ilkegits/shihangul`.
 
 ## What it adds to the website
 - Home-screen widgets: **Word of the day** (gold foil with a shine; tap it and scratch it right on the home screen, or uncover
@@ -35,9 +35,8 @@ with `APK_KEY` from `~/.shicards/apk-key.txt`.
 ## Still to do
 - Accounts are off in ShiHangul (`ACCOUNTS = false`), so the app needs no sign-in yet. When they go on, Continue with
   Google needs `com.shihangul.app://auth` in Supabase's redirect list (ask ilkem first).
-- iPhone: `PLUS` and `APPLE` in `native.js` are off, so the iPhone app has no Plus pages, no Restore row and no Apple button,
-  and everything in it is open, as on Android. To sell it: register `app.shihangul.ios` (and `.widgets`) with Apple, make the app
-  and its two subscriptions in App Store Connect (`PLUS_IDS` in `../index.html`), bring over ShiHanzi's TestFlight parts
-  (moka2 `asc.mjs`, `sign-project.mjs`, `testflight.yml`), then switch `PLUS` on. `APPLE` needs Sign in with Apple switched on
-  for that app ID in Supabase (ask ilkem first); Apple wants it wherever Continue with Google is offered.
+- iPhone: `PLUS` is on (0.1.66): the app sells ShiHangul Plus (`PLUS_IDS` in `../index.html`, group "ShiHangul Plus" in
+  App Store Connect, prices copied from ShiHanzi per country, 7-day free trial on yearly), with the hard paywall. `APPLE` is
+  off: no Apple button, since there is no sign-in at all. It needs Sign in with Apple switched on for this app ID in Supabase
+  (ask ilkem first) once accounts go on; Apple wants it wherever Continue with Google is offered.
 - A Google Play account, the upload key.
