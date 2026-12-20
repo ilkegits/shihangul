@@ -15,7 +15,7 @@ const SCHEME = 'com.shihangul.app';
 /* iPhone, until they are set up: PLUS: ShiHangul Plus is sold (its two subscriptions exist in App Store Connect); APPLE: Sign in
    with Apple is switched on for app.shihangul.ios in Supabase. While off, the app has no Plus pages, Restore row or Apple button,
    as on Android, and everything in it is open */
-const PLUS = true, APPLE = false;   // PLUS on since 0.1.66: ShiHangul Plus is set up in App Store Connect (app 6849604484)
+const PLUS = true, APPLE = true;   // PLUS on since 0.1.66: ShiHangul Plus is set up in App Store Connect (app 6849604484); APPLE on since 0.1.69 (accounts on)
 // Is Plus sold in this copy? iPhone: PLUS. Android: whenever Google Play installed it (a test copy put on a phone by hand
 // can't buy, so it stays open). The answer comes from SystemPlugin.java before the page loads
 const SELLS = ANDROID ? !!window.ShiPlay?.sells() : PLUS;

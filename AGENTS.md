@@ -19,8 +19,10 @@ Change this folder only when ilkem says ShiHangul, Hangul or the Korean app. ilk
 - ShiHangul saves under its own names (`shihangul.v1`, `shihangul.log`, `shihangul.sync`, `shihangul.cloud`, cache
   `shihangul-vN`). Never read or write ShiHanzi's or ShiKanji's: all the apps can sit on the same website address, so
   they share the browser's storage.
-- Accounts are off (`const ACCOUNTS = false`). Turning them on needs the table in `tools/cloud/schema-shihangul.sql`
-  (prepared, not run) in the shared Supabase project. **Ask ilkem before any Supabase change.** Never test with
+- Accounts are on since 0.1.69 (`const ACCOUNTS = true`, ilkem 2026-12-20): the same logins as ShiHanzi and ShiKanji,
+  saves in the table `saves_hangul` (`tools/cloud/schema-shihangul.sql`, run). Like the other apps, the sign-in page
+  covers the app until you are signed in. Google comes back through shihanzi.app/auth/ (state `h-` web app, `g-` phone
+  app); Apple sign-in on iPhone (`APPLE` in native.js). **Ask ilkem before any Supabase change.** Never test with
   ilkem's own Google login.
 
 ## Grammar notes

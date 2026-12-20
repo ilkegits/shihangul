@@ -1,4 +1,4 @@
--- PREPARED, NOT RUN: needs ilkem's yes before it touches the shared Supabase project.
+-- RUN 2026-12-20 (ilkem: "make sure Hangul have sign-in options and sync options").
 -- ShiHangul accounts and sync. The same Supabase project and accounts as ShiHanzi (one login for all of ilkem's apps),
 -- but ShiHangul's saves live in their own table, saves_hangul, so the apps never overwrite each other. Run once in the SQL editor.
 -- One row per account: the app's whole save (db) as JSON. rev counts uploads; the app only
