@@ -16,6 +16,7 @@
   await wait(2500);
 
   await check('native', () => must(NAT && isInstalled(), 'no native part'));
+  await check('signInPlugin', () => must(Capacitor.isPluginAvailable('SignIn'), 'not registered'));
   await check('systemPlugin', () => must(Capacitor.isPluginAvailable('System'), 'not registered'));
   if (AND) await check('sells', () => must(!!NAT.buy, 'Plus is not sold in this copy'));
   if (NAT.products) await check('store', async () => {   // StoreKit answers; only once Plus is sold on iPhone (native.js, PLUS)
@@ -26,12 +27,14 @@
     const list = await within(NAT.products(PLUS_IDS), 40000, 'no answer'), ids = await within(NAT.owned(), 40000, 'no answer');
     return must(Array.isArray(list) && Array.isArray(ids), 'not lists') && { products: list.map(p => `${p.id} ${p.price} trial ${p.trial}`), owned: ids };
   });
+  await check('safeContext', () => must(isSecureContext && crypto.subtle, 'no crypto: Google sign-in would be weaker'));
   await check('fonts', async () => { for (const f of ['500 20px Satoshi', '600 20px Chillax', '800 20px "Baloo 2"', '400 20px "Noto Sans KR"'])
       must((await document.fonts.load(f, f.includes('Noto') ? '한' : 'a')).length, f + ' missing'); return true; });
   await check('dictionary', async () => must((await (await fetch('dict/ko-en.tsv')).text()).length > 1e6, 'too short'));
   // handwriting (0.1.30): the library and the stroke files are inside the app
   await check('strokes', async () => { const n = (await (await fetch('hangul/' + '한'.codePointAt(0).toString(16) + '.json')).json()).strokes.length; return must(window.HanziWriter && n >= 5, 'no HanziWriter, or 한 has ' + n + ' strokes'); });
   await check('accountsLibrary', async () => must(typeof (await import('./vendor/supabase.js')).createClient === 'function', 'no createClient'));
+  await check('accountsReachable', async () => must((await fetch(SB_URL + '/auth/v1/settings', { headers: { apikey: SB_KEY } })).ok, 'no answer'));
   await check('vibrate', () => must(typeof navigator.vibrate === 'function' && (AND || Capacitor.isPluginAvailable('Haptics')), 'no'));   // only a button tap buzzes, so the test can't ask for one
   if (AND) await check('voice', async () => {   // native.js's stand-in for speechSynthesis; whether the emulator has a Korean voice is only reported
     must(Capacitor.isPluginAvailable('Speech') && 'speechSynthesis' in window && window.SpeechSynthesisUtterance, 'no voice part');
@@ -52,35 +55,53 @@
     const b = q('#ob .ob-dock .btn-seal'), s = q('#wgSs'), im = s?.querySelector('img');
     return must(OB_STEPS[S.ob.i] === 'widget' && b?.dataset.ob === (AND ? 'widget-add' : 'widget-how') && im?.naturalWidth > 0 && s.classList.contains('sq') === !AND && (im.naturalWidth === im.naturalHeight) === !AND,
       'the widget page is wrong: button ' + b?.dataset.ob + ', streak picture ' + im?.naturalWidth + 'x' + im?.naturalHeight); }); });
-  // no accounts in ShiHangul yet (ACCOUNTS = false): past the welcome pages as a learner who has finished them
+  await shot('2-sign-in-page', async () => { obGo('save'); await wait(900); await check('signInPage', () => must(OB_STEPS[S.ob.i] === 'save', 'the welcome pages do not end on the sign-in page')); });
+  await check('accountNeeded', () => must(S.ob?.gate && !document.querySelector('[data-ob="nosave"]') && [...$('#frame').children].some(e => e.inert), 'the sign-in page can be skipped'));
+  await check('gateLinks', () => must(document.querySelectorAll('#ob .ob-legal button').length === 3, 'Support, Privacy or Report is missing'));
+  // the app needs an account (3.45.152): look as if signed in, without making one
   await shot('3-home', async () => {
-    db.prefs.ob = { done: Date.now(), level: 2 }; db.prefs.ob2Seen = 1; S.ob = null; document.querySelector('#ob')?.remove();
-    await loadHsk(); save(); render(); await wait(1200);
-    if (AND) {   // signed up without Plus: the paywall covers the app; with Plus (pretended here) it goes
+    Object.defineProperty(CLOUD, 'user', { get: () => ({ id: 'test', email: 'test@example.com', name: 'Test' }), configurable: true });
+    acctGate(); await wait(800);
+    if (NAT.buy) {   // signed up without Plus: the paywall covers the app; with Plus (pretended here) it goes
       plusGate(); await wait(800);
       await check('plusWall', () => must(S.ob?.wall && OB_STEPS[S.ob.i] === 'pay' && !document.querySelector('#ob .ob-link[data-ob="done"]'), 'no paywall over the app without Plus'));
       plusSet([PLUS_ID.year]); await wait(800);
     }
-    await check('home', () => must(!document.querySelector('#ob') && !document.querySelector('#app').inert && location.hash.startsWith('#/'), 'the welcome pages are still up'));
+    await check('gateGone', () => must(!document.querySelector('#ob') && !document.querySelector('#app').inert, 'still there'));
   });
-  await shot('4-menu', async () => { settingsSheet(); await wait(600); await check('menu', () => must(!document.querySelector('#sDev,#sLog,#sUpd,#sInst') && !!document.getElementById('sRest') === !!NAT.restore && ['sHelp', 'sRep', 'sPriv'].every(id => document.getElementById(id)) && !document.getElementById('sDel'), 'wrong rows')); });
+  await shot('4-menu', async () => { settingsSheet(); await wait(600); await check('menu', () => must(!document.querySelector('#sDev,#sLog,#sUpd,#sInst') && !!document.getElementById('sRest') === !!NAT.restore && ['sHelp', 'sRep', 'sPriv', 'sDel'].every(id => document.getElementById(id)), 'wrong rows')); });
   await shot('4b-delete', async () => { closeSheet(); await wait(700); deleteSheet(); });
   await shot('4c-report', async () => { closeSheet(); await wait(700); reportSheet(); });
   await shot('4d-story', async () => { closeSheet(); await wait(700); nav('#/read'); await wait(1500); document.querySelector('[data-act="read-start"]')?.click(); });
   await check('fitsWidth', () => must(document.documentElement.scrollWidth <= innerWidth, `${document.documentElement.scrollWidth} > ${innerWidth}`));
   nav('#/'); await wait(1000);
+  await shot('5-sign-in', async () => { window.acctGate = () => {}; Object.defineProperty(CLOUD, 'user', { get: () => null, configurable: true }); acctSheet(); await wait(600); await check('appleButton', () => must(!!document.querySelector('#acA') === !!NAT.apple && document.querySelector('#acG'), 'the Apple button is wrong (native.js, APPLE), or no Google button')); });
   if (AND) {
-    await shot('6-reminder', async () => { closeSheet(); await wait(1200); remindSheet(); });
+    // typing: the keyboard must push the page up, not cover the field
+    await shot('5b-keyboard', async () => {
+      const tall = visualViewport.height, em = document.querySelector('#acEm');
+      document.querySelector('#acMail').click(); await wait(900); em.blur(); await wait(600);
+      const r = em.getBoundingClientRect(); console.log(`ADB tap ${Math.round(r.x + r.width / 2)} ${Math.round(r.y + r.height / 2)} ${devicePixelRatio}`);
+      for (let i = 0; i < 30 && visualViewport.height > tall - 150; i++) await wait(500);   // the tap arrives a few seconds late
+      await wait(1500);
+      await check('keyboard', () => { const b = em.getBoundingClientRect().bottom, v = visualViewport.height; return must(document.activeElement === em && v < tall - 150 && b <= v, `page ${tall} -> ${v}, field ends at ${Math.round(b)}`); });
+    });
+    await shot('6-reminder', async () => { document.activeElement?.blur(); closeSheet(); await wait(1200); remindSheet(); });
     await shot('8-notification-question', () => { remindSet(true, 19); });   // the phone's own question comes up
     console.log('ADB back'); await wait(2500); closeSheet(); await wait(700);   // "don't allow" by Back
     // a real tap first, as a person always makes before going anywhere: the phone's browser lets Back skip steps that a page
-    // added before anyone touched it (ShiKanji's and ShiHanzi's checks type into the sign-in, ShiHangul has none). The tap
+    // added before anyone touched it (the sign-in typing check comes later). The tap
     // lands on a see-through cover, so nothing in the app is pressed
     const veil = Object.assign(document.createElement('div'), { style: 'position:fixed;inset:0;z-index:99999;background:transparent' });
     let tapped = false; veil.addEventListener('pointerup', () => { tapped = true; }); document.body.append(veil);
     console.log(`ADB tap ${Math.round(innerWidth / 2)} ${Math.round(innerHeight / 2)} ${devicePixelRatio}`);
     for (let i = 0; i < 40 && !tapped; i++) await wait(250); veil.remove();
     await check('backButton', async () => { must(tapped, 'the tap did not reach the page'); nav('#/read'); await wait(1200); console.log('ADB back'); await wait(3000); return must(location.hash === '#/', 'still on ' + location.hash); });
+    const page = 'https://ilkegits.github.io/shihangul/privacy.html';   // stands in for Google's sign-in page
+    await check('signInReturn', async () => { const p = NAT.web(page); await wait(6000); console.log('ADB link'); const u = await within(p, 20000, 'no answer'); return must(/^com\.shihangul\.app:\/\/auth\?code=selftest/.test(u || ''), String(u)); });
+    await wait(2500);
+    await check('signInClosed', async () => { const p = NAT.web(page); await wait(6000); console.log('ADB back'); return must(await within(p, 20000, 'no answer') === null, 'not null'); });
+    await wait(2500);
     // the home-screen widget: gold foil with a shine while today's word is under it (the app hands over today's and the
     // days ahead); a tap on the gold opens the scratch card right over the widget, and rubbing it uncovers the word,
     // which the app then has uncovered too; a tap on the word opens it in the app
@@ -113,6 +134,7 @@
     });
     await shot('widget-2b-decks-after-scratch');
     await check('widgetTap', async () => {
+      Object.defineProperty(CLOUD, 'user', { get: () => ({ id: 'test', email: 'test@example.com', name: 'Test' }), configurable: true });
       nav('#/read'); await wait(1200);
       console.log('ADB widget-tap Word of the day');
       for (let i = 0; i < 50 && !document.querySelector('.hdx'); i++) await wait(500);
@@ -159,6 +181,7 @@
     // script, so the widgets' own views draw what the home screen would show, from what the app handed over
     // (WidgetPlugin.render, in test builds only), for today and for tomorrow; simulator.sh checks the system knows them
     closeSheet(); await wait(700);
+    Object.defineProperty(CLOUD, 'user', { get: () => ({ id: 'test', email: 'test@example.com', name: 'Test' }), configurable: true });
     const W = Capacitor.Plugins.Widget, tomorrow = dayStart(Date.now(), 1) + 3600e3;
     const word = { day: dayKey(Date.now()), h: '친구', p: '친구', e: 'friend', lv: 1, py: '', en: ['friend'] };
     const ahead = { day: dayKey(dayStart(Date.now(), 1)), h: '물', p: '물', e: 'water', lv: 1, py: '', en: ['water'] };
@@ -225,6 +248,7 @@
     db.days = JSON.parse(daysWas); db.roundFrom = fromWas;   // the pretended streak goes again, and its "3 day streak!" page with it
     document.querySelector('[data-act="mo-close"]')?.click(); await wait(700);
     nav('#/'); await wait(700);
+    window.acctGate = () => {}; Object.defineProperty(CLOUD, 'user', { get: () => null, configurable: true });
     await shot('6-reminder', async () => { closeSheet(); await wait(700); remindSheet(); });
     await shot('7-safari', async () => { closeSheet(); await wait(700); await check('safari', () => { webPage('privacy.html'); return true; }); });   // last but one: it covers the app
     await shot('8-notification-question', () => { remindSet(true, 19); });   // the phone's own question comes up
