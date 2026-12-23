@@ -17657,6 +17657,7 @@ const autoPinyin = hz => {
 
 /* ---------- sheets ---------- */
 function openSheet(html, mount) {
+  tourDrop();   // from ShiHanzi 3.45.413: a sheet opened by code while the tour shows: the tour card covered it (and its email box)
   const root = $('#sheet-root'); S.onSheetClose = null;
   root.innerHTML = `<div class="scrim" data-act="close-sheet"></div><div class="sheet" role="dialog"><div class="handle"></div>${html}</div>`;
   root.offsetHeight; root.classList.add('open');
@@ -19681,7 +19682,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.71';
+const APP_VERSION = '0.1.72';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
@@ -22024,6 +22025,7 @@ function tourShow(o) {   // o: { sel, step, of, title, text, next ('Next' | 'Got
   requestAnimationFrame(() => el.classList.add('on'));
   return el;
 }
+function tourDrop() { const t = $('#tour'); if (!t) return; t._unplace?.(); t.remove(); document.documentElement.classList.remove('touring'); }
 function tourOne(k, sel, title, text) { tourMark(k); tourShow({ sel, title, text, next: 'Got it', skip: false }); }
 function tourHome() {
   tourMark('home');
