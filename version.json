@@ -1,1 +1,1 @@
-{"version": "0.1.79", "notes": "Writing quiz in the Hangul course: a wrong answer now shows the right block, then you tap Continue"}
+{"version": "0.1.80", "notes": "Writing: the light character no longer stays missing when the connection is slow or stuck"}
