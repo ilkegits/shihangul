@@ -1,1 +1,1 @@
-{"version": "0.1.80", "notes": "Writing: the light character no longer stays missing when the connection is slow or stuck"}
+{"version": "0.1.81", "notes": "First writing try: a wrong answer now turns red, clears, and leaves the light letters to trace"}
