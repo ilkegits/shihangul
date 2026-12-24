@@ -111,6 +111,18 @@
     await shot('6-reminder', async () => { document.activeElement?.blur(); closeSheet(); await wait(1200); remindSheet(); });
     await shot('8-notification-question', () => { remindSet(true, 19); });   // the phone's own question comes up
     console.log('ADB back'); await wait(2500); closeSheet(); await wait(700);   // "don't allow" by Back
+    // notifications allowed: planning a note must stay in the app, never open the phone's "Alarms and reminders" settings
+    if (AND) await check('noAlarmSettings', async () => {
+      console.log('ADB allow-notes'); await wait(5000);
+      let left = false; const away = () => { if (document.hidden) left = true; };
+      document.addEventListener('visibilitychange', away);
+      try {
+        NAT.setRem(true, 19);
+        const n = await within(NAT.planReminders([{ id: 77, at: Date.now() + 36e5, title: 'Test', body: 'Test', go: 'home', kind: 'nudge' }]), 20000, 'no answer');
+        await wait(3000);
+        return must(n === 1 && !left, `planned ${n}, left the app: ${left}`);
+      } finally { document.removeEventListener('visibilitychange', away); await NAT.planReminders(); NAT.setRem(false, 19); }
+    });
     // a real tap first, as a person always makes before going anywhere: the phone's browser lets Back skip steps that a page
     // added before anyone touched it (the sign-in typing check comes later). The tap
     // lands on a see-through cover, so nothing in the app is pressed
