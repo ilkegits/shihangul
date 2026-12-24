@@ -49,11 +49,11 @@
 
   await shot('1-first-run');
   // the welcome pages' widget page: Android's button asks the home screen to add the widget; an iPhone app can't, so its
-  // button says how to add one, and its streak widget is drawn as the square it is there
+  // button says how to add one. The streak widget is drawn as a square on both
   await shot('1b-widget-page', async () => { obGo('widget'); await wait(5500); await check('widgetPage', async () => { const q = s => document.querySelector(s);
     for (let i = 0; i < 80 && !q('#wgSs img')?.naturalWidth; i++) await wait(500);   // drawn with the app's fonts: a slow simulator needs a while, and the page may be drawn again meanwhile
     const b = q('#ob .ob-dock .btn-seal'), s = q('#wgSs'), im = s?.querySelector('img');
-    return must(OB_STEPS[S.ob.i] === 'widget' && b?.dataset.ob === (AND ? 'widget-add' : 'widget-how') && im?.naturalWidth > 0 && s.classList.contains('sq') === !AND && (im.naturalWidth === im.naturalHeight) === !AND,
+    return must(OB_STEPS[S.ob.i] === 'widget' && b?.dataset.ob === (AND ? 'widget-add' : 'widget-how') && im?.naturalWidth > 0 && im.naturalWidth === im.naturalHeight,
       'the widget page is wrong: button ' + b?.dataset.ob + ', streak picture ' + im?.naturalWidth + 'x' + im?.naturalHeight); }); });
   await shot('2-sign-in-page', async () => { obGo('save'); await wait(900); await check('signInPage', () => must(OB_STEPS[S.ob.i] === 'save', 'the welcome pages do not end on the sign-in page')); });
   await check('accountNeeded', () => must(S.ob?.gate && !document.querySelector('[data-ob="nosave"]') && [...$('#frame').children].some(e => e.inert), 'the sign-in page can be skipped'));
