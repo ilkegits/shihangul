@@ -46,7 +46,7 @@ One page: `index.html` (styles, then the app). Names from ShiHanzi are kept so t
 | levels 1 to 6 (`HSK_NAME`) | TOPIK 1 to 6 |
 | `S.H` | the TOPIK word lists (`dict/topik.tsv`) |
 | `DCV.D` | the dictionary (`dict/ko-en.tsv`, senses in `dict/more/`) |
-| `RL` | the Read tab's story frames (source: `tools/stories/rl_ko.js`) |
+| `RL` | the Read tab's whole stories, paragraphs tagged 2/5/10 minutes (source: `tools/stories/rl_ko.js`, checked by `check_rl_ko.mjs`; change both copies together) |
 | `TOPICS` | the topic decks (source: `tools/topics/topics_ko.py`) |
 | `S.write`, route `#/deck/<id>/write`, free allowance `write` | the Type mode (see the English, type the Korean) |
 | `HGC`, `#/hangul` | the Hangul course: 9 lessons and the chart |
