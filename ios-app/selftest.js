@@ -24,7 +24,8 @@
       const r = await within(NAT.owned().then(() => 'answered', e => 'refused ' + e.code), 40000, 'no answer');
       return must(r.startsWith('refused'), r) && r;
     }
-    const list = await within(NAT.products(PLUS_IDS), 40000, 'no answer'), ids = await within(NAT.owned(), 40000, 'no answer');
+    const list = await within(NAT.products(PLUS_IDS), 40000, 'no answer').catch(() => within(NAT.products(PLUS_IDS), 40000, 'no answer twice')),   // the simulator's store is slow to wake on GitHub's Macs
+      ids = await within(NAT.owned(), 40000, 'no answer');
     return must(Array.isArray(list) && Array.isArray(ids), 'not lists') && { products: list.map(p => `${p.id} ${p.price} trial ${p.trial}`), owned: ids };
   });
   await check('safeContext', () => must(isSecureContext && crypto.subtle, 'no crypto: Google sign-in would be weaker'));
