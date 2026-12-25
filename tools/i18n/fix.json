@@ -2429,5 +2429,7 @@
  "iced coffee": ["café helado", "café glacé", "Eiskaffee", "café gelado", "caffè freddo"],
  "coffee machine": ["máquina de café", "machine à café", "Kaffeemaschine", "máquina de café", "macchina da caffè"],
  "morning coffee": ["café de la mañana", "café du matin", "Morgenkaffee", "café matinal", "caffè del mattino"],
- "brewed coffee": ["café de filtro", "café filtre", "Filterkaffee", "café coado", "caffè filtro"]
+ "brewed coffee": ["café de filtro", "café filtre", "Filterkaffee", "café coado", "caffè filtro"],
+ "Chart": ["Tabla", "Tableau", "Tabelle", "Tabela", "Tabella"],
+ "A consonant down the side, a vowel across the top. Tap any block to hear it.": ["Las consonantes al lado, las vocales arriba. Toca un bloque para escucharlo.", "Les consonnes sur le côté, les voyelles en haut. Touchez un bloc pour l’entendre.", "Links die Konsonanten, oben die Vokale. Tippe auf einen Block, um ihn zu hören.", "As consoantes ao lado, as vogais em cima. Toque num bloco para ouvi-lo.", "Le consonanti di lato, le vocali in alto. Tocca un blocco per ascoltarlo."]
 }
