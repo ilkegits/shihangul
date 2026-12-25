@@ -1178,8 +1178,8 @@
  "Time well spent": "Gut investierte Zeit",
  "minutes of practice": "Übungsminuten",
  "{0}About <b>{1}</b> on each day you studied.{2}": "{0}Um<b> {1}</b> an jedem Tag, an dem du gelernt hast. {2}",
- "About <b>{0}</b> on each day you studied.": "Um<b> {0}</b> an jedem Tag, an dem du gelernt hast.",
- "That’s <b>{0} hours</b> of Korean.": "Das ist <b> {0} Stunden</b> Koreanisch.",
+ "About <b>{0}</b> on each day you studied.": "Etwa <b>{0}</b> an jedem Lerntag.",
+ "That’s <b>{0} hours</b> of Korean.": "Das sind <b>{0} Stunden</b> Koreanisch.",
  "Small steps count.": "Kleine Schritte zählen.",
  "Your word bank grew": "Deine Wortdatenbank ist gewachsen",
  "new {0}": "neu {0}",
@@ -2642,7 +2642,7 @@
  "<b lang=\"ko\">{0}</b> is a form of": "<b lang=\"ko\"> {0}</b>ist eine Form von",
  "<b lang=\"ko\">{0}</b> with <b lang=\"ko\">{1}</b> on the end": "<b lang=\"ko\"> {0}</b>mit<b lang=\"ko\"> {1}</b> am Ende",
  "Words": "Worte",
- "Sounds like “{0}”": "Klingt wie „ {0} ”",
+ "Sounds like “{0}”": "Klingt wie „{0}“",
  "“{0}” sounds like a form of": "„{0}“ klingt nach einer Form von",
  "Letter by letter": "Buchstabe für Buchstabe",
  "Its forms": "Seine Formen",
@@ -5683,5 +5683,7 @@
  "Type a Korean word with the keys below. <b>ABC</b> switches to your own keyboard for {0}English or romanization.": "Geben Sie mit den folgenden Tasten ein koreanisches Wort ein. <b>ABC</b> schaltet auf Ihre eigene Tastatur um {0} Englisch oder Romanisierung.",
  "your language,": "deine Sprache,",
  "Coréen, romanisation, français ou anglais": "Coréen, romanisation, français ou anglais",
- "Coreano, romanización, español o inglés": "Coreano, romanización, español o inglés"
+ "Coreano, romanización, español o inglés": "Coreano, romanización, español o inglés",
+ "Means “{0}”": "Bedeutet „{0}“",
+ "You’re new here! | Let’s set you up first.": "Du bist neu hier! | Richten wir erst alles ein."
 }
