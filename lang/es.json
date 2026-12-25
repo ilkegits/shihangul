@@ -1807,7 +1807,7 @@
  "there are (…of them)": "hay (…de ellos)",
  "village": "aldea",
  "(saying) it would": "(diciendo) lo haría",
- "I; me": "yo",
+ "I; me": "Yo",
  "cup (counting)": "taza (contando)",
  "wife": "esposa",
  "still; not yet": "aún; aún no",
@@ -2643,7 +2643,7 @@
  "<b lang=\"ko\">{0}</b> with <b lang=\"ko\">{1}</b> on the end": "<b lang=\"ko\"> {0}</b>con<b lang=\"ko\"> {1}</b> al final",
  "Words": "Palabras",
  "Sounds like “{0}”": "Suena como \" {0} \"",
- "“{0}” sounds like a form of": "“ {0} \"suena como una forma de",
+ "“{0}” sounds like a form of": "“{0}” suena como una forma de",
  "Letter by letter": "Letra por letra",
  "Its forms": "Sus formas",
  "{0}In your word bank": "{0}En tu banco de palabras",
@@ -5658,5 +5658,14 @@
  "Couldn’t load that language. Are you online?": "No se pudo cargar ese idioma. ¿Tienes conexión a internet?",
  "있어요/없어요: there is, I have": "있어요/없어요: hay, tengo",
  "There is / have": "Hay / tener",
- "Place": "Lugar"
+ "Place": "Lugar",
+ "a form of": "forma de",
+ "is a form of": "es una forma de",
+ "coffee fruit, coffee powder": "fruto del café, café en polvo",
+ "cafe, coffee shop": "cafetería",
+ "coffee shop, coffeehouse": "cafetería",
+ "ice coffee, iced coffee": "café helado",
+ "coffee machine": "máquina de café",
+ "morning coffee": "café de la mañana",
+ "brewed coffee": "café de filtro"
 }

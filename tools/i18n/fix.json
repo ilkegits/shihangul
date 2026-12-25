@@ -2417,5 +2417,17 @@
  "Story time": ["Hora del cuento", "L’heure du conte", "Zeit für Geschichten", "Hora da história", "L’ora della storia"],
  "Story time: {0}": ["Hora del cuento: {0}", "L’heure du conte: {0}", "Zeit für die Geschichte: {0}", "Hora da história: {0}", "L’ora della storia: {0}"],
  "Story time:": ["Hora del cuento:", "L’heure du conte:", "Zeit für die Geschichte:", "Hora da história:", "L’ora della storia:"],
- "{0}Add to my words": ["{0}Guardar palabra", "{0}Garder le mot", "{0}Wort merken", "{0}Guardar palavra", "{0}Salva parola"]
+ "{0}Add to my words": ["{0}Guardar palabra", "{0}Garder le mot", "{0}Wort merken", "{0}Guardar palavra", "{0}Salva parola"],
+ "a form of": ["forma de", "forme de", "Form von", "forma de", "forma di"],
+ "is a form of": ["es una forma de", "est une forme de", "ist eine Form von", "é uma forma de", "è una forma di"],
+ "“{0}” sounds like a form of": ["“{0}” suena como una forma de", "« {0} » ressemble à une forme de", "„{0}“ klingt nach einer Form von", "“{0}” parece uma forma de", "“{0}” suona come una forma di"],
+ "coffee fruit, coffee powder": ["fruto del café, café en polvo", "fruit du café, café en poudre", "Kaffeekirsche, Kaffeepulver", "fruto do café, café em pó", "frutto del caffè, caffè in polvere"],
+ "coffee fruit, coffee powder; coffee": ["fruto del café, café en polvo; café", "fruit du café, café en poudre; café", "Kaffeekirsche, Kaffeepulver; Kaffee", "fruto do café, café em pó; café", "frutto del caffè, caffè in polvere; caffè"],
+ "cafe, coffee shop": ["cafetería", "café", "Café", "cafeteria", "caffetteria"],
+ "coffee shop, coffeehouse": ["cafetería", "café", "Café", "cafeteria", "caffetteria"],
+ "ice coffee, iced coffee": ["café helado", "café glacé", "Eiskaffee", "café gelado", "caffè freddo"],
+ "iced coffee": ["café helado", "café glacé", "Eiskaffee", "café gelado", "caffè freddo"],
+ "coffee machine": ["máquina de café", "machine à café", "Kaffeemaschine", "máquina de café", "macchina da caffè"],
+ "morning coffee": ["café de la mañana", "café du matin", "Morgenkaffee", "café matinal", "caffè del mattino"],
+ "brewed coffee": ["café de filtro", "café filtre", "Filterkaffee", "café coado", "caffè filtro"]
 }
