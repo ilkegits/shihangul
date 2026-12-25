@@ -5653,5 +5653,7 @@
  "TOPIK {0}": "TOPIK {0}",
  "Write <b>{0}</b>: follow the red arrow.": "Scrivi <b>{0}</b>: segui la freccia rossa.",
  "On": "Attivo",
- "That’s how characters stick. Today’s cards are ready.": "Così i caratteri restano. Le carte di oggi sono pronte."
+ "That’s how characters stick. Today’s cards are ready.": "Così i caratteri restano. Le carte di oggi sono pronte.",
+ "Language": "Lingua",
+ "Couldn’t load that language. Are you online?": "Impossibile caricare questa lingua. Sei online?"
 }
