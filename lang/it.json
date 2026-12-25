@@ -951,7 +951,7 @@
  "Go to your decks": "Vai ai tuoi mazzi",
  "Listening is off for 15 minutes": "L’ascolto è interrotto per 15 minuti",
  "A consonant down the side, a vowel across the top. Tap any block to hear it.": "Una consonante lungo il lato, una vocale nella parte superiore. Tocca qualsiasi blocco per ascoltarlo.",
- "The basic letters": "Le lettere fondamentali",
+ "The basic letters": "Le lettere di base",
  "More vowels": "Più vocali",
  "Move the Hangul course under Topic decks": "Sposta il corso Hangul sotto i mazzi degli argomenti",
  "Hangul course": "Corso Hangul",
@@ -5655,5 +5655,8 @@
  "On": "Attivo",
  "That’s how characters stick. Today’s cards are ready.": "Così i caratteri restano. Le carte di oggi sono pronte.",
  "Language": "Lingua",
- "Couldn’t load that language. Are you online?": "Impossibile caricare questa lingua. Sei online?"
+ "Couldn’t load that language. Are you online?": "Impossibile caricare questa lingua. Sei online?",
+ "있어요/없어요: there is, I have": "있어요/없어요: c’è, ho",
+ "There is / have": "C’è / avere",
+ "Place": "Luogo"
 }

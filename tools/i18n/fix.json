@@ -2364,5 +2364,33 @@
   "Etwa {0} Minuten. Dreh jede Karte um und sag, ob du sie wusstest.",
   "Cerca de {0} minutos. Vire cada cartão e diga se você sabia.",
   "Circa {0} minuti. Gira ogni carta e di’ se la sapevi."
+ ],
+ "The basic letters": [
+  "Las letras básicas",
+  "Les lettres de base",
+  "Die Grundbuchstaben",
+  "As letras básicas",
+  "Le lettere di base"
+ ],
+ "있어요/없어요: there is, I have": [
+  "있어요/없어요: hay, tengo",
+  "있어요/없어요 : il y a, j’ai",
+  "있어요/없어요: es gibt, ich habe",
+  "있어요/없어요: há, eu tenho",
+  "있어요/없어요: c’è, ho"
+ ],
+ "There is / have": [
+  "Hay / tener",
+  "Il y a / avoir",
+  "Es gibt / haben",
+  "Há / ter",
+  "C’è / avere"
+ ],
+ "Place": [
+  "Lugar",
+  "Lieu",
+  "Ort",
+  "Lugar",
+  "Luogo"
  ]
 }
