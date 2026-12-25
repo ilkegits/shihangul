@@ -2633,6 +2633,7 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .dc-ldef{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:1px;font-size:14px;line-height:1.35;color:var(--ink-2)}
 .dc-ldef b{margin:0 4px 0 2px;font-weight:700;color:var(--ink)}
 .dc-ldef b:first-child{margin-left:0}
+.dc-len{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:12.5px;line-height:1.35;color:var(--muted)}
 .dc-lnote{margin:18px 16px;font-size:15px;color:var(--muted)}
 .dc-write{position:absolute;right:16px;bottom:calc(var(--tabh) + 24px + env(safe-area-inset-bottom));width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--paper);box-shadow:0 10px 22px -10px rgba(15,22,40,.6)}
 .dc-write svg{width:24px;height:24px}
@@ -2654,6 +2655,7 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .dcc .fc-ch{margin-top:4px}
 .dcc .fc-py{margin-top:4px}
 .dcc-en{font:500 calc(18px * var(--fcs,1))/1.35 var(--display);letter-spacing:0;color:var(--muted);padding:0 8px}
+.dcc-e2{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;padding:0 8px;font-size:13px;line-height:1.35;color:var(--muted);opacity:.8}
 .dcc-foot{position:absolute;bottom:14px;left:44px;right:44px;font-size:12.5px;color:var(--muted);font-family:var(--ui),var(--hanzi)}
 .dcc .hs-tabs{flex-wrap:wrap;margin:0 0 12px}
 .dcc .hs-tzg,.dcc .hs-tzg *{touch-action:pan-y}   /* a swipe on the box turns the card like anywhere else */
@@ -5108,6 +5110,7 @@ html.kb-up .dc-kbon,html.kb-soon .dc-kbon{bottom:16px}
 .kd-senses li::before{content:counter(kd);position:absolute;left:0;top:12px;width:21px;height:21px;border-radius:50%;background:var(--fill);font:700 12px/21px var(--ui);text-align:center;color:var(--ink-2)}
 .kd-senses.one li{padding-left:0}
 .kd-senses.one li::before{display:none}
+.kd-senses .kd-e2{display:block;margin-top:1px;font-size:13px;line-height:1.35;color:var(--muted)}
 .kd-senses li>b{font-size:17px;font-weight:650;line-height:1.3;color:var(--ink)}
 .kd-ex{margin:3px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
 .kd-ph{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
@@ -17969,7 +17972,7 @@ function cardSheet(cardId) {
           const r = rows()[E.reading], ms = r ? [...new Set(meanings(r).map(plainMeaning))] : [], h = S.H?.byHz.get(E.hanzi);
           if (h && !ms.length) ms.push(meanOf(h));
           if (!E.enDirty && ms[0]) { fen.value = ms[0]; E.autoEn = true; }
-          means.innerHTML = ms.length > 1 && !E.enFirst ? ms.slice(0, 8).map(m => `<button class="mean" data-m="${esc(m)}">${esc(m)}</button>`).join('') : '';
+          means.innerHTML = ms.length > 1 && !E.enFirst ? ms.slice(0, 8).map(m => `<button class="mean" data-m="${esc(m)}"${r ? ownText(r) : ''}>${esc(m)}</button>`).join('') : '';
           sugs.innerHTML = '';   // the word is chosen: its meanings show instead (the row stays as room)
           return;
         }
@@ -18131,7 +18134,7 @@ function cardSheet(cardId) {
         const pinyin = curPy();
         LOG.add(c ? 'card-edit' : 'card-add', { en, hz, pinyin });
         if (c) Object.assign(c, { en, hanzi: hz, pinyin });
-        else d.cards.push({ id: uid(), en, hanzi: hz, pinyin, created: Date.now(), hist: [] });
+        else d.cards.push({ id: uid(), en, hanzi: hz, pinyin, ...ownLang(), created: Date.now(), hist: [] });
         save(); return true;
       };
       if (c) btn.onclick = () => { if (commit()) { closeSheet(); render(); toast('Saved'); } };
@@ -18197,9 +18200,35 @@ function cardSheet(cardId) {
    dict/zh-en.tsv: CC-CEDICT (CC BY-SA 4.0, mdbg.net) ranked by word frequency (jieba, MIT); rebuild with tools/build_dict.py.
    One line per word, most common first: simplified <TAB> pinyin <TAB> meanings. Every CC-CEDICT word is in it, so quick add
    only takes real words. Loaded on first quick add, then kept offline. */
+/* The dictionary in the app's language (ilkem 2026-12-25: "if the phone is German and the app is German, then it should be German
+   to Korean", and both that language and English show up in a search). dict/<lang>/words.tsv holds the common words' meanings
+   (tools/build_dict_langs.py): row.t, next to the English row.e. A word without one yet shows its English alone. The file is
+   looked up by the word's place in the English file, and the word itself must match, so a file from another build is left out
+   word by word instead of showing wrong meanings. English phones load nothing. */
+const DL = {
+  de: { name: 'German', type: 'Koreanisch, Umschrift, Deutsch oder Englisch', art: /^(der|die|das|ein|eine|einen|zu|sich|etw\.|jmdn?\.) / },
+  fr: { name: 'French', type: 'Coréen, romanisation, français ou anglais', art: /^(le|la|les|un|une|des|se|a|de) |^[ls]'/ },
+  it: { name: 'Italian', type: 'Coreano, romanizzazione, italiano o inglese', art: /^(il|lo|la|i|gli|le|un|uno|una) |^(l|un)'/ },
+  es: { name: 'Spanish', type: 'Coreano, romanización, español o inglés', art: /^(el|la|los|las|un|una|unos|unas) / },
+  pt: { name: 'Portuguese', type: 'Coreano, romanização, português ou inglês', art: /^(o|a|os|as|um|uma|uns|umas) / },
+};
+const dlCode = () => DL[window.SHI_LANG?.now] ? SHI_LANG.now : '', dlOwn = () => DL[dlCode()] || null;
+const dlCredit = () => { const t = dlCode() && (/es|fr/.test(dlCode()) ? '' : 'Meanings in your language: machine translation'); return t ? `<p class="muted" style="font-size:11.5px;margin:4px 2px 0">${t}</p>` : ''; };   // who wrote the meanings in the app's language
+const loadOwn = file => dlCode() ? fetch(`dict/${dlCode()}/${file}`).then(r => r.ok ? r.text() : '').then(t => t.replace(/\r/g, '')).catch(() => '') : Promise.resolve('');   // not there: English alone
+const foldOwn = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/œ/g, 'oe').replace(/’/g, "'");   // "Tür", "tur" and "TÜR" find each other
+const rowMean = row => row.t || row.e;   // what a card made from this word says
+/* a word saved with a meaning in the phone's own language carries it in l. i18n.js asks before it changes a text on screen, so
+   a card that says "bald" (soon) stays that way instead of turning into "kahl", the German for the English word "bald" */
+const ownLang = () => dlCode() ? { l: dlCode() } : {};
+let ownSaid = null, ownAt = 0;
+if (window.SHI_LANG) SHI_LANG.mine = x => {
+  if (!ownSaid || Date.now() - ownAt > 1500) { ownAt = Date.now(); ownSaid = new Set(); for (const w of [...db.bank, ...db.decks.flatMap(d => d.cards || [])]) if (w.l && w.en) ownSaid.add(w.en.trim()); }
+  return ownSaid.has(x);
+};
+const ownText = r => r.t ? ' translate="yes"' : '';   // already in the phone's language: i18n.js must not read German "bald" as English "bald"
 let dictP = null;
 function loadDict() {
-  return dictP ||= fetch('dict/ko-en.tsv').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => {
+  return dictP ||= Promise.all([fetch('dict/ko-en.tsv').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }), loadOwn('words.tsv')]).then(([t, own]) => {
     const rows = [], byHz = new Map(), byP = new Map();   // byP: by reading, in hiragana (たべる finds 食べる)
     for (const l of t.split('\n')) {
       if (!l || l[0] === '#') continue;
@@ -18208,12 +18237,13 @@ function loadDict() {
       const a = byHz.get(h); if (a) a.push(row); else byHz.set(h, [row]);
       const rk = row.rk = romaKey(h, p), b = byP.get(rk); if (b) b.push(row); else byP.set(rk, [row]);   // by romanization: hakgyo finds 학교
     }
+    for (const l of own.split('\n')) { const [i, h, m] = l.split('\t'), row = m && rows[+i]; if (row && row.h === h) row.t = m; }
     return DCV.D = { rows, byHz, byP };
   }).catch(e => { dictP = null; throw e; });
 }
 const romaKey = (h, p) => romanize(h, p, isVerbish(h)).replace(/[^a-z]/g, '');
 const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const meanings = row => row.e.split('; ');
+const meanings = row => rowMean(row).split('; ');
 /* An abbreviation you typed, as the dictionary spells it for the word you picked: "Us" for 美国 becomes "USA" (not the word
    "us", which is 我们), "tv" for 电视 becomes "TV": the entry's longest abbreviation that starts the same. Other words stay as typed. */
 function dictSpelling(D, hz, typed) {
@@ -18223,17 +18253,36 @@ function dictSpelling(D, hz, typed) {
   return ms.filter(x => caps(x) && x.startsWith(m)).sort((a, b) => b.length - a.length)[0];
 }
 const plainMeaning = m => m.replace(/^(\([^)]*\)\s*)+/, '').trim() || m;   // "(bound form) to walk" -> "to walk"
+const bareMeaning = m => { let x = m, y; while ((y = x.replace(/\s*\([^()]*\)\s*/g, ' ')) !== x) x = y; return x.trim() || m; };   // for the search: "dog (Canis (lupus) familiaris)" -> "dog"
 /* English -> Chinese: exact meanings first ("eat" finds 吃 "to eat"), then words that mention it; common words first within each group */
-function searchEnglish(D, q, max = 12) {
-  q = q.toLowerCase().trim().replace(/\s+/g, ' ').replace(/^(to|a|an|the) /, '');
+function searchEnglish(D, q, max = dlCode() ? 20 : 12) {
+  const typed = q.toLowerCase().trim().replace(/\s+/g, ' ');
+  q = typed.replace(/^(to|a|an|the) /, '');
   if (q.length < 2) return [];
   const re = new RegExp(`(^|[^a-z])${escRe(q)}($|[^a-z])`), hits = [];
   for (const row of D.rows) {
     const e = row.lc ||= row.e.toLowerCase();
     if (!e.includes(q) || !re.test(e)) continue;
-    const ms = e.split(/; |, /).map(m => plainMeaning(m).replace(/^(to|a|an|the) /, ''));   // ShiHangul: a sense lists its words with commas (to eat, have, consume)
+    const ms = e.split(/; |, /).map(m => bareMeaning(m).replace(/^(to|a|an|the) /, ''));   // ShiHangul: a sense lists its words with commas (to eat, have, consume)
     const k = ms.indexOf(q);
     hits.push([k === 0 ? 0 : k > 0 ? 1 : re.test(ms[0]) ? 2 : 3, row]);
+  }
+  /* the phone's own language: a word it means exactly comes before an exact English one, and those before words that only
+     mention it, so "Hund" and "dog" both open with the same word, and "Gift" shows poison first and then the English gift */
+  const L = dlOwn();
+  if (L) {
+    const accents = /[\u0300-\u036f]/.test(typed.normalize('NFD'));   // typed with its accents, it has them: año (year) is not ano
+    const oq = foldOwn(typed).replace(L.art, ''), ore = new RegExp(`(^|[^a-z])${escRe(oq)}($|[^a-z])`);
+    for (const h of hits) h[0] = h[0] < 2 ? h[0] + 1.5 : h[0] + 3;
+    if (oq.length > 1) for (const row of D.rows) {
+      if (!row.t) continue;
+      const e = row.tl ||= foldOwn(row.t);
+      if (!e.includes(oq) || !ore.test(e)) continue;
+      const near = row.t.toLowerCase().includes(typed.replace(L.art, '')) ? 0 : .5;
+      if (near && accents) continue;   // "schon" is schon before it is schön
+      const ss = e.split('; ').map(m => m.split(/, (?![^()]*\))/).map(x => bareMeaning(x).replace(L.art, ''))), k = ss.findIndex(x => x.includes(oq));
+      hits.push([(k === 0 ? (ss[0][0] === oq ? 0 : .4) : k > 0 ? 1 : ore.test(e.split('; ')[0]) ? 4 : 5.2) + near, row]);
+    }
   }
   hits.sort((a, b) => a[0] - b[0] || a[1].r - b[1].r);
   const seen = new Set(), out = [];
@@ -18431,7 +18480,7 @@ function DictView() {
   return `<div class="screen dc dc-kr" data-zh-keep>
     <div class="dc-top"><div class="dc-bar">
       <div class="dc-box" id="dcBox">${I.search}<input class="dc-q" id="dcIn" type="search" lang="ko" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-        enterkeyhint="search" aria-label="Search the dictionary" placeholder="Korean, romanization or English"></div>
+        enterkeyhint="search" aria-label="Search the dictionary" placeholder="${dlOwn()?.type || 'Korean, romanization or English'}"></div>
       <button class="dc-clr" id="dcClr" aria-label="Clear" hidden>${I.close}</button>
     </div></div>
     <div class="dc-list" id="dcList"></div>
@@ -18446,9 +18495,9 @@ function mountDict() {
   const paintHome = () => {
     const R = recent();
     list.innerHTML = `<div class="dc-home">
-      <p class="dc-lead">Type a Korean word with the keys below. <b>ABC</b> switches to your own keyboard for English or romanization.</p>
+      <p class="dc-lead">Type a Korean word with the keys below. <b>ABC</b> switches to your own keyboard for ${dlOwn() ? 'your language, ' : ''}English or romanization.</p>
       <div class="dc-try" id="dcTry"><span>Try</span>${DC_TRY.map(q => `<button data-q="${q}"${HANGUL.test(q) ? ' lang="ko"' : ' class="py"'}>${q}</button>`).join('')}</div>
-      ${R.length ? `<div class="dc-sec dc-rec-h">Looked up lately</div>${R.map(([h, e]) => `<button class="dc-ent-row dc-rec" data-h="${esc(h)}"><span class="dc-l1"><span class="dc-lhz" lang="ko">${esc(h)}</span></span><span class="dc-ldef">${esc(e)}</span></button>`).join('')}` : ''}
+      ${R.length ? `<div class="dc-sec dc-rec-h">Looked up lately</div>${R.map(([h, e]) => `<button class="dc-ent-row dc-rec" data-h="${esc(h)}"><span class="dc-l1"><span class="dc-lhz" lang="ko">${esc(h)}</span></span><span class="dc-ldef"${dlCode() ? ' translate="yes"' : ''}>${esc(e)}</span></button>`).join('')}` : ''}
     </div>`;
   };
   const paintList = () => {
@@ -18556,26 +18605,28 @@ const dcMeans = e => [...new Set(e.split('; '))];   // KRDict splits fine shades
 const dcSaid = r => { const ro = romaOn() ? romanize(r.h, r.p, isVerbish(r.h)) : '', sd = r.p && r.p !== r.h ? `[${r.p}]` : ''; return [ro, sd].filter(Boolean).join(' · '); };
 /* one word in the list: the word, how it is said, its kind and level, and the meanings numbered (three lines at most) */
 function dcRowHtml(r, i) {
-  const ms = dcMeans(r.e), tag = [DC_KIND[r.k] || '', r.lv ? HSK_NAME(r.lv) : ''].filter(Boolean).join(' · ');
+  const ms = dcMeans(rowMean(r)), tag = [DC_KIND[r.k] || '', r.lv ? HSK_NAME(r.lv) : ''].filter(Boolean).join(' · ');
   return `<button class="dc-ent-row" data-i="${i}"><span class="dc-l1"><span class="dc-lhz" lang="ko">${esc(r.h)}</span>`
     + `<span class="dc-lpy">${esc(dcSaid(r))}</span>${tag ? `<span class="dc-ltag">${tag}</span>` : ''}</span>`
-    + `<span class="dc-ldef">${ms.length > 1 ? ms.map((m, j) => `<b>${j + 1}</b>${esc(m)}`).join(' ') : esc(ms[0])}</span></button>`;
+    + `<span class="dc-ldef"${ownText(r)}>${ms.length > 1 ? ms.map((m, j) => `<b>${j + 1}</b>${esc(m)}`).join(' ') : esc(ms[0])}</span>${r.t ? `<span class="dc-len" translate="yes" lang="en">${esc(r.e)}</span>` : ''}</button>`;
 }
 /* the Korean dictionary's own notes for a word: per meaning its explanation, a few phrases and a sentence
    (dict/more/N.tsv: 1,000 words a file, in the dictionary's order) */
-const dcMoreP = new Map();
+const dcMoreP = new Map(), dcOwnP = new Map();
 function loadMore(r) {
   const n = Math.floor(r.r / 1000);
   if (!dcMoreP.has(n)) dcMoreP.set(n, fetch(`dict/more/${n}.tsv`).then(x => { if (!x.ok) throw new Error(x.status); return x.text(); }).then(t => t.split('\n')).catch(e => { dcMoreP.delete(n); throw e; }));
-  return dcMoreP.get(n).then(L => (L[r.r % 1000] || '').replace(/\r$/, '').split(' || ').map(s => { const [ex = '', ph = '', se = ''] = s.split(' | '); return { ex: ex.trim(), ph: ph.split(' ; ').map(x => x.trim()).filter(Boolean), se: se.trim() }; }));
+  const own = !r.t || !dlCode() ? Promise.resolve([]) : (dcOwnP.has(n) ? dcOwnP : dcOwnP.set(n, loadOwn(`more/${n}.tsv`).then(t => t.split('\n')))).get(n);   // the explanations in the phone's language
+  return Promise.all([dcMoreP.get(n), own]).then(([L, O]) => { const M = readMore(L), t = (O[r.r % 1000] || '').split(' || '); if (t.length === M.length) M.forEach((m, i) => { if (t[i]) { m.ex = t[i]; m.t = 1; } }); return M; });
+  function readMore(L) { return ( (L[r.r % 1000] || '').replace(/\r$/, '').split(' || ').map(s => { const [ex = '', ph = '', se = ''] = s.split(' | '); return { ex: ex.trim(), ph: ph.split(' ; ').map(x => x.trim()).filter(Boolean), se: se.trim() }; })); }
 }
 /* a block shown as its letters: first consonant violet, vowel pink, bottom consonant deep violet (the Hangul course's colours) */
 const hgLetters = ch => { if (!isSyl(ch)) return esc(ch); const [c, v, j] = hDec(ch); return `<i class="hg-c">${c}</i><i class="hg-v">${v}</i>${j ? `<i class="hg-j">${j}</i>` : ''}`; };
 function dictEntry(r) {
   const hz = r.h, lv = r.lv || S.H?.byHz.get(hz)?.lv || 0, has = () => !!bankHas(hz);
-  const ms = r.e.split('; '), n = [...hz].length, ro = romanize(hz, r.p, isVerbish(hz)), forms = conjTable(hz, r.k);
+  const ms = meanings(r), en = r.t && r.e.split('; ').length === ms.length ? r.e.split('; ') : [], n = [...hz].length, ro = romanize(hz, r.p, isVerbish(hz)), forms = conjTable(hz, r.k);
   const syl = [...hz].filter(isSyl);
-  db.prefs.dcRecent = [[hz, shortMeaning(r.e)], ...(db.prefs.dcRecent || []).filter(x => x[0] !== hz)].slice(0, 8); save();
+  db.prefs.dcRecent = [[hz, shortMeaning(rowMean(r))], ...(db.prefs.dcRecent || []).filter(x => x[0] !== hz)].slice(0, 8); save();
   openSheet(`<div class="kd" data-zh-keep>
     <div class="kd-top">
       <div class="kd-word" lang="ko" style="font-size:${Math.max(30, Math.min(64, Math.floor(300 / Math.max(1, n))))}px">${esc(hz)}</div>
@@ -18583,7 +18634,7 @@ function dictEntry(r) {
     </div>
     <div class="kd-how"><span class="kd-ro">${esc(ro)}</span>${r.p && r.p !== hz ? `<span class="kd-pr" lang="ko">[${esc(r.p)}]</span>` : ''}</div>
     <div class="kd-tags">${DC_KIND[r.k] ? `<span>${DC_KIND[r.k]}</span>` : ''}${lv ? `<span class="kd-lv">${HSK_NAME(lv)}</span>` : ''}</div>
-    <ol class="kd-senses${ms.length === 1 ? ' one' : ''}" id="kdSenses">${ms.map(m => `<li><b>${esc(m)}</b></li>`).join('')}</ol>
+    <ol class="kd-senses${ms.length === 1 ? ' one' : ''}" id="kdSenses">${ms.map((m, i) => `<li><b${ownText(r)}>${esc(m)}</b>${r.t && en[i] ? `<span class="kd-e2" translate="yes" lang="en">${esc(en[i])}</span>` : ''}</li>`).join('')}</ol>
     <div id="dcAddWrap"></div>
     ${syl.length && n <= 6 ? `<div class="kd-h">Letter by letter</div><div class="kd-blocks">${syl.map(c => `<span class="kd-bl"><b lang="ko">${c}</b><span lang="ko">${hgLetters(c)}</span><small>${esc(romanize(c))}</small></span>`).join('')}</div>` : ''}
     ${forms.length ? `<div class="kd-h">Its forms</div><div class="kd-forms">${forms.map(([t, f]) => `<button class="kd-form" data-act="say" data-h="${esc(f)}"><small>${t}</small><b lang="ko">${esc(f)}</b></button>`).join('')}</div>` : ''}
@@ -18598,7 +18649,7 @@ function dictEntry(r) {
       if (!e.target.closest('#dcAdd')) return;
       const inBank = has(), sel = new Set(inBank ? [] : ['bank']);
       deckPicker(sel, () => {
-        const w = { hanzi: hz, pinyin: r.p, en: shortMeaning(r.e) }, nb = sel.has('bank') && !has();
+        const w = { hanzi: hz, pinyin: r.p, en: shortMeaning(rowMean(r)), ...(r.t ? ownLang() : {}) }, nb = sel.has('bank') && !has();
         if (nb) db.bank.unshift({ id: uid(), ...w, added: Date.now(), hsk: lv || 0 });
         const into = [...sel].filter(id => id !== 'bank').map(deckById).filter(d => d && addCardTo(d, w));
         if (!nb && !into.length) return;
@@ -18611,7 +18662,7 @@ function dictEntry(r) {
     loadMore(r).then(M => {   // the explanations and phrases come in under each meaning
       if (!sh.isConnected) return;
       sh.querySelectorAll('#kdSenses li').forEach((li, i) => { const m = M[i]; if (!m) return;
-        li.insertAdjacentHTML('beforeend', (m.ex && m.ex.toLowerCase() !== ms[i].toLowerCase() ? `<p class="kd-ex">${esc(m.ex)}</p>` : '')
+        li.insertAdjacentHTML('beforeend', (m.ex && m.ex.toLowerCase() !== ms[i].toLowerCase() ? `<p class="kd-ex"${ownText(m)}>${esc(m.ex)}</p>` : '')
           + (m.ph.length ? `<p class="kd-ph" lang="ko">${m.ph.slice(0, 3).map(p => `<button data-act="say" data-h="${esc(p)}">${esc(p)}</button>`).join('')}</p>` : '')
           + (m.se ? `<button class="kd-se" lang="ko" data-act="say" data-h="${esc(m.se)}">${I.sound}<span>${esc(m.se)}</span></button>` : '')); });
     }, () => {});
@@ -18650,7 +18701,7 @@ const deckFull = d => !freeOff() && d && d.id !== 'bank' && !d.topic && d.cards.
 function addCardTo(d, w) {
   if (d.cards.some(c => c.hanzi === w.hanzi)) return false;
   if (deckFull(d)) { if (!$('#ob.pw')) setTimeout(() => paywall('deckCards'), 250); return false; }
-  d.cards.push({ id: uid(), en: w.en, hanzi: w.hanzi, pinyin: w.pinyin, created: Date.now(), hist: [] });
+  d.cards.push({ id: uid(), en: w.en, hanzi: w.hanzi, pinyin: w.pinyin, ...(w.l ? { l: w.l } : {}), created: Date.now(), hist: [] });
   return true;
 }
 function newDeckNamed(name) {
@@ -18704,7 +18755,7 @@ function deckPicker(sel, onChange, has = new Set(), single = false, bank = null,
 function quickAddSheet() {
   const sel = new Set();   // decks to also add to; kept while the pop-up stays open
   openSheet(`<h3>Add a word</h3>
-    <label class="qa-find">${I.search}<input id="qaQ" type="search" lang="ko" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Korean, romanization or English" aria-label="Find a word"></label>
+    <label class="qa-find">${I.search}<input id="qaQ" type="search" lang="ko" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${dlOwn()?.type || 'Korean, romanization or English'}" aria-label="Find a word"></label>
     <div class="en-res qa-res" id="qaRes"></div>
     <div class="group qa-decks"><button class="row" id="qaDecks"><span class="row-main"><span class="row-t">Also add to a deck</span></span><span class="row-val" id="qaDeckVal"></span><span class="chev">${I.chev}</span></button></div>`,
   sh => {
@@ -18717,7 +18768,7 @@ function quickAddSheet() {
       if (!D) { res.innerHTML = `<span class="msg">${err ? 'The dictionary could not load. Are you online?' : 'Opening the dictionary…'}</span>`; return; }
       rows = dictGroups(D, q).flatMap(g => g.rows).slice(0, 10);
       res.innerHTML = rows.length ? rows.map((r, i) => `<div class="en-row qa-row"><span class="hz" lang="ko">${esc(r.h)}</span>
-          <span class="wm"><div class="wp">${esc(dcSaid(r))}</div><div class="we">${esc(dcMeans(r.e).join('; '))}</div></span>
+          <span class="wm"><div class="wp">${esc(dcSaid(r))}</div><div class="we"${ownText(r)}>${esc(dcMeans(rowMean(r)).join('; '))}</div></span>
           <button class="qa-add${done(r) ? ' in' : ''}" data-i="${i}" aria-label="${done(r) ? 'Added' : `Add ${esc(r.h)}`}"${done(r) ? ' disabled' : ''}>${done(r) ? I.check : I.plus}</button></div>`).join('')
         : `<span class="msg">Nothing found for “${esc(q)}”. Try another spelling.</span>`;
     };
@@ -18726,9 +18777,9 @@ function quickAddSheet() {
     inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(paint, 120); });
     res.onclick = e => {
       const b = e.target.closest('.qa-add'); if (!b || b.disabled) return; const r = rows[+b.dataset.i]; if (!r) return;
-      const hz = r.h, en = shortMeaning(r.e); let w = bankHas(hz); const isNew = !w;
-      if (isNew) { w = { id: uid(), hanzi: hz, pinyin: r.p, en, added: Date.now(), hsk: r.lv || 0 }; db.bank.unshift(w); }
-      const into = decks().filter(d => addCardTo(d, { hanzi: hz, pinyin: r.p, en: w.en || en }));
+      const hz = r.h, en = shortMeaning(rowMean(r)), ln = r.t ? ownLang() : {}; let w = bankHas(hz); const isNew = !w;
+      if (isNew) { w = { id: uid(), hanzi: hz, pinyin: r.p, en, ...ln, added: Date.now(), hsk: r.lv || 0 }; db.bank.unshift(w); }
+      const into = decks().filter(d => addCardTo(d, { hanzi: hz, pinyin: r.p, en: w.en || en, ...(w.en ? (w.l ? { l: w.l } : {}) : ln) }));
       save(); LOG.add('quick-add', { hz, en, typed: inp.value.trim(), new_in_bank: isNew, decks: into.map(d => d.name) });
       if (isNew || into.length) bankBuzz();
       toast(`${isNew ? `Added ${hz} to your word bank` : `${hz} is already in your word bank`}${into.length ? ` · ${into.length === 1 ? into[0].name : plural(into.length, 'deck')}` : ''}`);
@@ -18770,7 +18821,7 @@ function BankView() {
       <div id="bankWords">${groups.map(([lv, ws]) => `<section class="bk-sec">${byHsk ? `<h3 class="bk-gh">${lv ? HSK_NAME(lv) : 'Not in TOPIK'}<span class="bk-gh-n">${ws.length}</span></h3>` : ''}
         <div class="hk-grid bk-grid">${ws.map(w => hkTile({ h: w.hanzi, p: w.pinyin }, w, `bk-t" data-act="bank-tile" data-id="${w.id}" data-st="${wStage(w)}" data-s="${esc((w.hanzi + ' ' + normPy(w.pinyin || '') + ' ' + (w.pinyin || '') + ' ' + (w.en || '')).toLowerCase())}`)).join('')}</div></section>`).join('')}</div>
       <p class="bk-none" id="bankNone" hidden></p>
-      <p class="muted" style="font-size:11.5px;margin:18px 2px 0">Meanings from the Korean Learners’ Dictionary (National Institute of Korean Language, CC BY-SA 2.0 KR)</p>
+      <p class="muted" style="font-size:11.5px;margin:18px 2px 0">Meanings from the Korean Learners’ Dictionary (National Institute of Korean Language, CC BY-SA 2.0 KR)</p>${dlCredit()}
       <div class="bk-fabgap"></div>`
     : `<div class="empty bk-empty"><div class="big">말</div><h3>Your word bank is empty</h3><p>Words you add from stories and the word of the day land here. Already know some? Tick them in a TOPIK level below, or tap + to add one.</p></div>${BankLadder()}`}
     <div class="dock${n ? ' bk-lone' : ''}"><button class="fab fab-ink" data-act="quick-add" aria-label="Add a word">${I.plus}</button>${n ? '' : `<button class="btn btn-seal wide" data-act="open-hsk">Tick words you know</button>`}</div>
@@ -19383,7 +19434,7 @@ function HskView() {
       return `<button class="row" data-act="hsk-level" data-lv="${l}" style="--sep:68px">${ring(HSK_NUM(l), L.length ? k / L.length : 0)}
         <span class="row-main"><span class="row-t">${HSK_NAME(l)}</span><span class="row-s">${k ? `${k.toLocaleString('en')} of ${L.length.toLocaleString('en')} words known` : `${L.length.toLocaleString('en')} words`}</span></span><span class="chev">${I.chev}</span></button>`;
     }).join('')}</div>
-    <p class="group-foot">The TOPIK has no official word lists. These levels come from the Korean Learners’ Dictionary, which marks each word beginner, intermediate or advanced; within each grade, more common words come first. Meanings from the same dictionary (National Institute of Korean Language, CC BY-SA 2.0 KR).</p>
+    <p class="group-foot">The TOPIK has no official word lists. These levels come from the Korean Learners’ Dictionary, which marks each word beginner, intermediate or advanced; within each grade, more common words come first. Meanings from the same dictionary (National Institute of Korean Language, CC BY-SA 2.0 KR).</p>${dlCredit()}
   </div>`;
   const L = H.levels[lv] || [], k = L.filter(r => inBank.has(r.h)).length;
   return `<div class="screen fade-in">${head}
@@ -19840,7 +19891,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.102';
+const APP_VERSION = '0.1.103';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });

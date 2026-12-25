@@ -11,6 +11,7 @@ python -X utf8 tools/build_data.py  C:/Users/ilkem/.shicards/korean-src
 | Source | What it gives | Licence |
 |---|---|---|
 | 한국어기초사전 (Korean Learners' Dictionary, National Institute of Korean Language), XML dump in `krdict/` | words, pronunciations, English meanings and explanations, example phrases, the beginner / intermediate / advanced grade | CC BY-SA 2.0 KR |
+| `ko-langs.json` (`tools/krdict_langs.py`) | the dictionary's own Spanish and French; German, Italian and Portuguese by Google Translate (`tools/build_dict_langs.py`) | CC BY-SA 2.0 KR |
 | `wikt5800.txt` (NIKL's 2003 learner word list by frequency, Wiktionary copy) | how common a word is, to order words inside a grade | CC BY-SA |
 | `ko_full.txt` (hermitdave/FrequencyWords, OpenSubtitles 2018) | word counts for words not on the NIKL list | CC BY-SA 4.0 |
 | `tatoeba/` | Korean sentences with English | CC BY 2.0 FR |

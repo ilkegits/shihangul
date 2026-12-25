@@ -1807,7 +1807,7 @@
  "there are (…of them)": "hay (…de ellos)",
  "village": "aldea",
  "(saying) it would": "(diciendo) lo haría",
- "I; me": "Yo",
+ "I; me": "yo",
  "cup (counting)": "taza (contando)",
  "wife": "esposa",
  "still; not yet": "aún; aún no",
@@ -5667,5 +5667,18 @@
  "ice coffee, iced coffee": "café helado",
  "coffee machine": "máquina de café",
  "morning coffee": "café de la mañana",
- "brewed coffee": "café de filtro"
+ "brewed coffee": "café de filtro",
+ "German": "Alemán",
+ "Koreanisch, Umschrift, Deutsch oder Englisch": "Koreanisch, Umschrift, Deutsch oder Englisch",
+ "French": "Francés",
+ "Italian": "Italiano",
+ "Coreano, romanizzazione, italiano o inglese": "Coreano, romanizzazione, italiano o inglese",
+ "Spanish": "Español",
+ "Portuguese": "Portugués",
+ "Coreano, romanização, português ou inglês": "Coreano, romanização, português ou inglês",
+ "Meanings in your language: machine translation": "Significados en español: traducción automática",
+ "Type a Korean word with the keys below. <b>ABC</b> switches to your own keyboard for {0}English or romanization.": "Escribe una palabra coreana con las teclas siguientes. <b>ABC</b> cambia a su propio teclado para {0} Inglés o romanización.",
+ "your language,": "tu idioma,",
+ "Coréen, romanisation, français ou anglais": "Coréen, romanisation, français ou anglais",
+ "Coreano, romanización, español o inglés": "Coreano, romanización, español o inglés"
 }
