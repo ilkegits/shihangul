@@ -126,11 +126,11 @@ export class Fonts {
   /* a short list of what was saved, for the build log and the licences folder */
   async readme() {
     const ofl = [...this.licences.keys()].filter(n => n.endsWith('-OFL.txt'));
-    const lines = ['Fonts used by ShiKanji, and their licences.', '',
+    const lines = ['Fonts used by ShiHangul, and their licences.', '',
       'SIL Open Font License 1.1: ' + ofl.map(n => n.replace('-OFL.txt', '')).join(', ') + ' (the *-OFL.txt files).',
       'Copies come from Google Fonts, the official distributor of these families.', '',
       ...(this.fontshare ? ['ITF Free Font License 2.0 (Fontshare-FFL.txt): Satoshi, Chillax. Official files from fontshare.com, unchanged,',
-        'used here only by ShiKanji itself, as the licence allows. They may not be copied from here for any other use.', ''] : [])];
+        'used here only by ShiHangul itself, as the licence allows. They may not be copied from here for any other use.', ''] : [])];
     await mkdir(path.join(this.dir, 'licences'), { recursive: true });
     await writeFile(path.join(this.dir, 'licences', 'README.txt'), lines.join('\n'));
     return `${this.files.size + (this.fontshare ? 8 : 0)} font files, ${this.licences.size} licences`;

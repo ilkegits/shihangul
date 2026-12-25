@@ -69,7 +69,7 @@ ShiHanzi apply. Write mode is handwriting (since 0.1.30, checked by Google's han
 
 ## Ship without asking
 
-Published on 2026-12-12 with ilkem's yes: GitHub Pages from `main` (repo root). ilkem's standing rule (said
+Published on 2026-12-12 with ilkem's yes: GitHub Pages from `main` (repo root). Since 0.1.84 (2026-12-25) the **Website** workflow (`.github/workflows/pages.yml`, `tools/build-site.mjs`) publishes each push and serves every font from the site itself; a new font must be added to `tools/fonts.mjs` or the build fails. ilkem's standing rule (said
 2026-12-12, "Yes, ship freely"): when a change is finished and verified, commit it and push it live. Do not ask
 first, and never offer "commit?" or "push?". Still ask before force-pushes, rewriting history, Supabase changes, or
 publishing anywhere other than this repo. To release a change: bump
