@@ -35,8 +35,8 @@ struct StreakProvider: TimelineProvider {
 struct WordWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: ShiShared.wordKind, provider: WordProvider()) { WordView(entry: $0) }
-            .configurationDisplayName("Word of the day")
-            .description("A new Korean word every day. Tap the gold to uncover it.")
+            .configurationDisplayName(shiTr("Word of the day"))
+            .description(shiTr("A new Korean word every day. Tap the gold to uncover it."))
             .supportedFamilies([.systemSmall])
             .contentMarginsDisabled()
     }
@@ -45,8 +45,8 @@ struct WordWidget: Widget {
 struct StreakWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: ShiShared.streakKind, provider: StreakProvider()) { StreakFamilyView(entry: $0) }
-            .configurationDisplayName("Streak")
-            .description("Your day streak, and whether you have practised today.")
+            .configurationDisplayName(shiTr("Streak"))
+            .description(shiTr("Your day streak, and whether you have practised today."))
             .supportedFamilies([.systemSmall, .systemMedium])
             .contentMarginsDisabled()
     }
