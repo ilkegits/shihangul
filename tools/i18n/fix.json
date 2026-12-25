@@ -2457,5 +2457,7 @@
  "letter; character": ["", "", "Buchstabe; Schriftzeichen", "", ""],
  "Today’s character is not picked yet (the TOPIK list is still loading).": ["", "", "Das heutige Zeichen ist noch nicht ausgewählt (die TOPIK-Liste wird noch geladen).", "", ""],
  "Characters, sounds and stories follow your pick. Change it any time with the flag at the top.": ["", "", "Zeichen, Geräusche und Geschichten folgen deiner Wahl. Mit der Flagge oben kannst du es jederzeit ändern.", "", ""],
- "I; me": ["yo", "je", "ich", "eu", "io"]
+ "I; me": ["yo", "je", "ich", "eu", "io"],
+ "Means “{0}”": ["Significa “{0}”", "Signifie « {0} »", "Bedeutet „{0}“", "Significa “{0}”", "Significa “{0}”"],
+ "Sounds like “{0}”": ["Suena como “{0}”", "Se prononce comme « {0} »", "Klingt wie „{0}“", "Soa como “{0}”", "Suona come “{0}”"]
 }

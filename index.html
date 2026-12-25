@@ -18226,6 +18226,12 @@ if (window.SHI_LANG) SHI_LANG.mine = x => {
   return ownSaid.has(x);
 };
 const ownText = r => r.t ? ' translate="yes"' : '';   // already in the phone's language: i18n.js must not read German "bald" as English "bald"
+/* the meanings in the phone's language made ready for the search a little at a time, so the first letter typed does not wait for them */
+function foldSoon(rows) {
+  let i = 0;
+  const go = () => { const end = performance.now() + 8; while (i < rows.length && performance.now() < end) { const r = rows[i++]; if (r.t) r.tl ||= foldOwn(r.t); } if (i < rows.length) setTimeout(go, 25); };
+  if (dlCode()) setTimeout(go, 200);
+}
 let dictP = null;
 function loadDict() {
   return dictP ||= Promise.all([fetch('dict/ko-en.tsv').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }), loadOwn('words.tsv')]).then(([t, own]) => {
@@ -18238,6 +18244,7 @@ function loadDict() {
       const rk = row.rk = romaKey(h, p), b = byP.get(rk); if (b) b.push(row); else byP.set(rk, [row]);   // by romanization: hakgyo finds 학교
     }
     for (const l of own.split('\n')) { const [i, h, m] = l.split('\t'), row = m && rows[+i]; if (row && row.h === h) row.t = m; }
+    foldSoon(rows);
     return DCV.D = { rows, byHz, byP };
   }).catch(e => { dictP = null; throw e; });
 }
@@ -18584,8 +18591,9 @@ function dictGroups(D, q) {
     more.sort((a, b) => (a.lv || 9) - (b.lv || 9) || a.rk.length - b.rk.length || a.r - b.r).slice(0, 15).forEach(r => said.push(r)); }
   const means = searchEnglish(D, q, 30), gs = [];
   const forms = !exactSaid && key.length >= 4 ? (romaForms(D).get(key) || []).filter(r => !seen.has(r.h)) : [];   // saranghae: 사랑해, a form of 사랑하다
-  const gSaid = { head: `Sounds like “${esc(q)}”`, rows: said }, gMeans = { head: `Means “${esc(q)}”`, rows: means };
-  if (forms.length) gs.push({ head: `“${esc(q)}” sounds like a form of`, rows: forms });
+  const title = t => `<span translate="yes">${(window.SHI_T?.(t) || t).replace('{0}', () => esc(q))}</span>`;   // what was typed stays as typed ("école", "dog")
+  const gSaid = { head: title('Sounds like “{0}”'), rows: said }, gMeans = { head: title('Means “{0}”'), rows: means };
+  if (forms.length) gs.push({ head: title('“{0}” sounds like a form of'), rows: forms });
   for (const g of exactSaid || !means.length ? [gSaid, gMeans] : [gMeans, gSaid]) if (g.rows.length) gs.push(g);
   if (gs.length === 1 && gs[0] === gMeans) gs[0].head = '';
   return gs;
@@ -19891,7 +19899,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.104';
+const APP_VERSION = '0.1.105';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });

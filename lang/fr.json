@@ -2642,7 +2642,7 @@
  "<b lang=\"ko\">{0}</b> is a form of": "<b lang=\"ko\"> {0}</b>est une forme de",
  "<b lang=\"ko\">{0}</b> with <b lang=\"ko\">{1}</b> on the end": "<b lang=\"ko\"> {0}</b>avec<b lang=\"ko\"> {1}</b> à la fin",
  "Words": "Mots",
- "Sounds like “{0}”": "On dirait \" {0} »",
+ "Sounds like “{0}”": "Se prononce comme « {0} »",
  "“{0}” sounds like a form of": "« {0} » ressemble à une forme de",
  "Letter by letter": "Lettre par lettre",
  "Its forms": "Ses formes",
@@ -5680,5 +5680,6 @@
  "Type a Korean word with the keys below. <b>ABC</b> switches to your own keyboard for {0}English or romanization.": "Tapez un mot coréen avec les touches ci-dessous. <b>ABC</b> passe à votre propre clavier pour {0} Anglais ou romanisation.",
  "your language,": "votre langue,",
  "Coréen, romanisation, français ou anglais": "Coréen, romanisation, français ou anglais",
- "Coreano, romanización, español o inglés": "Coreano, romanización, español o inglés"
+ "Coreano, romanización, español o inglés": "Coreano, romanización, español o inglés",
+ "Means “{0}”": "Signifie « {0} »"
 }
