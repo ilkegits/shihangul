@@ -12237,7 +12237,7 @@ const gramDb = () => { const g = db.gram ||= {}; g.side ||= 's'; g.read ||= {}; 
 const GR = { lv: {}, p: null }, GR_LV = [1, 2, 3, 4, 5, 6], GR_FILE = l => 'topik' + l, GR_LAB = l => HSK_NAME(l);
 function loadGram() {
   return GR.p ||= Promise.all(GR_LV.map(l => fetch(`${window.SHI_DIR || ''}grammar/${GR_FILE(l)}.json?v=${APP_VERSION}`).then(r => r.ok ? r.json() : null)
-    .then(d => { if (d && Array.isArray(d.notes)) GR.lv[l] = d; }, () => {})))
+    .then(d => { if (d && Array.isArray(d.notes)) { if (window.SHI_DIR) window.SHI_LANG.notes?.(d); GR.lv[l] = d; } }, () => {})))
     .then(() => { if (!GR_LV.some(l => GR.lv[l])) GR.p = null; });   // offline the first time: try again next time
 }
 const grHas = () => GR_LV.some(l => GR.lv[l]);
@@ -19899,7 +19899,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.106';
+const APP_VERSION = '0.1.107';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
