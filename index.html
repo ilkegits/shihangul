@@ -5547,7 +5547,7 @@ html.kb-up .dc-kbon,html.kb-soon .dc-kbon{bottom:16px}
 .hgc-mx{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:22px;margin-bottom:auto}
 .hgc-mx .tqs-opts{margin-top:0}
 .hgc-tq .tqs-opt b[lang]{font-size:30px}
-.hgc-tq .tqs-opt.hsel{box-shadow:0 0 0 2.5px var(--ink-2),0 3px 0 2.5px color-mix(in srgb,var(--ink-2) 40%,#E6DFF1)}
+.hgc-tq .tqs-opt.hsel{background:#ECEAF1;box-shadow:0 0 0 2.5px #ADA9BA,0 3px 0 2.5px color-mix(in srgb,#ADA9BA 55%,#E6DFF1)}   /* ilkem: picked is grey, never near black */
 /* 0.1.39 (ilkem: "if there's nothing behind ... there should not be a spinning option"): the rows (How do you say it?, match
    pairs) show nothing new once found, so the right one only turns jade. Only cards whose back holds more turn over: the
    listening cards and the built block, with their romaji */
@@ -5558,7 +5558,6 @@ html.kb-up .dc-kbon,html.kb-soon .dc-kbon{bottom:16px}
 .hgc-tq .hgc-keys{display:flex;gap:10px;justify-content:center;width:100%;margin-top:12px}
 .hgc-tq .hgc-keys .tqs-opt{flex:1;max-width:76px;min-height:66px;padding:0}
 .hgc-tq .hgc-keys .tqs-opt.c b{color:var(--hg-c)}.hgc-tq .hgc-keys .tqs-opt.v b{color:var(--hg-v)}
-.hgc-tq .hgc-keys .tqs-opt.hsel{background:var(--paper)}
 .hgc-tq .tq-body>.hgc-keys:last-child{margin-bottom:auto}
 @media (prefers-reduced-motion:reduce){.hgc-tq .qb-card.hgc-built.yes{animation:none}}
 .hgc-score .xp-amt{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
@@ -19899,7 +19898,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.111';
+const APP_VERSION = '0.1.112';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
