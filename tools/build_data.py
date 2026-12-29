@@ -273,7 +273,7 @@ with open(os.path.join(OUT, 'ko-en.tsv'), 'w', encoding='utf8', newline='\n') as
             'word, pronunciation when it differs from the spelling, meanings (one sense between each "; "), kind, level. Built by tools/build_data.py\n')
     for e in entries:
         f.write(f"{e['w']}\t{e['p']}\t{'; '.join(x.replace('; ', ', ') for x in e['gl'])}\t{e['kind']}\t{row_level(e)}\n")
-        more_lines.append(' || '.join(f"{d} | {' ; '.join(ph)} | {' ; '.join(se)}" for d, ph, se in e['more']).replace('\t', ' ').replace('\n', ' '))
+        more_lines.append(' || '.join(f"{d} | {' ; '.join(ph)} | {' ; '.join(se)}" for d, ph, se in e['more']).replace('\t', ' ').replace('\n', ' ').replace('colorless, orderless,', 'colorless, odorless,'))   # KRDict's own typo, in the water entry
 # dict/more/N.tsv: lines N*1000 .. N*1000+999 of ko-en.tsv (not counting its first comment line). For each sense: KRDict's English
 # explanation | example phrases split by " ; " | one example sentence; senses split by " || "
 for i in range(0, len(more_lines), 1000):

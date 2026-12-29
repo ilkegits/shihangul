@@ -70,6 +70,7 @@ img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 body{
   background:var(--paper); color:var(--ink); font-family:var(--ui); font-size:15px; line-height:1.45;
   -webkit-font-smoothing:antialiased; overscroll-behavior-y:none;
+  word-break:keep-all; overflow-wrap:break-word;   /* Korean breaks at its spaces, never inside a word (생 / 각하고); only a word too long for the line is cut */
 }
 body::before{ /* rice-paper grain */
   content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5; mix-blend-mode:multiply;
@@ -1183,7 +1184,7 @@ aside.side{position:absolute;top:0;right:0;bottom:0;width:min(78%,300px);display
 .pf:empty::before{content:attr(data-ph);position:absolute;left:0;top:0;color:var(--muted);pointer-events:none;white-space:nowrap}
 .ac-word{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;padding:3px 0}
 .ac-word[hidden]{display:none}
-.ac-word .hz{font:400 26px/1.2 var(--hanzi);letter-spacing:.03em;color:var(--ink);word-break:break-all}
+.ac-word .hz{font:400 26px/1.2 var(--hanzi);letter-spacing:.03em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
 .ac-word .py{font-size:12.5px;line-height:1.3;color:var(--seal)}
 .ac-bk{flex:none;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:var(--ink-2)}
 .ac-bk[hidden]{display:none}
@@ -1315,7 +1316,7 @@ aside.side{position:absolute;top:0;right:0;bottom:0;width:min(78%,300px);display
 .wrap-gone{pointer-events:none}   /* the card you just left, on its way out (stepCard) */
 #app:has(.wrap-gone){overflow-x:visible}   /* it slides past the middle column on a laptop instead of being cut off at its edge */
 .face-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px 18px 34px;text-align:center}
-.fc-ch{font-family:var(--hanzi);font-weight:600;line-height:1.05;word-break:break-all;color:var(--ink)}
+.fc-ch{font-family:var(--hanzi);font-weight:600;line-height:1.05;word-break:keep-all;overflow-wrap:anywhere;color:var(--ink)}
 .fc-py{font-size:calc(24px * var(--fcs,1));font-weight:700;color:var(--seal);display:flex;align-items:center;gap:6px;letter-spacing:.01em}
 .fc-py .icon-btn{flex:none;width:38px;height:38px;color:var(--seal);background:var(--seal-soft)}
 /* 3.45.59 (ilkem: "the feiji card you gave me on the onboarding, I want my flashcards to look like that"): the onboarding's
@@ -1348,7 +1349,7 @@ aside.side{position:absolute;top:0;right:0;bottom:0;width:min(78%,300px);display
 /* 3.45.55: the card counter sits above the card, so the progress bar gets the room in the top bar */
 .st-count{position:absolute;top:2px;left:0;right:0;margin:0;text-align:center;font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none}
 .face .foot{position:absolute;bottom:14px;left:0;right:0;font-size:12.5px;color:var(--muted)}
-.hz{font-family:var(--hanzi);line-height:1.12;letter-spacing:.02em;word-break:break-all}
+.hz{font-family:var(--hanzi);line-height:1.12;letter-spacing:.02em;word-break:keep-all;overflow-wrap:anywhere}
 .py{font-size:17px;color:var(--seal);margin-top:14px;letter-spacing:.03em}
 .en{font-family:var(--display);font-weight:500;line-height:1.15;color:var(--ink)}
 .hint{text-align:center;font-size:12.5px;color:var(--muted);margin:4px 0 0;transition:opacity .6s;height:18px}
@@ -1754,7 +1755,7 @@ html.kb-up .sheet{max-height:calc(100% - var(--kb) - 8px)}
 .acct-who small{color:var(--muted);font-size:13.5px}
 .acct-face{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--seal);color:var(--seal-ink);font:700 19px var(--display)}
 .compose{display:flex;align-items:center;gap:6px;min-height:78px;border-radius:14px;background:var(--card);box-shadow:var(--ring);padding:8px 8px 8px 18px;margin-bottom:10px}
-.compose-hz{flex:1;font-family:var(--hanzi);font-size:38px;line-height:1.2;letter-spacing:.04em;word-break:break-all}
+.compose-hz{flex:1;font-family:var(--hanzi);font-size:38px;line-height:1.2;letter-spacing:.04em;word-break:keep-all;overflow-wrap:anywhere}
 .compose-hz.ph{font-family:var(--ui);font-size:14px;color:var(--muted);letter-spacing:0}
 .cands{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none;min-height:58px}
 .cands::-webkit-scrollbar{display:none}
@@ -6061,8 +6062,18 @@ function route() {
   LOG.add('page', S.deckId ? { deck: d?.name } : undefined);
   if (S.toTop) { S.toTop = false; const top = () => { window.scrollTo(0, 0); $('#app').scrollTop = 0; }; top(); requestAnimationFrame(top); }
 }
+/* Back closes the pop-up that is open and stays on the page (it used to leave the page: from a dictionary word to Decks
+   instead of the search results). Added before route's own listener, so a Back that only closes the pop-up goes no further */
+let backUndo = false, sheetAt = 0;
+addEventListener('popstate', e => {
+  if (backUndo) { backUndo = false; e.stopImmediatePropagation(); return; }
+  const d = history.state?.d, dlg = $('#dlg-root')?.classList.contains('open');
+  if (!(d < sheetAt) || !(dlg || $('#sheet-root').classList.contains('open'))) return;   // not a step back, or nothing open
+  e.stopImmediatePropagation(); backUndo = true; history.forward();
+  const pk = $('#sheet-root .picker.on'); if (dlg) closeDlg(); else if (pk) pk._close(); else closeSheet();
+});
 function nav(h) { const d = (history.state?.d || 0) + 1; history.pushState({ d }, '', h); route(); window.scrollTo(0, 0); $('#app').scrollTop = 0; }
-function goBack(fallback) { if ((history.state?.d || 0) > 0) history.back(); else { history.replaceState({ d: 0 }, '', fallback); route(); } }
+function goBack(fallback) { closeSheet(true); closeDlg(true); if ((history.state?.d || 0) > 0) history.back(); else { history.replaceState({ d: 0 }, '', fallback); route(); } }
 /* 0.1.42 (ilkem: "when you click X, no matter what, it should go to the chart"): quitTo steps back one page and, when that page is
    not the one asked for (the lesson you finished before Next lesson, or wherever the lesson was opened from), swaps it for that
    page before anything is drawn. navSwap opens a page in place of this one: Next lesson takes the finished lesson's place */
@@ -10158,8 +10169,26 @@ function hgcQuiz(L) {
   return out;
 }
 const hgcCur = G => G.qi >= 0 ? G.Q[G.qi] : G.P[G.i]?.q;
+/* leaving a lesson halfway keeps your place: the next time it opens on the same page or question (kept on this device,
+   dropped when the lesson is finished or its content changes) */
+const HGC_AT = 'shihangul.lessonAt';
+const hgcKept = () => { try { return JSON.parse(localStorage.getItem(HGC_AT)) || {}; } catch { return {}; } };
+function hgcKeep(G) {
+  const L = HGC.find(x => x.k === G?.k), at = G && `${G.i}/${G.qi}/${G.done ? 1 : 0}`; if (!L || G.at === at) return;
+  G.at = at; const all = hgcKept();
+  if (G.done || !(G.i || G.qi >= 0)) delete all[G.k]; else all[G.k] = { v: JSON.stringify(L).length, P: G.P, Q: G.Q, i: G.i, qi: G.qi, right: G.right };
+  try { localStorage.setItem(HGC_AT, JSON.stringify(all)); } catch {}
+}
+function hgcResume(L) {
+  const K = hgcKept()[L.k]; if (!K || K.v !== JSON.stringify(L).length) return null;
+  const clean = q => { if (q) for (const k of ['sel', 'got', 'miss', 'wrong', 'last', 'bad', 'hop']) delete q[k]; };   // the question you were on starts afresh
+  clean(K.Q[K.qi]); clean(K.P[K.i]?.q);
+  const G = S.hgc = { k: L.k, P: K.P, i: K.i, Q: K.Q, qi: K.qi, right: K.right, ans: null };
+  if (G.qi >= 0) for (const k of ['sel', 'got', 'miss']) if (G.Q[G.qi].t === 'match') G.Q[G.qi][k] = k === 'sel' ? {} : k === 'got' ? [] : 0;
+  return G;
+}
 function HgcLesson(L) {
-  const G = S.hgc?.k === L.k ? S.hgc : hgcStart(L), total = G.P.length + G.Q.length, at = G.qi < 0 ? G.i : G.P.length + G.qi;
+  const G = S.hgc?.k === L.k ? S.hgc : hgcResume(L) || hgcStart(L), total = G.P.length + G.Q.length, at = G.qi < 0 ? G.i : G.P.length + G.qi;
   const p = G.P[G.i], body = G.done ? hgcEnd(L, G) : G.qi >= 0 ? hgcQ(L, G.Q[G.qi], G) : p.t === 'q' ? hgcQ(L, p.q, G) : hgcPage(L, p, G);
   return `<div class="screen hgc-les r-${L.role}">
     <div class="hgc-top"><button class="icon-btn" data-act="hgc-quit" aria-label="Close">${I.close}</button><span class="hgc-bar"><i style="width:${gBar(G.done ? 1 : at / total)}%"></i></span></div>
@@ -10417,7 +10446,8 @@ function mountHangul() {
   if (q.t === 'free' && G.ans == null) hgcFree(q);
   if (G.ans == null && (q.t === 'hear' || q.t === 'free')) setTimeout(() => { if (S.hgc === G && hgcCur(G) === q && G.ans == null) hgcSay(q.h); }, 300);   // once when the question opens, not after each guess
 }
-function hgcPaint() { $('#app').innerHTML = HangulView(); mountHangul(); window.scrollTo(0, 0); }
+function hgcPaint() {
+  hgcKeep(S.hgc); $('#app').innerHTML = HangulView(); mountHangul(); window.scrollTo(0, 0); }
 function hgcAct(k, t) {
   const G = S.hgc, L = G && HGC.find(x => x.k === G.k), q = G && hgcCur(G);
   if (!G) return;
@@ -15417,7 +15447,7 @@ function nameDialog(kind, it, forDeck, inGroup) {   // it = a deck or group to r
   if (kind === 'deck' && !it && !freeDeckGo()) return;   // 3.45.249: Free has one deck
   const grp = kind === 'group', list = grp ? db.groups || [] : db.decks;
   const accent = it?.accent || ACCENTS[list.length % ACCENTS.length];
-  const title = it ? grp ? 'Rename group' : 'Rename deck' : grp ? 'Create group' : 'Create deck', root = $('#dlg-root');
+  const title = it ? grp ? 'Rename group' : 'Rename deck' : grp ? 'Create group' : 'Create deck', root = (sheetAt = history.state?.d || 0, $('#dlg-root'));
   root.innerHTML = `<div class="dlg-scrim"></div><div class="dlg-wrap"><form class="dlg" role="dialog" aria-modal="true" aria-label="${title}" novalidate>
     <div class="dlg-top"><h3>${title}</h3></div>
     <label class="fl"><input id="dlgName" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder=" " value="${esc(it?.name || '')}"><span>Name</span></label>
@@ -15453,7 +15483,7 @@ function sidePlace(root, at) {   // 3.45.59: the options card beside the ··· 
   else el.style.top = (r.bottom + 6) + 'px';
 }
 function deckSide(d, at) {
-  if (!d) return; const root = $('#dlg-root'), g = groupById(d.group);
+  if (!d) return; const root = (sheetAt = history.state?.d || 0, $('#dlg-root')), g = groupById(d.group);
   root.innerHTML = `<div class="dlg-scrim"></div><aside class="side" role="dialog" aria-modal="true" aria-label="Deck options">
     <div class="side-top"><b>${esc(d.name)}</b><small>${plural(d.cards.length, 'card')}${g ? ` · in ${esc(g.name)}` : ''}</small></div>
     ${d.cards.length ? `<button class="side-row" data-side="edit">${I.minus}<span>Edit deck</span></button>
@@ -15481,7 +15511,7 @@ function deckSide(d, at) {
 }
 /* v4.23: a group's options in the same side panel, from the ··· on its line in Your decks or on its own page */
 function groupSide(g, at) {
-  if (!g) return; const root = $('#dlg-root');
+  if (!g) return; const root = (sheetAt = history.state?.d || 0, $('#dlg-root'));
   root.innerHTML = `<div class="dlg-scrim"></div><aside class="side" role="dialog" aria-modal="true" aria-label="Group options">
     <div class="side-top"><b>${esc(g.name)}</b><small>${plural(groupDecks(g).length, 'deck')}</small></div>
     <button class="side-row" data-side="add">${I.folder}<span>Add decks</span></button>
@@ -17817,6 +17847,7 @@ const autoPinyin = hz => {
 
 /* ---------- sheets ---------- */
 function openSheet(html, mount) {
+  sheetAt = history.state?.d || 0;
   tourDrop();   // from ShiHanzi 3.45.413: a sheet opened by code while the tour shows: the tour card covered it (and its email box)
   const root = $('#sheet-root'); S.onSheetClose = null;
   root.innerHTML = `<div class="scrim" data-act="close-sheet"></div><div class="sheet" role="dialog"><div class="handle"></div>${html}</div>`;
@@ -19630,7 +19661,7 @@ function deckInTry() {   // a deck from a link shows once the app is open on Dec
   return true;
 }
 function deckInDialog(dk) {   // Add this deck?: its name, card count and first words; Add deck makes it and opens it
-  const root = $('#dlg-root'), n = dk.cards.length, peek = dk.cards.slice(0, 4);
+  const root = (sheetAt = history.state?.d || 0, $('#dlg-root')), n = dk.cards.length, peek = dk.cards.slice(0, 4);
   root.innerHTML = `<div class="dlg-scrim"></div><div class="dlg-wrap"><div class="dlg" role="dialog" aria-modal="true" aria-label="Add this deck?">
     <div class="dlg-top"><h3>Add this deck?</h3></div>
     <div class="dk-card"><b>${esc(dk.name)}</b><small>${plural(n, 'card')}</small>
@@ -19653,7 +19684,7 @@ function deckInDialog(dk) {   // Add this deck?: its name, card count and first 
   LOG.add('dialog-open', 'Add this deck?');
 }
 function deckPasteDialog() {   // + > Add a shared deck: paste the link someone sent
-  const root = $('#dlg-root');
+  const root = (sheetAt = history.state?.d || 0, $('#dlg-root'));
   root.innerHTML = `<div class="dlg-scrim"></div><div class="dlg-wrap"><form class="dlg" role="dialog" aria-modal="true" aria-label="Add a shared deck" novalidate>
     <div class="dlg-top"><h3>Add a shared deck</h3></div>
     <label class="fl"><input id="dkLink" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder=" "><span>Paste the link</span></label>
@@ -19898,7 +19929,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.114';
+const APP_VERSION = '0.1.115';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
@@ -23052,7 +23083,7 @@ document.addEventListener('touchmove', e => { if (e.touches.length > 1 && e.canc
 /* 3.45.200 (ilkem: the keyboard popped up the moment you touched your name): the name is plain text with a pen; tapping it
    opens a small "Your name" card with Cancel and Save. The keyboard comes up once the card is in place, not on the first touch */
 function profileNameDialog() {
-  const root = $('#dlg-root'), cur = db.prefs.name || '';
+  const root = (sheetAt = history.state?.d || 0, $('#dlg-root')), cur = db.prefs.name || '';
   root.innerHTML = `<div class="dlg-scrim"></div><div class="dlg-wrap"><form class="dlg" role="dialog" aria-modal="true" aria-label="Your name" novalidate>
     <div class="dlg-top"><h3>Your name</h3></div>
     <label class="fl"><input id="dlgName" maxlength="24" autocomplete="given-name" enterkeyhint="done" spellcheck="false" placeholder=" " value="${esc(cur)}"><span>Name</span></label>
