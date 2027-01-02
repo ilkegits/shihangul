@@ -19929,7 +19929,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.115';
+const APP_VERSION = '0.1.116';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHangul is on your home screen'); });
@@ -20924,9 +20924,36 @@ const OB_READ = {
 };
 const canRemind = () => NAT ? !NAT.rem.on : 'PushManager' in window && 'Notification' in window && SYNC.on && !(db.prefs.remind?.on);
 const obFine = plan => store() ? plusFine(plan, plusPrices()) : plan === 'year' ? 'Nothing is charged during the free week' : 'Cancel any time';   // 3.45.249: Apple's terms under the button
+/* 0.1.116 (ilkem: "find a way to do page visits"): which welcome page people stop at. Phone apps only, first time through only (no
+   replays, Developer runs or ilkem's own devices). Each page is counted once, under a random number made here that is never saved
+   and has nothing to do with an account. Table and functions: moka2 tools/cloud/page-visits.sql; ilkem reads it in the App numbers
+   dashboard. Offline or refused: the pages never wait for it and nothing shows. */
+let VISIT = null;
+function visitStart(replay) {
+  if (replay || !NAT || isOwner() || window.SHI_SELFTEST) { VISIT = null; return; }   // SHI_SELFTEST: the automatic test builds (ios-app/build.mjs)
+  if (VISIT) return;   // the same run goes on after "I already use" made a new account
+  const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+  const h = [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+  VISIT = { run: h.replace(/^(.{8})(.{4})(.{4})(.{4})/, '$1-$2-$3-$4-'), back: !!db.prefs.intro, seen: new Set(), q: [], busy: false };
+}
+function visit(step) { const V = VISIT; if (!V || V.seen.has(step)) return; V.seen.add(step); V.q.push(step); visitSend(V); }
+function visitEnd(step) { visit(step); VISIT = null; }
+async function visitSend(V) {
+  if (V.busy) return; V.busy = true;
+  try {
+    while (V.q.length) {
+      const p_steps = V.q.slice(0, 40);
+      const r = await fetch(SB_URL + '/rest/v1/rpc/page_visit', { method: 'POST', keepalive: true, signal: AbortSignal.timeout?.(15000), headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_run: V.run, p_app: 'hangul', p_os: NAT.os, p_ver: APP_VERSION, p_back: V.back, p_steps }) });
+      if (r.status >= 500) break;   // sent again with the next page
+      V.q.splice(0, p_steps.length);
+    }
+  } catch (_) {} finally { V.busy = false; }
+}
 function obStart(replay, demo, night) {
   if (!plusProducts) plusLoad();   // 3.45.249: the App Store's prices are ready by the time the paywall page comes   // demo: shown once on moka2 to try the new pages; it changes nothing. night: onboarding (black), Developer only
   S.ob = { i: 0, hist: [], why: [], level: null, goal: null, replay: !!replay || !!demo, demo: !!demo, for: null, exam: null, how: null, plan: 'year', trial: true, prog: 0, night: !!night, sys: replay || demo || db.prefs.sys ? sysK() : null };
+  visitStart(S.ob.replay);
   if (!S.ob.replay) {
     if (!db.prefs.ob && !db.prefs.intro) { db.prefs.intro = 1; save(); }   // closing the app halfway, even after the first lesson, brings you back here
     if (CLOUD.user) { S.ob.i = OB_STEPS.indexOf('hello'); S.ob.isNew = true; }   // signed in already: straight to Shi Shi, who says why
@@ -21122,6 +21149,7 @@ function obCheckHTML() {
 }
 
 function obShow() {
+  visit(OB_STEPS[S.ob.i] === 'pay' ? 'pay' + ((S.ob.pp || 0) + 1) : OB_STEPS[S.ob.i]);
   // 3.45.152: your answers are saved before the sign-in page, so a reload comes back to it and not to the first page
   if (OB_STEPS[S.ob.i] === 'save' && !S.ob.gate && !S.ob.replay) { obFinish(S.ob.how || 'done', true); acctGate(true); return; }
   const O = S.ob, step = OB_STEPS[O.i];
@@ -21667,7 +21695,7 @@ function tryGo(el, hit) {   // the next part of the lesson, in place (the page i
   const T = S.ob.les; T.k = Math.min(TRY_STEPS.length - 1, T.k + 1);
   if (hit) sbHit(T, true); else T.flash = false;   // hit: a card met counts toward the run, so the bar does what it does in lessons
   tryBar(el); tryPage(el);
-  LOG.add('onboarding-try', { step: TRY_STEPS[T.k] });
+  LOG.add('onboarding-try', { step: TRY_STEPS[T.k] }); visit('try:' + TRY_STEPS[T.k]);
 }
 function tryClick(e, el) {
   let b = e.target.closest('[data-tl]'); if (!S.ob) return;
@@ -22004,6 +22032,7 @@ const needIntro = () => !db.prefs.ob && (!!db.prefs.intro || !CLOUD.used);
 const inIntro = () => !!S.ob && !S.ob.gate && !S.ob.replay;
 function acctGate(end) {
   const O = S.ob, out = !CLOUD.user;
+  if (!out && cloudLock && O?.join) visitEnd('old');
   if (out && !O) {
     S.ob = { i: OB_STEPS.indexOf('save'), hist: [], why: [], gate: end ? 'end' : 'open', prog: end ? OB_PROG.chart : 0 };
     LOG.add('account-page', { end: !!end }); obShow();
@@ -22019,6 +22048,7 @@ const obHaveAcct = () => { if (!CLOUD.user) return false; toast('You’re alread
 let obWin = false;
 const obWinNow = () => { obWin = false; setTimeout(() => { winSfx(); try { navigator.vibrate?.(24); } catch (_) {} }, 250); };
 function obFinish(how, keep) {   // keep: leave the last page on screen (another page is about to take over)
+  if (!keep) visitEnd(how === 'skipped' ? 'old' : 'done');   // old: signed in to an account that already had progress
   if (S.ob?.gate || S.ob?.wall) { S.ob = null; if (!keep) { if (obWin) obWinNow(); closeLayer(() => { S.instant = true; render(); }); } return; }   // the sign-in page and the paywall (plusGate) have no answers of their own
   if (S.ob?.demo) {   // the one-time look at the new pages: nothing about your words, level or goal changes
     db.prefs.ob2Seen = Date.now(); save();
@@ -22102,15 +22132,16 @@ async function obClick(e) {
   if (a === 'skip') { if (CLOUD.user) { needIntro() ? obGo('hello') : obFinish('skipped'); return; } O.join = true; obUnder(() => acctSheet(true)); return; }   // v4.47: bring your progress back; 3.45.152: this page stays until you are signed in (acctGate)
   if (a === 'restore') {   // 3.45.249: the App Store's own restore; Plus found: on to the account page
     if (!store()) { toast('Preview only. There is nothing to restore'); return; }
-    await plusRestore(b); if (S.ob !== O || !isPlus()) return; a = 'done'; O.how = 'restored';
+    await plusRestore(b); if (S.ob !== O || !isPlus()) return; a = 'done'; O.how = 'restored'; visit('restored');
   }
   if (a === 'test-off') { db.prefs.payTest = false; save(); LOG.add('dev', 'free version off (paywall)'); toast('Free version test off'); if (!plusGate() && S.ob === O && !O.wall) obShow(); return; }   // 3.45.333
   if (a === 'done' && step === 'habit') { O.how = 'not-now'; obGo('pay'); return; }
   if (a === 'done' || a === 'buy') {   // the paywall ends the pages
     if (a === 'buy' && (!store() || O.dev && (store() === NAT || isPlus()))) toast('Preview only. Nothing was bought');   // 3.45.257: in the Developer replay too
     else if (a === 'buy') {   // 3.45.249: Apple's pay sheet; closed or turned down: you stay on this page
+      visit('buy');
       if (!await plusBuy(O.plan, b) || S.ob !== O) return;
-      O.how = 'bought'; toast('Welcome to ShiHangul Plus');
+      visit('bought'); O.how = 'bought'; toast('Welcome to ShiHangul Plus');
       if (O.plan === 'year' && db.prefs.trialEnd) trialRemindOn();   // 3.45.254: the reminder is promised on its own page, so it is always on
     }
     if (O.only) { LOG.add('onboarding-done', { how: a, dev: 'plus' }); S.ob = null; closeLayer(); return; }   // the Developer's Plus pages on their own end here

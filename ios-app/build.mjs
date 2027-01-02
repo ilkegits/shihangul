@@ -46,6 +46,6 @@ const left = html.match(/<(?:script|link)[^>]+(?:src|href)="https?:[^"]+"|fonts\
 if (left) throw new Error('still loaded from the internet: ' + left.join(' '));
 
 // only for the automatic check in the emulator (.github/workflows/android.yml); never in a version people get
-if (process.env.SHI_SELFTEST) { await cp(path.join(HERE, 'selftest.js'), out('selftest.js')); swap('</body>', '<script src="selftest.js"></script>\n</body>'); }
+if (process.env.SHI_SELFTEST) { await cp(path.join(HERE, 'selftest.js'), out('selftest.js')); swap('</body>', '<script src="selftest.js"></script>\n</body>'); swap('<script src="native.js"></script>', '<script>window.SHI_SELFTEST = true</script>\n<script src="native.js"></script>'); }   // SHI_SELFTEST: its welcome pages aren't counted as a person (visitStart)
 await writeFile(out('index.html'), html);
 console.log(`www: version ${html.match(/APP_VERSION = '([^']+)'/)[1]}, ${chars} characters with strokes, ${fontNote}${process.env.SHI_SELFTEST ? ', WITH SELF-TEST' : ''}`);
